@@ -9,5 +9,14 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "packageManager": "pnpm@10.30.3"
+  "packageManager": "pnpm@10.30.3",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.7",
+    "@types/node": "^26.6.6",
+    "hardhat": "^3.21.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^7.0.2",
+    "viem": "^2.57.16"
+  },
+  "type": "module"
 }
