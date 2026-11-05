@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Hardhat build files and caches
+artifacts/
+cache/
+typechain-types/
+
+# Coverage and test logs
+coverage/
+coverage.json
+*.log
+
+# Sensitive environment variables - CRITICAL
+.env
+.env.local
+.env.*.local
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
