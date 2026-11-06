@@ -98,11 +98,27 @@ pnpm hardhat run scripts/deploy.ts
 
 # ៥. Deploy ទៅកាន់ Ethereum Sepolia Public Testnet
 pnpm hardhat run scripts/deploySepolia.ts --network sepolia
+
+# ៦. ដំណើរការ Web3 Frontend (Vue 3 + Vite)
+pnpm frontend:dev
+
+# ៧. Build Frontend សម្រាប់ Cloudflare Pages
+pnpm frontend:build
 ```
 
 ---
 
-## 5. លទ្ធផលតេស្តស្វ័យប្រវត្តិ (Automated Test Verification)
+## 5. ស្ថាបត្យកម្ម Web3 Frontend (Vue 3 + Viem)
+
+Frontend ត្រូវបានរៀបចំក្នុងថត `frontend/` ដោយភ្ជាប់ផ្ទាល់ទៅកាន់ Sepolia Testnet៖
+- **Wallet Connection**: ភ្ជាប់ MetaMask, ប្តូរ Network ទៅកាន់ Sepolia ដោយស្វ័យប្រវត្តិ និងបង្ហាញសមតុល្យ ETH។
+- **Token Manager**: បង្ហាញ Total Supply, សមតុល្យ CVG និងប៊ូតុង Mint 100 CVG ប្រសិនបើមាន `MINTER_ROLE`។
+- **Chainlink Oracle Card**: បង្ហាញតម្លៃ Live ETH/USD ពី Chainlink ជាមួយ 4-Point Security Checks។
+- **Price-Risk Simulator**: ផ្ទាំងសាកល្បង Circuit Breaker គណនា Deviation % ជាមួយសញ្ញា Alert ភ្លាមៗ (Safe vs Deviation Exceeded)។
+
+---
+
+## 6. លទ្ធផលតេស្តស្វ័យប្រវត្តិ (Automated Test Verification)
 
 គម្រោងនេះមាន **51 Passing Tests** គ្របដណ្តប់លើ Test Suites ចំនួន ១០ ដោយជោគជ័យ ១០០%៖
 
@@ -119,7 +135,7 @@ pnpm hardhat run scripts/deploySepolia.ts --network sepolia
 
 ---
 
-## 6. ដែនកំណត់ និងការពិចារណាសុវត្ថិភាព (Known Limitations & Security Considerations)
+## 7. ដែនកំណត់ និងការពិចារណាសុវត្ថិភាព (Known Limitations & Security Considerations)
 
 1. **Learning Purpose Only**: កិច្ចសន្យាក្នុងគម្រោងនេះត្រូវបានបង្កើតឡើងសម្រាប់គោលបំណងសិក្សា (Educational Demonstration) មិនមែនជា Production-ready code ឡើយ។ មិនត្រូវប្រើប្រាស់ក្នុង Mainnet ឬជាមួយមូលនិធិពិតប្រាកដឡើយ។
 2. **Safe Multisig Mock**: កិច្ចសន្យា `SafeMultisigMock.sol` គឺជា Mock អនុវត្ត Logic ស្នូលនៃ M-of-N threshold ក្នុងបរិស្ថាន Local។ សម្រាប់ Production ត្រូវប្រើប្រាស់ Canonical Gnosis Safe Contracts ដែលបាន audit រួច។

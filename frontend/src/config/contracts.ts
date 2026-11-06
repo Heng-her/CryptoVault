@@ -1,0 +1,37 @@
+import { parseAbi } from "viem";
+
+export const SEPOLIA_CHAIN_ID = 11155111;
+export const SEPOLIA_RPC_URL = "https://ethereum-sepolia-rpc.publicnode.com";
+
+// Deployed Sepolia Contract Addresses
+export const CONTRACT_ADDRESSES = {
+  governanceToken: "0x7ce34bcf814660e06956151d20f9471d7b31ef0a" as `0x${string}`,
+  priceConsumer: "0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e" as `0x${string}`,
+  riskChecker: "0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e" as `0x${string}`,
+};
+
+export const TOKEN_ABI = parseAbi([
+  "function name() view returns (string)",
+  "function symbol() view returns (string)",
+  "function decimals() view returns (uint8)",
+  "function totalSupply() view returns (uint256)",
+  "function balanceOf(address account) view returns (uint256)",
+  "function mint(address to, uint256 amount)",
+  "function hasRole(bytes32 role, address account) view returns (bool)",
+  "function MINTER_ROLE() view returns (bytes32)",
+  "function DEFAULT_ADMIN_ROLE() view returns (bytes32)"
+]);
+
+export const PRICE_CONSUMER_ABI = parseAbi([
+  "function getNormalizedPrice() view returns (uint256)",
+  "function getLatestPriceWithChecks() view returns (int256 rawPrice, uint256 updatedAt)",
+  "function maxStaleness() view returns (uint256)"
+]);
+
+export const RISK_CHECKER_ABI = parseAbi([
+  "function maxDeviationBps() view returns (uint256)",
+  "function calculateDeviationBps(uint256 samplePrice, uint256 referencePrice) pure returns (uint256)",
+  "function inspectPriceRisk(uint256 samplePrice) view returns (uint8 status, uint256 deviationBps, uint256 referencePrice)",
+  "function checkPriceRisk(uint256 samplePrice) returns (uint8 status, uint256 deviationBps, uint256 referencePrice)"
+]);
+

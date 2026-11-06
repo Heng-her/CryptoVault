@@ -94,3 +94,7 @@
   - `ChainlinkPriceConsumer` (Sepolia ETH/USD): [`0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e`](https://sepolia.etherscan.io/address/0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e)
   - `ExchangePriceRiskChecker` (Threshold 5%): [`0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e`](https://sepolia.etherscan.io/address/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e)
   - ផ្ទៀងផ្ទាត់ On-Chain រួចរាល់: Live Chainlink ETH/USD on Sepolia = ~$2,234.84 USD!
+- **2026-11-06**: **បង្កើត Web3 Frontend (Vue 3 + Vite + TypeScript + Viem)** ដោយជោគជ័យ ១០០%៖
+  - ថតគម្រោង: `frontend/`
+  - មុខងារ: MetaMask Wallet Connect (Auto-switch Sepolia), CVG Token Dashboard & Live Minting, Live Chainlink Sepolia Price Feed (4-point checks) និង Interactive Price-Risk Circuit Breaker Simulator។
+  - Production build ជោគជ័យ (`dist/` output រួចរាល់សម្រាប់ Cloudflare Pages)។
