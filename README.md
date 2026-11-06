@@ -45,7 +45,19 @@ flowchart TD
 
 ---
 
-## 2. បញ្ជីកិច្ចសន្យា និងតួនាទី (Contracts & Roles Directory)
+## 2. អាសយដ្ឋានកិច្ចសន្យាផ្លូវការលើ Ethereum Sepolia Testnet (Live Deployments)
+
+កិច្ចសន្យាទាំង ៣ ត្រូវបាន Deploy និងផ្ទៀងផ្ទាត់ដោយផ្ទាល់លើ **Ethereum Sepolia Testnet**៖
+
+| កិច្ចសន្យា (Contract) | អាសយដ្ឋាន (Deployed Address) | Sepolia Etherscan Link |
+|---|---|---|
+| **CryptoVaultGovernanceToken (CVG)** | `0x7ce34bcf814660e06956151d20f9471d7b31ef0a` | [មើលលើ Etherscan](https://sepolia.etherscan.io/address/0x7ce34bcf814660e06956151d20f9471d7b31ef0a) |
+| **ChainlinkPriceConsumer** | `0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e` | [មើលលើ Etherscan](https://sepolia.etherscan.io/address/0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e) |
+| **ExchangePriceRiskChecker** | `0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e` | [មើលលើ Etherscan](https://sepolia.etherscan.io/address/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e) |
+
+---
+
+## 3. បញ្ជីកិច្ចសន្យា និងតួនាទី (Contracts & Roles Directory)
 
 | កិច្ចសន្យា (Contract) | ទីតាំង (Location) | តួនាទី និងការទទួលខុសត្រូវ (Responsibilities) |
 |---|---|---|
@@ -64,7 +76,7 @@ flowchart TD
 
 ---
 
-## 3. ការដំឡើង និងដំណើរការតេស្ត (Setup & Testing Instructions)
+## 4. ការដំឡើង និងដំណើរការតេស្ត (Setup & Testing Instructions)
 
 ### Prerequisites
 - Node.js `v22.x` ឬខ្ពស់ជាងនេះ
@@ -83,11 +95,14 @@ pnpm hardhat test
 
 # ៤. Deploy សាកល្បងទៅកាន់ Hardhat Local Network
 pnpm hardhat run scripts/deploy.ts
+
+# ៥. Deploy ទៅកាន់ Ethereum Sepolia Public Testnet
+pnpm hardhat run scripts/deploySepolia.ts --network sepolia
 ```
 
 ---
 
-## 4. លទ្ធផលតេស្តស្វ័យប្រវត្តិ (Automated Test Verification)
+## 5. លទ្ធផលតេស្តស្វ័យប្រវត្តិ (Automated Test Verification)
 
 គម្រោងនេះមាន **51 Passing Tests** គ្របដណ្តប់លើ Test Suites ចំនួន ១០ ដោយជោគជ័យ ១០០%៖
 
@@ -104,7 +119,7 @@ pnpm hardhat run scripts/deploy.ts
 
 ---
 
-## 5. ដែនកំណត់ និងការពិចារណាសុវត្ថិភាព (Known Limitations & Security Considerations)
+## 6. ដែនកំណត់ និងការពិចារណាសុវត្ថិភាព (Known Limitations & Security Considerations)
 
 1. **Learning Purpose Only**: កិច្ចសន្យាក្នុងគម្រោងនេះត្រូវបានបង្កើតឡើងសម្រាប់គោលបំណងសិក្សា (Educational Demonstration) មិនមែនជា Production-ready code ឡើយ។ មិនត្រូវប្រើប្រាស់ក្នុង Mainnet ឬជាមួយមូលនិធិពិតប្រាកដឡើយ។
 2. **Safe Multisig Mock**: កិច្ចសន្យា `SafeMultisigMock.sol` គឺជា Mock អនុវត្ត Logic ស្នូលនៃ M-of-N threshold ក្នុងបរិស្ថាន Local។ សម្រាប់ Production ត្រូវប្រើប្រាស់ Canonical Gnosis Safe Contracts ដែលបាន audit រួច។

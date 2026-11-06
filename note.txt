@@ -1,0 +1,24 @@
+PS D:\Bunheng_Project\Personal\CryptoVault> pnpm hardhat run scripts/deploySepolia.ts --network sepolia
+
+🌐 កំពុងភ្ជាប់ទៅកាន់បណ្តាញ Network...
+📡 បណ្តាញបច្ចុប្បន្ន Chain ID: 11155111
+👤 Deployer Account: 0x1b6605cfc71bf5e85c27c0c248fc8511b285fe91
+💰 សមតុល្យ Sepolia ETH: 0.05 ETH
+
+🚀 ចាប់ផ្តើម Deploy កិច្ចសន្យា...
+1️⃣  កំពុង Deploy CryptoVaultGovernanceToken...
+   ✅ Token Deployed: 0x7ce34bcf814660e06956151d20f9471d7b31ef0a
+   🔗 Etherscan: https://sepolia.etherscan.io/address/0x7ce34bcf814660e06956151d20f9471d7b31ef0a
+
+2️⃣  កំពុង Deploy ChainlinkPriceConsumer (ភ្ជាប់ជាមួយ Sepolia ETH/USD Feed)...
+   ✅ PriceConsumer Deployed: 0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e
+   🔗 Etherscan: https://sepolia.etherscan.io/address/0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e
+
+3️⃣  កំពុង Deploy ExchangePriceRiskChecker (Threshold: 5%)...
+   ✅ RiskChecker Deployed: 0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e
+   🔗 Etherscan: https://sepolia.etherscan.io/address/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e
+
+=======================================================
+🎉 រាល់កិច្ចសន្យាត្រូវបាន Deploy ទៅកាន់ Sepolia Testnet ដោយជោគជ័យ!
+=======================================================
+PS D:\Bunheng_Project\Personal\CryptoVault> 

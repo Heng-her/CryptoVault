@@ -88,3 +88,9 @@
 - **2026-11-06**: បង្កើតកិច្ចសន្យា `MockV3Aggregator.sol` និង `ChainlinkPriceConsumer.sol` ដោយបំពាក់ការការពារ 4-point security check (zero/negative price, incomplete round, stale price, stale round) និង Decimal Normalization (8 ទៅ 18 decimals)។ ផ្ទៀងផ្ទាត់អាសយដ្ឋានផ្លូវការ Sepolia ETH/USD (`0x694AA1769357215DE4FAC081bf1f309aDC325306`) និងសរសេរ automated unit tests ចំនួន ៦ បានជោគជ័យ ១០០% (Pass ៤៥/៤៥ tests ក្នុងគម្រោង)។
 - **2026-11-06**: បង្កើតកិច្ចសន្យា `ExchangePriceRiskChecker.sol` និង Unit Tests ចំនួន ៦ ផ្ទៀងផ្ទាត់លើ Safe condition (within 5% threshold), Upward/Downward deviation alert (PriceRiskAlert), Circuit-breaker rejection on Stale Oracle, Rejection on Invalid/Corrupt Oracle data, និង Admin configurable threshold ដោយជោគជ័យ ១០០% (Pass ៥១/៥១ tests ក្នុងគម្រោង)។
 - **2026-11-06**: បញ្ចប់ Phase 11 (Final Review, Architecture & Documentation) ដោយរៀបចំ System Architecture Mermaid Diagram, តារាងកិច្ចសន្យា និងតួនាទី, សៀវភៅណែនាំដំឡើង និងតេស្ត, ការវិភាគហានិភ័យសុវត្ថិភាពក្នុង README.md និងផ្ទៀងផ្ទាត់រាល់ automated tests ទាំងអស់ ៥១/៥១ pass ១០០%។
+- **2026-11-06**: **Public Testnet Deployment (Ethereum Sepolia)** ជោគជ័យ ១០០%៖
+  - Deployer: `0x1b6605Cfc71BF5E85C27C0C248FC8511b285fe91`
+  - `CryptoVaultGovernanceToken` (CVG): [`0x7ce34bcf814660e06956151d20f9471d7b31ef0a`](https://sepolia.etherscan.io/address/0x7ce34bcf814660e06956151d20f9471d7b31ef0a)
+  - `ChainlinkPriceConsumer` (Sepolia ETH/USD): [`0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e`](https://sepolia.etherscan.io/address/0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e)
+  - `ExchangePriceRiskChecker` (Threshold 5%): [`0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e`](https://sepolia.etherscan.io/address/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e)
+  - ផ្ទៀងផ្ទាត់ On-Chain រួចរាល់: Live Chainlink ETH/USD on Sepolia = ~$2,234.84 USD!
