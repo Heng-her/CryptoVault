@@ -10,7 +10,7 @@ import RiskCheckerCard from "./components/RiskCheckerCard.vue";
     <!-- Navbar Header -->
     <header class="app-header">
       <div class="brand">
-        <span class="brand-icon">🛡️</span>
+        <img src="/image.png" class="brand-icon" />
         <div>
           <h1 class="brand-title">CryptoVault</h1>
           <p class="brand-sub">Web3 Governance & Oracle Risk Management Lab</p>
@@ -75,11 +75,7 @@ import RiskCheckerCard from "./components/RiskCheckerCard.vue";
 }
 
 .brand-icon {
-  font-size: 2.4rem;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.2);
-  padding: 8px 12px;
-  border-radius: 16px;
+  border-radius: 100%;
 }
 
 .brand-title {

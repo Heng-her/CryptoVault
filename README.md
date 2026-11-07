@@ -62,6 +62,7 @@ flowchart TD
 | **CryptoVaultGovernanceToken (CVG)** | `0x7ce34bcf814660e06956151d20f9471d7b31ef0a` | [Blockscout Code](https://eth-sepolia.blockscout.com/address/0x7ce34bcf814660e06956151d20f9471d7b31ef0a#code) \| [Sourcify](https://sourcify.dev/server/repo-ui/11155111/0x7ce34bcf814660e06956151d20f9471d7b31ef0a) \| [Etherscan](https://sepolia.etherscan.io/address/0x7ce34bcf814660e06956151d20f9471d7b31ef0a) |
 | **ChainlinkPriceConsumer** | `0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e` | [Blockscout Code](https://eth-sepolia.blockscout.com/address/0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e#code) \| [Sourcify](https://sourcify.dev/server/repo-ui/11155111/0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e) \| [Etherscan](https://sepolia.etherscan.io/address/0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e) |
 | **ExchangePriceRiskChecker** | `0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e` | [Blockscout Code](https://eth-sepolia.blockscout.com/address/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e#code) \| [Sourcify](https://sourcify.dev/server/repo-ui/11155111/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e) \| [Etherscan](https://sepolia.etherscan.io/address/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e) |
+| **Safe Multisig (2-of-3)** | `0x72f6E37A87143E6544542355B11f75B152C6f014` | [Safe App](https://app.safe.global/home?safe=sep:0x72f6E37A87143E6544542355B11f75B152C6f014) \| [Etherscan](https://sepolia.etherscan.io/address/0x72f6E37A87143E6544542355B11f75B152C6f014) |
 
 ---
 

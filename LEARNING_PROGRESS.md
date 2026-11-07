@@ -11,10 +11,11 @@
 
 ## 2. វឌ្ឍនភាពបច្ចុប្បន្ន (Current Status)
 
-- **ដំណាក់កាលបច្ចុប្បន្ន (Current Phase)**: Phase 12 — Continuous Integration & Deployment (CI/CD) *(បានបញ្ចប់ជោគជ័យ ១០០%)*
-- **ស្ថានភាពគម្រោង (Overall Status)**: **កម្មវិធីសិក្សា និង CI/CD Deployment ទាំងអស់ត្រូវបានបញ្ចប់ពេញលេញ ១០០%! (All Milestones & Live Deployments Completed)**
+- **ដំណាក់កាលបច្ចុប្បន្ន (Current Phase)**: Phase 14 — Real Safe Multisig Governance on Ethereum Sepolia *(បានបញ្ចប់ជោគជ័យ ១០០%)*
+- **ស្ថានភាពគម្រោង (Overall Status)**: **កម្មវិធីសិក្សា, CI/CD Automation, Testnet Deployments, Contract Verifications និង Real Safe Multisig ត្រូវបានបញ្ចប់ពេញលេញ ១០០% ស្របតាមស្តង់ដារវិស្វកម្មស្ថាបត្យកម្ម Blockchain!**
 - **តេស្តសរុប (Total Automated Tests)**: **51 passing tests** (10 test suites, 0 failures)
 - **Live Demo Frontend**: [https://cryptovault.crypten.workers.dev/](https://cryptovault.crypten.workers.dev/)
+- **Live Safe Multisig (2-of-3)**: [`0x72f6E37A87143E6544542355B11f75B152C6f014`](https://sepolia.etherscan.io/address/0x72f6E37A87143E6544542355B11f75B152C6f014)
 
 ---
 
@@ -75,6 +76,9 @@
   - [x] Lesson 12.2: Cloudflare Pages / Workers Web3 Frontend Deployment (`https://cryptovault.crypten.workers.dev/`)
 - [x] **Phase 13: Block Explorer Contract Verification** _(បានបញ្ចប់ជោគជ័យ)_
   - [x] Lesson 13.1: Decentralized & Open-Source Verification (Sourcify & Blockscout)
+- [x] **Phase 14: Real Safe Multisig on Ethereum Sepolia Testnet** _(បានបញ្ចប់ជោគជ័យ)_
+  - [x] Lesson 14.1: Deploy Real Safe Account on Sepolia (`0x72f6E37A87143E6544542355B11f75B152C6f014`)
+  - [x] Lesson 14.2: Execute Safe Multisig Transaction Lifecycle (Proposal & On-Chain Execution Tx: `0xfff3b51a...`)
 
 ---
 
@@ -108,3 +112,6 @@
 - **2026-11-07**: បន្ថែម `pnpm-workspace.yaml` ដើម្បីកំណត់ Monorepo ឱ្យ pnpm install ទាំង root និង frontend packages ស្វ័យប្រវត្តិ ដោះស្រាយបញ្ហា `vue-tsc: not found` លើ Cloud CI។ បង្កើត `wrangler.json` កំណត់ static assets ទៅកាន់ `./frontend/dist` ជាមួយ SPA routing (`single-page-application`) សម្រាប់ការ deploy លើ Cloudflare Workers & Pages។
 - **2026-11-07**: **Deploy Web3 Frontend ទៅកាន់ Cloudflare ដោយជោគជ័យ ១០០%**៖ Live URL ផ្លូវការ: [https://cryptovault.crypten.workers.dev/](https://cryptovault.crypten.workers.dev/) អាចភ្ជាប់ MetaMask លើ Sepolia Testnet, Mint CVG Governance Token, មើលតម្លៃ Live Chainlink ETH/USD និងធ្វើតេស្ត Price-Risk Circuit Breaker បានយ៉ាងរលូន។
 - **2026-11-07**: ផ្ទៀងផ្ទាត់ Smart Contracts ទាំង ៣ ដោយជោគជ័យ ១០០% លើ **Blockscout** និង **Sourcify** (Ethereum Foundation Open Verification Repository) បង្ហាញ Solidity Source Code, ABI និង interactive Read/Write functions ជាសាធារណៈ។
+- **2026-11-07**: **បង្កើត Real Safe Multisig Wallet ដោយជោគជ័យលើ Ethereum Sepolia Testnet** នៅអាសយដ្ឋាន [`0x72f6E37A87143E6544542355B11f75B152C6f014`](https://sepolia.etherscan.io/address/0x72f6E37A87143E6544542355B11f75B152C6f014) ជាមួយ Owners ចំនួន ៣។ ដំណើរការប្រតិបត្តិការដំបូងតាម Safe Proxy ដោយជោគជ័យ ១០០% (Tx: [`0xfff3b51a0de812330920030f7650ef953b0bdafe09a0bc615ee5f98f5f9c2ec8`](https://sepolia.etherscan.io/tx/0xfff3b51a0de812330920030f7650ef953b0bdafe09a0bc615ee5f98f5f9c2ec8))។
+- **2026-11-07**: ធ្វើបច្ចុប្បន្នភាព Threshold នៃ Safe Multisig ពី 1 ទៅជា **2-of-3** ដោយជោគជ័យ ១០០% លើ Sepolia Testnet (Tx: [`0x7c9bfb07d8af1e05a7d9a5bf80b8d26322831ee3cdefabc7d7a36b1fd90874d6`](https://sepolia.etherscan.io/tx/0x7c9bfb07d8af1e05a7d9a5bf80b8d26322831ee3cdefabc7d7a36b1fd90874d6))។ ពេលនេះ Safe ត្រូវបានការពារដោយស្ថាបត្យកម្ម Multi-Signature យ៉ាងតឹងរ៉ឹងបំផុត ដោយទាមទារការចុះហត្ថលេខាយ៉ាងតិច ២ នាក់ មុននឹងប្រតិបត្តិការអាច Execute បាន។
+- **2026-11-07**: អនុវត្ត និងផ្ទៀងផ្ទាត់ដោយជោគជ័យ ១០០% នូវ **Full 2-of-3 Multisig Approval & Execution Lifecycle លើ Ethereum Sepolia**៖ Account Test 3 ស្នើបង្កើត Transaction (1st Signature) ➔ រង់ចាំការអនុម័ត (Queue) ➔ Owner 1 ផ្តល់ការយល់ព្រម (2nd Signature) និង Execute ចូល Sepolia Blockchain (Current Safe Nonce = 4)។
