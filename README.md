@@ -1,8 +1,16 @@
 # CryptoVault — Blockchain Learning Lab
 
+[![Live Web3 DApp](https://img.shields.io/badge/Live_Demo-Cloudflare_Pages-F38020?style=for-the-badge&logo=cloudflare)](https://cryptovault.crypten.workers.dev/)
+[![Sepolia Testnet](https://img.shields.io/badge/Network-Ethereum_Sepolia-627EEA?style=for-the-badge&logo=ethereum)](https://sepolia.etherscan.io/)
+[![Passing Tests](https://img.shields.io/badge/Automated_Tests-51%2F51_Passed-brightgreen?style=for-the-badge)](https://github.com/Heng-her/CryptoVault/actions)
+
+🌐 **Live Web3 Application URL**: [https://cryptovault.crypten.workers.dev/](https://cryptovault.crypten.workers.dev/)
+**_ this is my domain for production _** [https://app.hengcrypten.online](https://app.hengcrypten.online)
+
 CryptoVault គឺជាគម្រោងអនុវត្តផ្ទាល់ (Hands-on Lab) សម្រាប់សិក្សាស្វែងយល់ស៊ីជម្រៅអំពីការអភិវឌ្ឍប្រព័ន្ធ Smart Contract ប្រកបដោយសុវត្ថិភាព ស្របតាមស្តង់ដារវិស្វកម្មស្ថាបត្យកម្ម Blockchain ទំនើប។
 
 គម្រោងនេះគ្របដណ្តប់លើប្រធានបទស្នូលសំខាន់ៗចំនួន ៦៖
+
 1. **Solidity & EVM Core Foundations**: Mappings, Structs, Modifiers, Custom Errors, Payable, និង Checks-Effects-Interactions (CEI) Pattern។
 2. **Standard & Governance Tokens (ERC-20)**: OpenZeppelin v5, Integer Decimals, Role-Based Access Control (RBAC)។
 3. **Multisignature Governance (Safe 2-of-3)**: M-of-N threshold, proposal, multi-approval, execution, និង replay protection។
@@ -49,40 +57,42 @@ flowchart TD
 
 កិច្ចសន្យាទាំង ៣ ត្រូវបាន Deploy និងផ្ទៀងផ្ទាត់ដោយផ្ទាល់លើ **Ethereum Sepolia Testnet**៖
 
-| កិច្ចសន្យា (Contract) | អាសយដ្ឋាន (Deployed Address) | Sepolia Etherscan Link |
+| កិច្ចសន្យា (Contract) | អាសយដ្ឋាន (Deployed Address) | Verified Explorer & Source Code |
 |---|---|---|
-| **CryptoVaultGovernanceToken (CVG)** | `0x7ce34bcf814660e06956151d20f9471d7b31ef0a` | [មើលលើ Etherscan](https://sepolia.etherscan.io/address/0x7ce34bcf814660e06956151d20f9471d7b31ef0a) |
-| **ChainlinkPriceConsumer** | `0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e` | [មើលលើ Etherscan](https://sepolia.etherscan.io/address/0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e) |
-| **ExchangePriceRiskChecker** | `0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e` | [មើលលើ Etherscan](https://sepolia.etherscan.io/address/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e) |
+| **CryptoVaultGovernanceToken (CVG)** | `0x7ce34bcf814660e06956151d20f9471d7b31ef0a` | [Blockscout Code](https://eth-sepolia.blockscout.com/address/0x7ce34bcf814660e06956151d20f9471d7b31ef0a#code) \| [Sourcify](https://sourcify.dev/server/repo-ui/11155111/0x7ce34bcf814660e06956151d20f9471d7b31ef0a) \| [Etherscan](https://sepolia.etherscan.io/address/0x7ce34bcf814660e06956151d20f9471d7b31ef0a) |
+| **ChainlinkPriceConsumer** | `0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e` | [Blockscout Code](https://eth-sepolia.blockscout.com/address/0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e#code) \| [Sourcify](https://sourcify.dev/server/repo-ui/11155111/0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e) \| [Etherscan](https://sepolia.etherscan.io/address/0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e) |
+| **ExchangePriceRiskChecker** | `0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e` | [Blockscout Code](https://eth-sepolia.blockscout.com/address/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e#code) \| [Sourcify](https://sourcify.dev/server/repo-ui/11155111/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e) \| [Etherscan](https://sepolia.etherscan.io/address/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e) |
 
 ---
 
 ## 3. បញ្ជីកិច្ចសន្យា និងតួនាទី (Contracts & Roles Directory)
 
-| កិច្ចសន្យា (Contract) | ទីតាំង (Location) | តួនាទី និងការទទួលខុសត្រូវ (Responsibilities) |
-|---|---|---|
-| **Counter** | `contracts/Counter.sol` | កិច្ចសន្យាដំបូងផ្ទៀងផ្ទាត់ Hardhat 3, Viem និង Deployment pipeline |
-| **VaultPractice** | `contracts/VaultPractice.sol` | អនុវត្ត Solidity fundamentals, deposit/withdraw, CEI pattern និង Custom errors |
-| **CryptoVaultToken** | `contracts/CryptoVaultToken.sol` | ស្តង់ដារ OpenZeppelin ERC-20, Decimals, Allowances និង Transfers |
-| **CryptoVaultGovernanceToken** | `contracts/CryptoVaultGovernanceToken.sol` | OpenZeppelin AccessControl, `DEFAULT_ADMIN_ROLE`, `MINTER_ROLE`, `BURNER_ROLE` |
-| **SafeMultisigMock** | `contracts/SafeMultisigMock.sol` | កិច្ចសន្យា Multisig (2-of-3 Threshold), Proposal, Nonce, Confirmation & Replay protection |
-| **VaultV1 & VaultV2** | `contracts/upgradeable/` | កិច្ចសន្យា Logic តាម UUPS Pattern, Initializers, Storage layout append-only |
-| **VaultProxy** | `contracts/upgradeable/VaultProxy.sol` | Proxy រក្សាទុក State variables និងបញ្ជូន call តាម `delegatecall` |
-| **CryptoVaultTimelock** | `contracts/CryptoVaultTimelock.sol` | បង្ខំឱ្យមានការពន្យារពេល (Delay) មុននឹងអនុវត្តប្រតិបត្តិការរដ្ឋបាលសំខាន់ៗ |
-| **TimelockManagedVault** | `contracts/TimelockManagedVault.sol` | Vault គំរូដែលតម្រូវឱ្យប្រតិបត្តិការត្រូវបានសម្រេចតាមរយៈ Timelock ប៉ុណ្ណោះ |
-| **MockV3Aggregator** | `contracts/mocks/MockV3Aggregator.sol` | កិច្ចសន្យា Mock Chainlink Aggregator សម្រាប់ Local Unit Testing |
-| **ChainlinkPriceConsumer** | `contracts/ChainlinkPriceConsumer.sol` | អានតម្លៃ Oracle ជាមួយ 4-point security check និងបំលែងទៅកាន់ 18 Decimals |
-| **ExchangePriceRiskChecker** | `contracts/ExchangePriceRiskChecker.sol` | គណនា Percentage deviation (Bps), ផ្តល់សញ្ញា Alert និង Revert នៅពេល Stale |
+| កិច្ចសន្យា (Contract)          | ទីតាំង (Location)                          | តួនាទី និងការទទួលខុសត្រូវ (Responsibilities)                                              |
+| ------------------------------ | ------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| **Counter**                    | `contracts/Counter.sol`                    | កិច្ចសន្យាដំបូងផ្ទៀងផ្ទាត់ Hardhat 3, Viem និង Deployment pipeline                        |
+| **VaultPractice**              | `contracts/VaultPractice.sol`              | អនុវត្ត Solidity fundamentals, deposit/withdraw, CEI pattern និង Custom errors            |
+| **CryptoVaultToken**           | `contracts/CryptoVaultToken.sol`           | ស្តង់ដារ OpenZeppelin ERC-20, Decimals, Allowances និង Transfers                          |
+| **CryptoVaultGovernanceToken** | `contracts/CryptoVaultGovernanceToken.sol` | OpenZeppelin AccessControl, `DEFAULT_ADMIN_ROLE`, `MINTER_ROLE`, `BURNER_ROLE`            |
+| **SafeMultisigMock**           | `contracts/SafeMultisigMock.sol`           | កិច្ចសន្យា Multisig (2-of-3 Threshold), Proposal, Nonce, Confirmation & Replay protection |
+| **VaultV1 & VaultV2**          | `contracts/upgradeable/`                   | កិច្ចសន្យា Logic តាម UUPS Pattern, Initializers, Storage layout append-only               |
+| **VaultProxy**                 | `contracts/upgradeable/VaultProxy.sol`     | Proxy រក្សាទុក State variables និងបញ្ជូន call តាម `delegatecall`                          |
+| **CryptoVaultTimelock**        | `contracts/CryptoVaultTimelock.sol`        | បង្ខំឱ្យមានការពន្យារពេល (Delay) មុននឹងអនុវត្តប្រតិបត្តិការរដ្ឋបាលសំខាន់ៗ                  |
+| **TimelockManagedVault**       | `contracts/TimelockManagedVault.sol`       | Vault គំរូដែលតម្រូវឱ្យប្រតិបត្តិការត្រូវបានសម្រេចតាមរយៈ Timelock ប៉ុណ្ណោះ                 |
+| **MockV3Aggregator**           | `contracts/mocks/MockV3Aggregator.sol`     | កិច្ចសន្យា Mock Chainlink Aggregator សម្រាប់ Local Unit Testing                           |
+| **ChainlinkPriceConsumer**     | `contracts/ChainlinkPriceConsumer.sol`     | អានតម្លៃ Oracle ជាមួយ 4-point security check និងបំលែងទៅកាន់ 18 Decimals                   |
+| **ExchangePriceRiskChecker**   | `contracts/ExchangePriceRiskChecker.sol`   | គណនា Percentage deviation (Bps), ផ្តល់សញ្ញា Alert និង Revert នៅពេល Stale                  |
 
 ---
 
 ## 4. ការដំឡើង និងដំណើរការតេស្ត (Setup & Testing Instructions)
 
 ### Prerequisites
+
 - Node.js `v22.x` ឬខ្ពស់ជាងនេះ
 - `pnpm` (`npm install -g pnpm`)
 
 ### ការតេស្ត និងដំណើរការ (Commands)
+
 ```bash
 # ១. ដំឡើង Dependencies
 pnpm install
@@ -111,6 +121,7 @@ pnpm frontend:build
 ## 5. ស្ថាបត្យកម្ម Web3 Frontend (Vue 3 + Viem)
 
 Frontend ត្រូវបានរៀបចំក្នុងថត `frontend/` ដោយភ្ជាប់ផ្ទាល់ទៅកាន់ Sepolia Testnet៖
+
 - **Wallet Connection**: ភ្ជាប់ MetaMask, ប្តូរ Network ទៅកាន់ Sepolia ដោយស្វ័យប្រវត្តិ និងបង្ហាញសមតុល្យ ETH។
 - **Token Manager**: បង្ហាញ Total Supply, សមតុល្យ CVG និងប៊ូតុង Mint 100 CVG ប្រសិនបើមាន `MINTER_ROLE`។
 - **Chainlink Oracle Card**: បង្ហាញតម្លៃ Live ETH/USD ពី Chainlink ជាមួយ 4-Point Security Checks។

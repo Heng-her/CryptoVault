@@ -11,9 +11,10 @@
 
 ## 2. វឌ្ឍនភាពបច្ចុប្បន្ន (Current Status)
 
-- **ដំណាក់កាលបច្ចុប្បន្ន (Current Phase)**: Phase 12 — Continuous Integration & Deployment (CI/CD) *(កំពុងអនុវត្ត)*
-- **ស្ថានភាពគម្រោង (Overall Status)**: **Smart Contracts Curriculum (Phase 0-11) បញ្ចប់ ១០០% — កំពុងរៀបចំ CI/CD Automation & Deployment**
+- **ដំណាក់កាលបច្ចុប្បន្ន (Current Phase)**: Phase 12 — Continuous Integration & Deployment (CI/CD) *(បានបញ្ចប់ជោគជ័យ ១០០%)*
+- **ស្ថានភាពគម្រោង (Overall Status)**: **កម្មវិធីសិក្សា និង CI/CD Deployment ទាំងអស់ត្រូវបានបញ្ចប់ពេញលេញ ១០០%! (All Milestones & Live Deployments Completed)**
 - **តេស្តសរុប (Total Automated Tests)**: **51 passing tests** (10 test suites, 0 failures)
+- **Live Demo Frontend**: [https://cryptovault.crypten.workers.dev/](https://cryptovault.crypten.workers.dev/)
 
 ---
 
@@ -69,9 +70,11 @@
   - [x] Lesson 11.1: System Architecture Diagram, Contracts & Roles Documentation
   - [x] Lesson 11.2: Complete Test Suite Verification (51 Passing Tests) & Demonstration Checklist
   - [x] Lesson 11.3: Security Analysis, Known Limitations & Final Comprehensive Knowledge Review
-- [ ] **Phase 12: Continuous Integration & Deployment (CI/CD)**
+- [x] **Phase 12: Continuous Integration & Deployment (CI/CD)** _(បានបញ្ចប់ជោគជ័យ)_
   - [x] Lesson 12.1: GitHub Actions CI Pipeline Setup (`.github/workflows/ci.yml`)
-  - [ ] Lesson 12.2: Cloudflare Pages Web3 Frontend Deployment
+  - [x] Lesson 12.2: Cloudflare Pages / Workers Web3 Frontend Deployment (`https://cryptovault.crypten.workers.dev/`)
+- [x] **Phase 13: Block Explorer Contract Verification** _(បានបញ្ចប់ជោគជ័យ)_
+  - [x] Lesson 13.1: Decentralized & Open-Source Verification (Sourcify & Blockscout)
 
 ---
 
@@ -103,3 +106,5 @@
   - Production build ជោគជ័យ (`dist/` output រួចរាល់សម្រាប់ Cloudflare Pages)។
 - **2026-11-07**: បង្កើត GitHub Actions CI Pipeline (`.github/workflows/ci.yml`) ដោយកំណត់ Ubuntu runner ជាមួយ Node.js 22 និង pnpm 10 សម្រាប់ automate compile, 51 automated unit/integration tests, និង frontend build លើរាល់ push/pull_request ទៅកាន់ main branch។
 - **2026-11-07**: បន្ថែម `pnpm-workspace.yaml` ដើម្បីកំណត់ Monorepo ឱ្យ pnpm install ទាំង root និង frontend packages ស្វ័យប្រវត្តិ ដោះស្រាយបញ្ហា `vue-tsc: not found` លើ Cloud CI។ បង្កើត `wrangler.json` កំណត់ static assets ទៅកាន់ `./frontend/dist` ជាមួយ SPA routing (`single-page-application`) សម្រាប់ការ deploy លើ Cloudflare Workers & Pages។
+- **2026-11-07**: **Deploy Web3 Frontend ទៅកាន់ Cloudflare ដោយជោគជ័យ ១០០%**៖ Live URL ផ្លូវការ: [https://cryptovault.crypten.workers.dev/](https://cryptovault.crypten.workers.dev/) អាចភ្ជាប់ MetaMask លើ Sepolia Testnet, Mint CVG Governance Token, មើលតម្លៃ Live Chainlink ETH/USD និងធ្វើតេស្ត Price-Risk Circuit Breaker បានយ៉ាងរលូន។
+- **2026-11-07**: ផ្ទៀងផ្ទាត់ Smart Contracts ទាំង ៣ ដោយជោគជ័យ ១០០% លើ **Blockscout** និង **Sourcify** (Ethereum Foundation Open Verification Repository) បង្ហាញ Solidity Source Code, ABI និង interactive Read/Write functions ជាសាធារណៈ។
