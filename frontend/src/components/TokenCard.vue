@@ -124,7 +124,12 @@ const buyTokens = async () => {
     buyError.value = null;
     buyTxHash.value = null;
 
-    const ethValue = parseEther(buyAmountEth.value);
+    const ethStr = String(buyAmountEth.value || "0").trim();
+    if (!ethStr || Number(ethStr) <= 0) {
+      throw new Error("សូមបញ្ចូលចំនួន ETH ធំជាង 0");
+    }
+
+    const ethValue = parseEther(ethStr);
     const hash = await walletClient.writeContract({
       address: CONTRACT_ADDRESSES.tokenSale,
       abi: TOKEN_SALE_ABI,
@@ -204,9 +209,8 @@ onMounted(() => {
           <div class="input-row">
             <input
               v-model="buyAmountEth"
-              type="number"
-              step="0.001"
-              min="0.001"
+              type="text"
+              inputmode="decimal"
               placeholder="0.005"
               class="eth-input"
             />
