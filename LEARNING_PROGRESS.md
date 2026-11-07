@@ -102,3 +102,4 @@
   - មុខងារ: MetaMask Wallet Connect (Auto-switch Sepolia), CVG Token Dashboard & Live Minting, Live Chainlink Sepolia Price Feed (4-point checks) និង Interactive Price-Risk Circuit Breaker Simulator។
   - Production build ជោគជ័យ (`dist/` output រួចរាល់សម្រាប់ Cloudflare Pages)។
 - **2026-11-07**: បង្កើត GitHub Actions CI Pipeline (`.github/workflows/ci.yml`) ដោយកំណត់ Ubuntu runner ជាមួយ Node.js 22 និង pnpm 10 សម្រាប់ automate compile, 51 automated unit/integration tests, និង frontend build លើរាល់ push/pull_request ទៅកាន់ main branch។
+- **2026-11-07**: បន្ថែម `pnpm-workspace.yaml` ដើម្បីកំណត់ Monorepo ឱ្យ pnpm install ទាំង root និង frontend packages ស្វ័យប្រវត្តិ ដោះស្រាយបញ្ហា `vue-tsc: not found` លើ Cloud CI។ បង្កើត `wrangler.json` កំណត់ static assets ទៅកាន់ `./frontend/dist` ជាមួយ SPA routing (`single-page-application`) សម្រាប់ការ deploy លើ Cloudflare Workers & Pages។
