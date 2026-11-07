@@ -8,6 +8,8 @@ export const CONTRACT_ADDRESSES = {
   governanceToken: "0x7ce34bcf814660e06956151d20f9471d7b31ef0a" as `0x${string}`,
   priceConsumer: "0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e" as `0x${string}`,
   riskChecker: "0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e" as `0x${string}`,
+  tokenSale: "0xf7744a7c13500ba72f9175ea87dea1352ccad4a0" as `0x${string}`,
+  safeTreasury: "0x72f6E37A87143E6544542355B11f75B152C6f014" as `0x${string}`,
 };
 
 export const TOKEN_ABI = parseAbi([
@@ -33,5 +35,13 @@ export const RISK_CHECKER_ABI = parseAbi([
   "function calculateDeviationBps(uint256 samplePrice, uint256 referencePrice) pure returns (uint256)",
   "function inspectPriceRisk(uint256 samplePrice) view returns (uint8 status, uint256 deviationBps, uint256 referencePrice)",
   "function checkPriceRisk(uint256 samplePrice) returns (uint8 status, uint256 deviationBps, uint256 referencePrice)"
+]);
+
+export const TOKEN_SALE_ABI = parseAbi([
+  "function rate() view returns (uint256)",
+  "function totalEthRaised() view returns (uint256)",
+  "function totalTokensSold() view returns (uint256)",
+  "function treasury() view returns (address)",
+  "function buyTokens(address beneficiary) payable"
 ]);
 

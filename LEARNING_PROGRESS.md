@@ -11,11 +11,12 @@
 
 ## 2. វឌ្ឍនភាពបច្ចុប្បន្ន (Current Status)
 
-- **ដំណាក់កាលបច្ចុប្បន្ន (Current Phase)**: Phase 14 — Real Safe Multisig Governance on Ethereum Sepolia *(បានបញ្ចប់ជោគជ័យ ១០០%)*
-- **ស្ថានភាពគម្រោង (Overall Status)**: **កម្មវិធីសិក្សា, CI/CD Automation, Testnet Deployments, Contract Verifications និង Real Safe Multisig ត្រូវបានបញ្ចប់ពេញលេញ ១០០% ស្របតាមស្តង់ដារវិស្វកម្មស្ថាបត្យកម្ម Blockchain!**
-- **តេស្តសរុប (Total Automated Tests)**: **51 passing tests** (10 test suites, 0 failures)
-- **Live Demo Frontend**: [https://cryptovault.crypten.workers.dev/](https://cryptovault.crypten.workers.dev/)
+- **ដំណាក់កាលបច្ចុប្បន្ន (Current Phase)**: Phase 15 — Token Sale & Treasury (Buy CVG with ETH) *(បានបញ្ចប់ជោគជ័យ ១០០%)*
+- **ស្ថានភាពគម្រោង (Overall Status)**: **កម្មវិធីសិក្សា, CI/CD Automation, Testnet Deployments, Contract Verifications, Real Safe Multisig និង Token Sale (Buy with ETH) ត្រូវបានបញ្ចប់ពេញលេញ ១០០%!**
+- **តេស្តសរុប (Total Automated Tests)**: **56 passing tests** (11 test suites, 0 failures)
+- **Live Demo Frontend**: [https://app.hengcrypten.online/](https://app.hengcrypten.online/)
 - **Live Safe Multisig (2-of-3)**: [`0x72f6E37A87143E6544542355B11f75B152C6f014`](https://sepolia.etherscan.io/address/0x72f6E37A87143E6544542355B11f75B152C6f014)
+- **Token Sale Contract**: [`0xf7744a7c13500ba72f9175ea87dea1352ccad4a0`](https://sepolia.etherscan.io/address/0xf7744a7c13500ba72f9175ea87dea1352ccad4a0)
 
 ---
 
@@ -79,6 +80,10 @@
 - [x] **Phase 14: Real Safe Multisig on Ethereum Sepolia Testnet** _(បានបញ្ចប់ជោគជ័យ)_
   - [x] Lesson 14.1: Deploy Real Safe Account on Sepolia (`0x72f6E37A87143E6544542355B11f75B152C6f014`)
   - [x] Lesson 14.2: Execute Safe Multisig Transaction Lifecycle (Proposal & On-Chain Execution Tx: `0xfff3b51a...`)
+- [x] **Phase 15: Token Sale & Treasury (Buy CVG with ETH)** _(បានបញ្ចប់ជោគជ័យ)_
+  - [x] Lesson 15.1: CryptoVaultTokenSale Implementation & Automated Tests (56/56 tests passing)
+  - [x] Lesson 15.2: Sepolia Testnet Deployment (`0xf7744a...`) & Safe Multisig Treasury Integration
+  - [x] Lesson 15.3: Web3 Frontend "Buy CVG with ETH" Interface (Live on app.hengcrypten.online)
 
 ---
 
@@ -115,3 +120,4 @@
 - **2026-11-07**: **បង្កើត Real Safe Multisig Wallet ដោយជោគជ័យលើ Ethereum Sepolia Testnet** នៅអាសយដ្ឋាន [`0x72f6E37A87143E6544542355B11f75B152C6f014`](https://sepolia.etherscan.io/address/0x72f6E37A87143E6544542355B11f75B152C6f014) ជាមួយ Owners ចំនួន ៣។ ដំណើរការប្រតិបត្តិការដំបូងតាម Safe Proxy ដោយជោគជ័យ ១០០% (Tx: [`0xfff3b51a0de812330920030f7650ef953b0bdafe09a0bc615ee5f98f5f9c2ec8`](https://sepolia.etherscan.io/tx/0xfff3b51a0de812330920030f7650ef953b0bdafe09a0bc615ee5f98f5f9c2ec8))។
 - **2026-11-07**: ធ្វើបច្ចុប្បន្នភាព Threshold នៃ Safe Multisig ពី 1 ទៅជា **2-of-3** ដោយជោគជ័យ ១០០% លើ Sepolia Testnet (Tx: [`0x7c9bfb07d8af1e05a7d9a5bf80b8d26322831ee3cdefabc7d7a36b1fd90874d6`](https://sepolia.etherscan.io/tx/0x7c9bfb07d8af1e05a7d9a5bf80b8d26322831ee3cdefabc7d7a36b1fd90874d6))។ ពេលនេះ Safe ត្រូវបានការពារដោយស្ថាបត្យកម្ម Multi-Signature យ៉ាងតឹងរ៉ឹងបំផុត ដោយទាមទារការចុះហត្ថលេខាយ៉ាងតិច ២ នាក់ មុននឹងប្រតិបត្តិការអាច Execute បាន។
 - **2026-11-07**: អនុវត្ត និងផ្ទៀងផ្ទាត់ដោយជោគជ័យ ១០០% នូវ **Full 2-of-3 Multisig Approval & Execution Lifecycle លើ Ethereum Sepolia**៖ Account Test 3 ស្នើបង្កើត Transaction (1st Signature) ➔ រង់ចាំការអនុម័ត (Queue) ➔ Owner 1 ផ្តល់ការយល់ព្រម (2nd Signature) និង Execute ចូល Sepolia Blockchain (Current Safe Nonce = 4)។
+- **2026-11-07**: បង្កើត និង Deploy កិច្ចសន្យា `CryptoVaultTokenSale.sol` ទៅកាន់ Ethereum Sepolia ([`0xf7744a7c13500ba72f9175ea87dea1352ccad4a0`](https://sepolia.etherscan.io/address/0xf7744a7c13500ba72f9175ea87dea1352ccad4a0)) ភ្ជាប់ `MINTER_ROLE` និង Safe Multisig Treasury (1 ETH = 1,000 CVG)។ បន្ថែមផ្ទាំងទិញកាក់ "Buy CVG with ETH" លើ Web3 UI ផ្តល់លទ្ធភាពឱ្យអ្នកប្រើប្រាស់ទូទៅទិញកាក់ CVG ដោយផ្ទាល់។ Unit tests កើនឡើងដល់ ៥៦/៥៦ Tests Pass ១០០%។
