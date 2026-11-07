@@ -11,8 +11,8 @@
 
 ## 2. វឌ្ឍនភាពបច្ចុប្បន្ន (Current Status)
 
-- **ដំណាក់កាលបច្ចុប្បន្ន (Current Phase)**: Phase 11 — Final Review, Architecture & Documentation *(បានបញ្ចប់ជោគជ័យ ១០០%)*
-- **ស្ថានភាពគម្រោង (Overall Status)**: **កម្មវិធីសិក្សាទាំង ១១ ដំណាក់កាលត្រូវបានបញ្ចប់ពេញលេញដោយជោគជ័យ! (Curriculum 100% Completed)**
+- **ដំណាក់កាលបច្ចុប្បន្ន (Current Phase)**: Phase 12 — Continuous Integration & Deployment (CI/CD) *(កំពុងអនុវត្ត)*
+- **ស្ថានភាពគម្រោង (Overall Status)**: **Smart Contracts Curriculum (Phase 0-11) បញ្ចប់ ១០០% — កំពុងរៀបចំ CI/CD Automation & Deployment**
 - **តេស្តសរុប (Total Automated Tests)**: **51 passing tests** (10 test suites, 0 failures)
 
 ---
@@ -69,6 +69,9 @@
   - [x] Lesson 11.1: System Architecture Diagram, Contracts & Roles Documentation
   - [x] Lesson 11.2: Complete Test Suite Verification (51 Passing Tests) & Demonstration Checklist
   - [x] Lesson 11.3: Security Analysis, Known Limitations & Final Comprehensive Knowledge Review
+- [ ] **Phase 12: Continuous Integration & Deployment (CI/CD)**
+  - [x] Lesson 12.1: GitHub Actions CI Pipeline Setup (`.github/workflows/ci.yml`)
+  - [ ] Lesson 12.2: Cloudflare Pages Web3 Frontend Deployment
 
 ---
 
@@ -98,3 +101,4 @@
   - ថតគម្រោង: `frontend/`
   - មុខងារ: MetaMask Wallet Connect (Auto-switch Sepolia), CVG Token Dashboard & Live Minting, Live Chainlink Sepolia Price Feed (4-point checks) និង Interactive Price-Risk Circuit Breaker Simulator។
   - Production build ជោគជ័យ (`dist/` output រួចរាល់សម្រាប់ Cloudflare Pages)។
+- **2026-11-07**: បង្កើត GitHub Actions CI Pipeline (`.github/workflows/ci.yml`) ដោយកំណត់ Ubuntu runner ជាមួយ Node.js 22 និង pnpm 10 សម្រាប់ automate compile, 51 automated unit/integration tests, និង frontend build លើរាល់ push/pull_request ទៅកាន់ main branch។
