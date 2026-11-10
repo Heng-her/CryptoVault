@@ -258,4 +258,27 @@ h3 {
   border-radius: 8px;
   font-size: 0.85rem;
 }
+
+@media (max-width: 640px) {
+  .card {
+    padding: 16px;
+  }
+
+  .price-display {
+    padding: 14px;
+  }
+
+  .price-value {
+    font-size: 1.7rem;
+  }
+
+  .checks-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
 </style>

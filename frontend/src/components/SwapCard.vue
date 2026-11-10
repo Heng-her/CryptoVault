@@ -898,5 +898,41 @@ h3 {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+@media (max-width: 640px) {
+  .card {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .reserves-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .res-divider {
+    display: none;
+  }
+
+  .res-item:last-child {
+    grid-column: span 2;
+  }
+
+  .crypto-input {
+    font-size: 1.1rem;
+  }
+
+  .tab-btn {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+
+  .full-width {
+    padding: 10px;
+    font-size: 0.88rem;
+  }
+}
 </style>
 

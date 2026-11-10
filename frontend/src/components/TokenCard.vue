@@ -624,4 +624,47 @@ h3 {
   border-radius: 8px;
   font-size: 0.88rem;
 }
+
+@media (max-width: 640px) {
+  .card {
+    padding: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-box {
+    padding: 12px;
+  }
+
+  .stat-value {
+    font-size: 1.15rem;
+  }
+
+  .buy-section {
+    padding: 14px;
+  }
+
+  .buy-title {
+    font-size: 0.95rem;
+  }
+
+  .rate-badge {
+    font-size: 0.72rem;
+  }
+
+  .btn-buy,
+  .btn-mint {
+    padding: 10px;
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>

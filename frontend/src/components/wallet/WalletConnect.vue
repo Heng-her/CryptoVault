@@ -141,5 +141,36 @@ const ethUsdValue = computed(() => {
   font-size: 0.75rem;
   font-weight: 600;
 }
+
+@media (max-width: 640px) {
+  .wallet-bar {
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .wallet-status {
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .account-pill {
+    font-size: 0.8rem;
+    max-width: 100%;
+    border-radius: 12px;
+  }
+
+  .balance-display {
+    padding: 4px 8px;
+  }
+
+  .balance-eth {
+    font-size: 0.78rem;
+  }
+
+  .balance-usd {
+    font-size: 0.7rem;
+  }
+}
 </style>
 

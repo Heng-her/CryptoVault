@@ -423,5 +423,43 @@ input:focus {
   border-radius: 8px;
   font-size: 0.85rem;
 }
+
+@media (max-width: 640px) {
+  .card {
+    padding: 16px;
+  }
+
+  .status-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .deviation-badge {
+    align-self: flex-start;
+    padding: 6px 12px;
+    font-size: 1.1rem;
+  }
+
+  .simulator-box {
+    padding: 14px;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .btn-check {
+    width: 100%;
+  }
+
+  .btn-preset {
+    flex: 1;
+    text-align: center;
+  }
+}
 </style>
 

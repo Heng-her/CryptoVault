@@ -77,7 +77,12 @@ import RiskCheckerCard from "./components/RiskCheckerCard.vue";
 }
 
 .brand-icon {
-  border-radius: 100%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(56, 189, 248, 0.3);
 }
 
 .brand-title {
@@ -125,6 +130,54 @@ import RiskCheckerCard from "./components/RiskCheckerCard.vue";
 @media (max-width: 900px) {
   .dashboard-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-layout {
+    gap: 16px;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding-bottom: 14px;
+  }
+
+  .brand {
+    gap: 12px;
+  }
+
+  .brand-title {
+    font-size: 1.4rem;
+  }
+
+  .brand-sub {
+    font-size: 0.8rem;
+  }
+
+  .network-strip {
+    font-size: 0.78rem;
+    padding: 8px 12px;
+    line-height: 1.4;
+  }
+
+  .grid-col,
+  .flex-col {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-title {
+    font-size: 1.25rem;
   }
 }
 
