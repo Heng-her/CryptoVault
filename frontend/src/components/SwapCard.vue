@@ -287,19 +287,20 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="card">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="icon">🔄</span>
+  <div class="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col gap-5">
+    <!-- Header -->
+    <div class="flex justify-between items-center flex-wrap gap-3">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl sm:text-3xl shrink-0">🔄</span>
         <div>
-          <h3>CryptoVault DEX Swap</h3>
-          <p class="subtitle">AMM Constant Product (x * y = k) • 0.3% Fee</p>
+          <h3 class="m-0 text-base sm:text-lg font-bold text-slate-100">CryptoVault DEX Swap</h3>
+          <p class="m-0 mt-0.5 text-xs text-slate-400">AMM Constant Product (x * y = k) • 0.3% Fee</p>
         </div>
       </div>
-      <div class="header-actions">
+      <div class="flex items-center gap-2">
         <button
           @click="fetchSwapData"
-          class="refresh-btn"
+          class="text-xs px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-md transition-colors border-none cursor-pointer font-medium disabled:opacity-50"
           :disabled="isRefreshing"
           title="Refresh Reserves"
         >
@@ -308,7 +309,8 @@ onMounted(() => {
         <a
           :href="`https://sepolia.etherscan.io/address/${CONTRACT_ADDRESSES.swap}`"
           target="_blank"
-          class="badge-link"
+          rel="noopener noreferrer"
+          class="text-sky-400 text-xs px-2.5 py-1 bg-sky-500/10 hover:bg-sky-500/20 rounded-md transition-colors no-underline font-medium"
         >
           Etherscan ↗
         </a>
@@ -316,81 +318,79 @@ onMounted(() => {
     </div>
 
     <!-- Pool Liquidity Reserves Summary -->
-    <div class="reserves-panel">
-      <div class="res-item">
-        <span class="res-label">💧 ETH Reserve</span>
-        <span class="res-val">{{ formattedEthReserve }} ETH</span>
-        <span v-if="ethPriceUsd > 0" class="res-sub-usd">≈ {{ ethReserveUsd }}</span>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 bg-slate-950/60 border border-slate-800/80 rounded-xl">
+      <div class="flex flex-col gap-0.5 text-center sm:text-left">
+        <span class="text-xs text-slate-400 font-medium">💧 ETH Reserve</span>
+        <span class="text-sm sm:text-base font-bold text-slate-100 font-mono">{{ formattedEthReserve }} ETH</span>
+        <span v-if="ethPriceUsd > 0" class="text-xs text-sky-400 font-mono font-medium">≈ {{ ethReserveUsd }}</span>
       </div>
-      <div class="res-divider"></div>
-      <div class="res-item">
-        <span class="res-label">🪙 CVG Reserve</span>
-        <span class="res-val">{{ formattedTokenReserve }} CVG</span>
-        <span v-if="ethPriceUsd > 0" class="res-sub-usd">≈ {{ tokenReserveUsd }}</span>
+      <div class="flex flex-col gap-0.5 text-center sm:text-left border-t sm:border-t-0 sm:border-l border-slate-800/80 pt-2 sm:pt-0 sm:pl-3">
+        <span class="text-xs text-slate-400 font-medium">🪙 CVG Reserve</span>
+        <span class="text-sm sm:text-base font-bold text-slate-100 font-mono">{{ formattedTokenReserve }} CVG</span>
+        <span v-if="ethPriceUsd > 0" class="text-xs text-sky-400 font-mono font-medium">≈ {{ tokenReserveUsd }}</span>
       </div>
-      <div class="res-divider"></div>
-      <div class="res-item">
-        <span class="res-label">📊 Pool Rate</span>
-        <span class="res-val">1 ETH ≈ {{ spotRate }} CVG</span>
-        <span v-if="ethPriceUsd > 0" class="res-sub-usd">1 CVG ≈ {{ cvgPriceFormatted }}</span>
+      <div class="flex flex-col gap-0.5 text-center sm:text-left border-t sm:border-t-0 sm:border-l border-slate-800/80 pt-2 sm:pt-0 sm:pl-3">
+        <span class="text-xs text-slate-400 font-medium">📊 Pool Rate</span>
+        <span class="text-sm sm:text-base font-bold text-slate-100 font-mono">1 ETH ≈ {{ spotRate }} CVG</span>
+        <span v-if="ethPriceUsd > 0" class="text-xs text-sky-400 font-mono font-medium">1 CVG ≈ {{ cvgPriceFormatted }}</span>
       </div>
     </div>
 
     <!-- Direction Selector Tabs -->
-    <div class="tabs-container">
+    <div class="grid grid-cols-2 gap-2 p-1 bg-slate-950/70 border border-slate-800/80 rounded-xl">
       <button
-        class="tab-btn"
-        :class="{ active: mode === 'ETH_TO_CVG' }"
+        class="py-2.5 px-3 rounded-lg font-bold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 transition-all cursor-pointer border-none"
+        :class="mode === 'ETH_TO_CVG' ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30' : 'text-slate-400 bg-transparent hover:text-slate-200'"
         @click="mode !== 'ETH_TO_CVG' && switchMode()"
       >
         <span>⚡ ទិញ CVG</span>
-        <span class="tab-sub">ETH ➔ CVG</span>
+        <span class="text-[0.7rem] sm:text-xs font-normal opacity-80">ETH ➔ CVG</span>
       </button>
       <button
-        class="tab-btn"
-        :class="{ active: mode === 'CVG_TO_ETH' }"
+        class="py-2.5 px-3 rounded-lg font-bold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 transition-all cursor-pointer border-none"
+        :class="mode === 'CVG_TO_ETH' ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30' : 'text-slate-400 bg-transparent hover:text-slate-200'"
         @click="mode !== 'CVG_TO_ETH' && switchMode()"
       >
         <span>💰 លក់ CVG</span>
-        <span class="tab-sub">CVG ➔ ETH</span>
+        <span class="text-[0.7rem] sm:text-xs font-normal opacity-80">CVG ➔ ETH</span>
       </button>
     </div>
 
     <!-- Swap Form -->
-    <div class="swap-box">
+    <div class="bg-slate-950/40 border border-slate-800/80 rounded-xl p-4 sm:p-5 flex flex-col gap-4">
       <!-- Input Asset -->
-      <div class="input-group">
-        <div class="input-header">
-          <label class="input-label">
+      <div class="flex flex-col gap-1.5">
+        <div class="flex justify-between items-center text-xs font-semibold text-slate-300 flex-wrap gap-1">
+          <label>
             {{ mode === 'ETH_TO_CVG' ? 'ចំនួន ETH ដែលត្រូវបង់ (You Pay)' : 'ចំនួន CVG ដែលត្រូវលក់ (You Pay)' }}
           </label>
-          <div class="balance-line">
-            <span class="bal-text">
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span>
               សមតុល្យ:
-              <strong>
+              <strong class="text-slate-200 font-semibold">
                 {{ mode === 'ETH_TO_CVG' ? `${balance} ETH` : `${formattedUserCvg} CVG` }}
               </strong>
-              <span v-if="ethPriceUsd > 0" class="bal-usd">
+              <span v-if="ethPriceUsd > 0" class="text-sky-400 ml-1 font-mono font-medium">
                 (≈ {{ mode === 'ETH_TO_CVG' ? userEthUsd : userCvgUsd }})
               </span>
             </span>
-            <button class="max-btn" @click="setMax" type="button">MAX</button>
+            <button class="px-1.5 py-0.5 text-[0.7rem] bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 font-bold rounded cursor-pointer border-none transition-colors" @click="setMax" type="button">MAX</button>
           </div>
         </div>
 
-        <div class="input-wrapper">
+        <div class="relative flex items-center bg-slate-900 border border-slate-700/80 focus-within:border-sky-400 focus-within:ring-1 focus-within:ring-sky-400 rounded-xl overflow-hidden px-3.5 py-2.5 transition-all">
           <input
             v-model="payAmount"
             type="text"
             inputmode="decimal"
             placeholder="0.0"
-            class="crypto-input"
+            class="w-full bg-transparent border-none text-sm sm:text-base font-mono text-slate-100 outline-none p-0"
           />
-          <div class="asset-col">
-            <span class="asset-tag">
+          <div class="flex flex-col items-end shrink-0 ml-2">
+            <span class="text-xs sm:text-sm font-bold text-slate-200 bg-slate-800 px-2 py-0.5 rounded-md">
               {{ mode === 'ETH_TO_CVG' ? 'ETH' : 'CVG' }}
             </span>
-            <span v-if="ethPriceUsd > 0 && Number(payAmount) > 0" class="mini-usd">
+            <span v-if="ethPriceUsd > 0 && Number(payAmount) > 0" class="text-[0.7rem] text-sky-400 font-mono mt-0.5 font-medium">
               ≈ {{ payAmountUsd }}
             </span>
           </div>
@@ -398,30 +398,34 @@ onMounted(() => {
       </div>
 
       <!-- Switch Arrow Button -->
-      <div class="arrow-container">
-        <button @click="switchMode" class="switch-direction-btn" title="ប្តូរទិសដៅដោះដូរ">
+      <div class="flex justify-center -my-1.5 z-10">
+        <button
+          @click="switchMode"
+          class="w-8 h-8 rounded-full bg-slate-800 hover:bg-indigo-600 border border-slate-700 hover:border-indigo-500 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold shadow-md transition-all cursor-pointer"
+          title="ប្តូរទិសដៅដោះដូរ"
+        >
           ⇅
         </button>
       </div>
 
       <!-- Output Asset -->
-      <div class="input-group">
-        <div class="input-header">
-          <label class="input-label">
+      <div class="flex flex-col gap-1.5">
+        <div class="flex justify-between items-center text-xs font-semibold text-slate-300 flex-wrap gap-1">
+          <label>
             {{ mode === 'ETH_TO_CVG' ? 'ចំនួន CVG ទទួលបាន (You Receive)' : 'ចំនួន ETH ទទួលបាន (You Receive)' }}
           </label>
-          <span class="quote-tag">AMM Quote</span>
+          <span class="text-[0.7rem] px-2 py-0.5 bg-slate-800 text-sky-400 font-semibold rounded-full border border-sky-400/20">AMM Quote</span>
         </div>
 
-        <div class="input-wrapper readonly-wrapper">
-          <div class="crypto-input readonly-text">
+        <div class="relative flex items-center bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden px-3.5 py-2.5">
+          <div class="w-full bg-transparent border-none text-sm sm:text-base font-mono text-emerald-400 font-bold outline-none p-0">
             {{ estimatedOut }}
           </div>
-          <div class="asset-col">
-            <span class="asset-tag">
+          <div class="flex flex-col items-end shrink-0 ml-2">
+            <span class="text-xs sm:text-sm font-bold text-slate-200 bg-slate-800 px-2 py-0.5 rounded-md">
               {{ mode === 'ETH_TO_CVG' ? 'CVG' : 'ETH' }}
             </span>
-            <span v-if="ethPriceUsd > 0 && Number(estimatedOut) > 0" class="mini-usd">
+            <span v-if="ethPriceUsd > 0 && Number(estimatedOut) > 0" class="text-[0.7rem] text-sky-400 font-mono mt-0.5 font-medium">
               ≈ {{ estimatedOutUsd }}
             </span>
           </div>
@@ -429,16 +433,16 @@ onMounted(() => {
       </div>
 
       <!-- Pricing & Slippage Details -->
-      <div class="trade-details">
-        <div class="detail-row">
+      <div class="bg-slate-900/50 border border-slate-800/60 rounded-xl p-3 flex flex-col gap-1.5 text-xs text-slate-400">
+        <div class="flex justify-between items-center">
           <span>កម្រៃជើងសារ Pool (Liquidity Fee):</span>
-          <strong>0.30%</strong>
+          <strong class="text-slate-200 font-semibold">0.30%</strong>
         </div>
-        <div class="detail-row">
+        <div class="flex justify-between items-center">
           <span>អប្បបរមាដែលនឹងទទួលបាន (Slippage 1%):</span>
-          <strong>
+          <strong class="text-slate-200 font-semibold">
             {{ minOut }} {{ mode === 'ETH_TO_CVG' ? 'CVG' : 'ETH' }}
-            <span v-if="ethPriceUsd > 0 && Number(minOut) > 0" class="detail-usd">
+            <span v-if="ethPriceUsd > 0 && Number(minOut) > 0" class="text-sky-400 ml-1 font-mono font-medium">
               (≈ {{ formatUsd(Number(minOut) * (mode === 'ETH_TO_CVG' ? cvgPriceUsd : ethPriceUsd)) }})
             </span>
           </strong>
@@ -446,17 +450,18 @@ onMounted(() => {
       </div>
 
       <!-- Feedback Alerts -->
-      <div v-if="swapError" class="alert-box error-alert">
+      <div v-if="swapError" class="p-3 bg-red-500/15 border border-red-500/30 text-red-300 rounded-xl text-xs sm:text-sm">
         <span>❌ {{ swapError }}</span>
       </div>
 
-      <div v-if="successHash" class="alert-box success-alert">
+      <div v-if="successHash" class="p-3 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 rounded-xl text-xs sm:text-sm flex items-center justify-between flex-wrap gap-2">
         <div>
           <span>✅ ដោះដូរដោយជោគជ័យ!</span>
           <a
             :href="`https://sepolia.etherscan.io/tx/${successHash}`"
             target="_blank"
-            class="tx-link"
+            rel="noopener noreferrer"
+            class="text-sky-400 hover:underline font-medium text-xs ml-2"
           >
             មើលលើ Etherscan ↗
           </a>
@@ -464,10 +469,10 @@ onMounted(() => {
       </div>
 
       <!-- Action Buttons -->
-      <div class="actions-wrapper">
+      <div class="pt-2 flex flex-col gap-2">
         <button
           v-if="!isConnected"
-          class="btn-primary full-width"
+          class="w-full py-2.5 sm:py-3 px-4 bg-slate-800 text-slate-400 font-bold rounded-xl text-xs sm:text-sm cursor-not-allowed border-none"
           disabled
         >
           🔒 សូមភ្ជាប់ Wallet ជាមុនសិន
@@ -478,7 +483,7 @@ onMounted(() => {
           v-else-if="needsApproval"
           @click="handleApprove"
           :disabled="isApproving"
-          class="btn-secondary full-width"
+          class="w-full py-2.5 sm:py-3 px-4 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 active:scale-[0.99] text-white font-bold rounded-xl text-xs sm:text-sm shadow-lg shadow-amber-600/25 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed border-none"
         >
           <span v-if="isApproving">⏳ កំពុង Approve CVG Token...</span>
           <span v-else>🔓 អនុញ្ញាត CVG (Approve CVG to Swap)</span>
@@ -489,7 +494,7 @@ onMounted(() => {
           v-else
           @click="handleSwap"
           :disabled="isSwapping || Number(payAmount) <= 0"
-          class="btn-primary full-width"
+          class="w-full py-2.5 sm:py-3 px-4 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 active:scale-[0.99] text-white font-bold rounded-xl text-xs sm:text-sm shadow-lg shadow-indigo-600/25 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed border-none"
         >
           <span v-if="isSwapping">⏳ កំពុងដំណើរការដោះដូរ (Swapping)...</span>
           <span v-else>
@@ -500,439 +505,3 @@ onMounted(() => {
     </div>
   </div>
 </template>
-
-<style scoped>
-.card {
-  background: #0f172a;
-  border: 1px solid #1e293b;
-  border-radius: 16px;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.card-title-group {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.icon {
-  font-size: 1.8rem;
-}
-
-h3 {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #f8fafc;
-}
-
-.subtitle {
-  margin: 2px 0 0;
-  font-size: 0.8rem;
-  color: #94a3b8;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.refresh-btn {
-  background: #1e293b;
-  border: 1px solid #334155;
-  color: #94a3b8;
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-size: 0.75rem;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.refresh-btn:hover:not(:disabled) {
-  background: #334155;
-  color: #f8fafc;
-}
-
-.badge-link {
-  background: rgba(56, 189, 248, 0.1);
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-size: 0.75rem;
-  text-decoration: none;
-  font-weight: 600;
-  transition: all 0.2s;
-}
-
-.badge-link:hover {
-  background: rgba(56, 189, 248, 0.2);
-}
-
-/* Reserves Panel */
-.reserves-panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 12px;
-  padding: 12px 16px;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.res-item {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.res-label {
-  font-size: 0.72rem;
-  color: #94a3b8;
-}
-
-.res-val {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #38bdf8;
-}
-
-.res-sub-usd {
-  font-size: 0.72rem;
-  color: #cbd5e1;
-  font-weight: 500;
-}
-
-.res-divider {
-  width: 1px;
-  height: 28px;
-  background: #334155;
-}
-
-/* Tabs */
-.tabs-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  background: #0b1120;
-  padding: 4px;
-  border-radius: 10px;
-}
-
-.tab-btn {
-  background: transparent;
-  border: none;
-  border-radius: 8px;
-  padding: 8px 12px;
-  color: #94a3b8;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-weight: 600;
-  font-size: 0.85rem;
-  transition: all 0.2s;
-}
-
-.tab-sub {
-  font-size: 0.7rem;
-  color: #64748b;
-}
-
-.tab-btn.active {
-  background: #1e293b;
-  color: #38bdf8;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-}
-
-.tab-btn.active .tab-sub {
-  color: #94a3b8;
-}
-
-/* Swap Form */
-.swap-box {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.input-group {
-  background: #0b1120;
-  border: 1px solid #1e293b;
-  border-radius: 12px;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.input-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.input-label {
-  font-size: 0.75rem;
-  color: #94a3b8;
-}
-
-.balance-line {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  color: #94a3b8;
-}
-
-.bal-usd {
-  color: #38bdf8;
-  font-weight: 500;
-}
-
-.max-btn {
-  background: rgba(56, 189, 248, 0.15);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  color: #38bdf8;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.max-btn:hover {
-  background: rgba(56, 189, 248, 0.3);
-}
-
-.quote-tag {
-  font-size: 0.68rem;
-  background: #1e293b;
-  color: #64748b;
-  padding: 2px 6px;
-  border-radius: 4px;
-}
-
-.input-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.crypto-input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #f8fafc;
-  outline: none;
-}
-
-.readonly-text {
-  color: #38bdf8;
-}
-
-.asset-tag {
-  background: #1e293b;
-  border: 1px solid #334155;
-  color: #f8fafc;
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 0.85rem;
-}
-
-.asset-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
-}
-
-.mini-usd {
-  font-size: 0.7rem;
-  color: #94a3b8;
-}
-
-.detail-usd {
-  color: #38bdf8;
-  font-weight: 600;
-  margin-left: 4px;
-}
-
-.arrow-container {
-  display: flex;
-  justify-content: center;
-  margin: -6px 0;
-}
-
-.switch-direction-btn {
-  background: #1e293b;
-  border: 2px solid #0f172a;
-  color: #38bdf8;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-  transition: all 0.2s;
-}
-
-.switch-direction-btn:hover {
-  background: #38bdf8;
-  color: #0f172a;
-  transform: rotate(180deg);
-}
-
-/* Trade Details */
-.trade-details {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px dashed #334155;
-  border-radius: 8px;
-  padding: 8px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.detail-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.72rem;
-  color: #94a3b8;
-}
-
-.detail-row strong {
-  color: #cbd5e1;
-}
-
-/* Alerts */
-.alert-box {
-  padding: 10px 14px;
-  border-radius: 8px;
-  font-size: 0.8rem;
-}
-
-.error-alert {
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  color: #ef4444;
-}
-
-.success-alert {
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #10b981;
-}
-
-.tx-link {
-  color: #38bdf8;
-  text-decoration: underline;
-  margin-left: 8px;
-  font-weight: 600;
-}
-
-/* Buttons */
-.actions-wrapper {
-  margin-top: 4px;
-}
-
-.full-width {
-  width: 100%;
-  padding: 12px;
-  font-size: 0.95rem;
-  font-weight: 700;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
-  border: none;
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
-}
-
-.btn-primary:hover:not(:disabled) {
-  opacity: 0.95;
-  transform: translateY(-1px);
-}
-
-.btn-primary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.btn-secondary {
-  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
-  border: none;
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
-}
-
-.btn-secondary:hover:not(:disabled) {
-  opacity: 0.95;
-}
-
-.btn-secondary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-@media (max-width: 640px) {
-  .card {
-    padding: 16px;
-    gap: 16px;
-  }
-
-  .reserves-panel {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    padding: 12px;
-  }
-
-  .res-divider {
-    display: none;
-  }
-
-  .res-item:last-child {
-    grid-column: span 2;
-  }
-
-  .crypto-input {
-    font-size: 1.1rem;
-  }
-
-  .tab-btn {
-    padding: 6px 8px;
-    font-size: 0.8rem;
-  }
-
-  .full-width {
-    padding: 10px;
-    font-size: 0.88rem;
-  }
-}
-</style>
-

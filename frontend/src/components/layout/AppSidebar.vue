@@ -10,7 +10,7 @@ export interface SidebarNavItem {
   badge?: number;
 }
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     activeId?: string;
     isOpenMobile?: boolean;
@@ -44,7 +44,7 @@ const { initContext, gsap } = useGsapContext(sidebarRef);
 onMounted(() => {
   if (prefersReducedMotion()) return;
   initContext(() => {
-    gsap.from(".nav-link", {
+    gsap.from(".nav-link-item", {
       x: -10,
       opacity: 0,
       stagger: 0.04,
@@ -63,29 +63,44 @@ const handleSelect = (id: string) => {
 <template>
   <div>
     <!-- Mobile Backdrop Overlay -->
-    <Transition name="fade">
+    <Transition
+      enter-active-class="transition-opacity duration-300"
+      enter-from-class="opacity-0"
+      enter-to-class="opacity-100"
+      leave-active-class="transition-opacity duration-200"
+      leave-from-class="opacity-100"
+      leave-to-class="opacity-0"
+    >
       <div
         v-if="isOpenMobile"
-        class="sidebar-backdrop"
+        class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-40 md:hidden"
         @click="$emit('close-mobile')"
       ></div>
     </Transition>
 
     <!-- Sidebar Container -->
-    <aside ref="sidebarRef" :class="['app-sidebar', { 'is-open-mobile': isOpenMobile }]">
+    <aside
+      ref="sidebarRef"
+      :class="[
+        'fixed md:static inset-y-0 left-0 z-50 w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between transition-transform duration-300',
+        isOpenMobile ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+      ]"
+    >
       <!-- Sidebar Header / Logo -->
-      <div class="sidebar-header">
-        <div class="brand-group">
-          <img src="/image.png" alt="CryptoVault Logo" class="brand-logo" />
-          <div class="brand-text">
-            <span class="brand-name">CryptoVault</span>
-            <span class="brand-tag">Safe 2-of-3</span>
+      <div class="p-4 sm:p-5 flex items-center justify-between border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <img src="/image.png" alt="CryptoVault Logo" class="w-9 h-9 rounded-full object-cover border border-sky-400/30" />
+          <div class="flex flex-col">
+            <span class="font-extrabold text-base text-slate-100 bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
+              CryptoVault
+            </span>
+            <span class="text-[0.65rem] text-sky-400 font-semibold tracking-wider uppercase">Safe 2-of-3</span>
           </div>
         </div>
         <!-- Close button visible only on mobile -->
         <button
           type="button"
-          class="mobile-close-btn"
+          class="md:hidden text-slate-400 hover:text-white p-1 rounded-lg bg-slate-800 text-sm cursor-pointer border-none"
           aria-label="Close navigation"
           @click="$emit('close-mobile')"
         >
@@ -94,16 +109,23 @@ const handleSelect = (id: string) => {
       </div>
 
       <!-- Navigation Menu -->
-      <nav class="sidebar-nav">
+      <nav class="p-3 flex flex-col gap-1 overflow-y-auto flex-1">
         <button
           v-for="item in navItems"
           :key="item.id"
           type="button"
-          :class="['nav-link', { active: activeId === item.id }]"
+          :class="[
+            'nav-link-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer border-none text-left',
+            activeId === item.id
+              ? 'bg-indigo-600/20 text-sky-400 border border-sky-400/20'
+              : 'text-slate-400 bg-transparent hover:bg-slate-800/70 hover:text-slate-200'
+          ]"
           @click="handleSelect(item.id)"
         >
-          <span class="nav-icon">{{ item.icon }}</span>
-          <span class="nav-label">{{ item.label }}</span>
+          <div class="flex items-center gap-3">
+            <span class="text-base shrink-0">{{ item.icon }}</span>
+            <span>{{ item.label }}</span>
+          </div>
 
           <!-- Approvals Count Badge -->
           <AppBadge
@@ -117,221 +139,15 @@ const handleSelect = (id: string) => {
       </nav>
 
       <!-- Sidebar Footer Info -->
-      <div class="sidebar-footer">
-        <div class="network-indicator">
-          <span class="pulse-dot"></span>
-          <div class="network-meta">
-            <span class="network-name">Sepolia Testnet</span>
-            <span class="network-threshold">Threshold: 2-of-3</span>
+      <div class="p-4 border-t border-slate-800">
+        <div class="flex items-center gap-2.5 bg-slate-950/60 border border-slate-800/80 rounded-xl p-2.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981] shrink-0"></span>
+          <div class="flex flex-col">
+            <span class="text-xs font-bold text-slate-200">Sepolia Testnet</span>
+            <span class="text-[0.68rem] text-slate-400">Threshold: 2-of-3</span>
           </div>
         </div>
       </div>
     </aside>
   </div>
 </template>
-
-<style scoped>
-.app-sidebar {
-  width: 250px;
-  background: #0f172a;
-  border-right: 1px solid #1e293b;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 20px 16px;
-  height: 100%;
-  min-height: 100vh;
-  box-sizing: border-box;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 50;
-}
-
-/* Header */
-.sidebar-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #1e293b;
-  margin-bottom: 16px;
-}
-
-.brand-group {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-logo {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.brand-name {
-  font-size: 1.15rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  line-height: 1.2;
-}
-
-.brand-tag {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #94a3b8;
-  letter-spacing: 0.05em;
-}
-
-.mobile-close-btn {
-  display: none;
-  background: transparent;
-  border: none;
-  color: #94a3b8;
-  font-size: 1.1rem;
-  cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 6px;
-}
-
-.mobile-close-btn:hover {
-  color: #ffffff;
-  background: #1e293b;
-}
-
-/* Nav links */
-.sidebar-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-}
-
-.nav-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  color: #94a3b8;
-  font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: left;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  width: 100%;
-}
-
-.nav-link:hover {
-  background: #1e293b;
-  color: #f1f5f9;
-}
-
-.nav-link.active {
-  background: linear-gradient(90deg, rgba(56, 189, 248, 0.15) 0%, rgba(129, 140, 248, 0.1) 100%);
-  border-color: rgba(56, 189, 248, 0.35);
-  color: #38bdf8;
-}
-
-.nav-icon {
-  font-size: 1.15rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.nav-label {
-  flex: 1;
-}
-
-/* Footer info */
-.sidebar-footer {
-  border-top: 1px solid #1e293b;
-  padding-top: 16px;
-  margin-top: 16px;
-}
-
-.network-indicator {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: #0b1120;
-  border: 1px solid #1e293b;
-  border-radius: 10px;
-  padding: 10px 12px;
-}
-
-.pulse-dot {
-  width: 8px;
-  height: 8px;
-  background: #10b981;
-  border-radius: 50%;
-  box-shadow: 0 0 8px #10b981;
-  flex-shrink: 0;
-}
-
-.network-meta {
-  display: flex;
-  flex-direction: column;
-}
-
-.network-name {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #e2e8f0;
-}
-
-.network-threshold {
-  font-size: 0.7rem;
-  color: #94a3b8;
-}
-
-/* Mobile responsive drawer */
-@media (max-width: 1024px) {
-  .app-sidebar {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    transform: translateX(-100%);
-    box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
-  }
-
-  .app-sidebar.is-open-mobile {
-    transform: translateX(0);
-  }
-
-  .mobile-close-btn {
-    display: block;
-  }
-
-  .sidebar-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(11, 15, 25, 0.8);
-    backdrop-filter: blur(4px);
-    z-index: 40;
-  }
-}
-
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.2s ease;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-</style>

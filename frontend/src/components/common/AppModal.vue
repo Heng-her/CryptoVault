@@ -48,27 +48,45 @@ onUnmounted(() => {
 
 <template>
   <Teleport to="body">
-    <Transition name="modal-fade">
-      <div v-if="isOpen" class="modal-backdrop" @click.self="$emit('close')">
-        <div class="modal-container" :style="{ maxWidth }">
+    <Transition
+      enter-active-class="transition duration-200 ease-out"
+      enter-from-class="opacity-0"
+      enter-to-class="opacity-100"
+      leave-active-class="transition duration-150 ease-in"
+      leave-from-class="opacity-100"
+      leave-to-class="opacity-0"
+    >
+      <div
+        v-if="isOpen"
+        class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50"
+        @click.self="$emit('close')"
+      >
+        <div
+          class="w-full bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+          :style="{ maxWidth }"
+        >
           <!-- Modal Header -->
-          <div class="modal-header">
+          <div class="flex justify-between items-start p-5 sm:p-6 border-b border-slate-800">
             <div>
-              <h3 v-if="title" class="modal-title">{{ title }}</h3>
-              <p v-if="subtitle" class="modal-subtitle">{{ subtitle }}</p>
+              <h3 v-if="title" class="m-0 text-base sm:text-lg font-bold text-slate-100">{{ title }}</h3>
+              <p v-if="subtitle" class="m-0 mt-1 text-xs text-slate-400">{{ subtitle }}</p>
             </div>
-            <button class="modal-close-btn" @click="$emit('close')" aria-label="Close">
+            <button
+              class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer"
+              @click="$emit('close')"
+              aria-label="Close"
+            >
               ✕
             </button>
           </div>
 
           <!-- Modal Body -->
-          <div class="modal-body">
+          <div class="p-5 sm:p-6 flex flex-col gap-4 overflow-y-auto max-h-[80vh]">
             <slot />
           </div>
 
           <!-- Modal Footer -->
-          <div v-if="$slots.footer" class="modal-footer">
+          <div v-if="$slots.footer" class="p-4 sm:p-5 border-t border-slate-800 flex justify-end gap-3 bg-slate-950/40">
             <slot name="footer" />
           </div>
         </div>
@@ -76,99 +94,3 @@ onUnmounted(() => {
     </Transition>
   </Teleport>
 </template>
-
-<style scoped>
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(11, 15, 25, 0.75);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  z-index: 9999;
-}
-
-.modal-container {
-  width: 100%;
-  background: #0f172a;
-  border: 1px solid #1e293b;
-  border-radius: 18px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 20px 24px;
-  border-bottom: 1px solid #1e293b;
-}
-
-.modal-title {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #f8fafc;
-}
-
-.modal-subtitle {
-  margin: 4px 0 0;
-  font-size: 0.85rem;
-  color: #94a3b8;
-}
-
-.modal-close-btn {
-  background: #1e293b;
-  border: 1px solid #334155;
-  color: #94a3b8;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.9rem;
-  transition: all 0.2s;
-}
-
-.modal-close-btn:hover {
-  background: #334155;
-  color: #ffffff;
-}
-
-.modal-body {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  overflow-y: auto;
-  max-height: 80vh;
-}
-
-.modal-footer {
-  padding: 16px 24px;
-  border-top: 1px solid #1e293b;
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  background: rgba(15, 23, 42, 0.5);
-}
-
-/* Transitions */
-.modal-fade-enter-active,
-.modal-fade-leave-active {
-  transition: opacity 0.2s ease;
-}
-
-.modal-fade-enter-from,
-.modal-fade-leave-to {
-  opacity: 0;
-}
-</style>
-

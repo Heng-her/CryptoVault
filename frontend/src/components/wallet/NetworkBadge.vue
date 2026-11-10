@@ -24,16 +24,19 @@ const isSupported = computed(() => {
 </script>
 
 <template>
-  <div class="network-badge-wrapper">
+  <div class="inline-flex items-center gap-2">
     <AppBadge v-if="isSupported" variant="info" dot size="md">
       {{ chainName }}
     </AppBadge>
 
-    <div v-else-if="chainId" class="unsupported-box">
+    <div v-else-if="chainId" class="inline-flex items-center gap-1.5">
       <AppBadge variant="danger" dot size="md">
         Wrong Network (ID: {{ chainId }})
       </AppBadge>
-      <button class="switch-btn" @click="$emit('switchNetwork')">
+      <button
+        class="bg-amber-500 hover:opacity-90 text-slate-950 font-bold px-2 py-0.5 rounded text-xs transition-opacity cursor-pointer border-none"
+        @click="$emit('switchNetwork')"
+      >
         ប្តូរទៅ Sepolia
       </button>
     </div>
@@ -43,34 +46,3 @@ const isSupported = computed(() => {
     </AppBadge>
   </div>
 </template>
-
-<style scoped>
-.network-badge-wrapper {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.unsupported-box {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.switch-btn {
-  background: #f59e0b;
-  color: #0b0f19;
-  border: none;
-  border-radius: 6px;
-  padding: 3px 8px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-.switch-btn:hover {
-  opacity: 0.9;
-}
-</style>
-

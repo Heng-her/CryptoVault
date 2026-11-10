@@ -40,93 +40,32 @@ const formattedUsd = computed(() => {
   }
   return formatUsd(props.usdValue);
 });
+
+const sizeClasses = computed(() => {
+  switch (props.size) {
+    case "sm":
+      return { num: "text-sm", sym: "text-xs", usd: "text-xs" };
+    case "lg":
+      return { num: "text-2xl sm:text-3xl", sym: "text-sm sm:text-base", usd: "text-sm sm:text-base" };
+    case "md":
+    default:
+      return { num: "text-lg sm:text-xl", sym: "text-xs sm:text-sm", usd: "text-xs sm:text-sm" };
+  }
+});
 </script>
 
 <template>
-  <div :class="['wallet-balance-box', `size-${size}`]">
-    <div v-if="loading" class="balance-skeleton"></div>
+  <div class="flex flex-col">
+    <div v-if="loading" class="w-24 h-6 bg-slate-800 rounded animate-pulse"></div>
 
     <template v-else>
-      <div class="balance-primary">
-        <span class="balance-num">{{ renderedBalance }}</span>
-        <span class="balance-sym">{{ symbol }}</span>
+      <div class="inline-flex items-baseline gap-1">
+        <span :class="['font-bold text-slate-100 font-mono', sizeClasses.num]">{{ renderedBalance }}</span>
+        <span :class="['text-slate-400 font-semibold', sizeClasses.sym]">{{ symbol }}</span>
       </div>
-      <div v-if="formattedUsd" class="balance-usd">
+      <div v-if="formattedUsd" :class="['text-sky-400 font-medium font-mono', sizeClasses.usd]">
         ≈ {{ formattedUsd }}
       </div>
     </template>
   </div>
 </template>
-
-<style scoped>
-.wallet-balance-box {
-  display: flex;
-  flex-direction: column;
-}
-
-.balance-primary {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 4px;
-}
-
-.balance-num {
-  font-weight: 700;
-  color: #f8fafc;
-}
-
-.balance-sym {
-  color: #94a3b8;
-  font-weight: 600;
-}
-
-.balance-usd {
-  color: #38bdf8;
-  font-weight: 500;
-}
-
-/* Sizes */
-.size-sm .balance-num {
-  font-size: 0.95rem;
-}
-.size-sm .balance-sym {
-  font-size: 0.75rem;
-}
-.size-sm .balance-usd {
-  font-size: 0.75rem;
-}
-
-.size-md .balance-num {
-  font-size: 1.25rem;
-}
-.size-md .balance-sym {
-  font-size: 0.85rem;
-}
-.size-md .balance-usd {
-  font-size: 0.85rem;
-}
-
-.size-lg .balance-num {
-  font-size: 1.8rem;
-}
-.size-lg .balance-sym {
-  font-size: 1rem;
-}
-.size-lg .balance-usd {
-  font-size: 0.95rem;
-}
-
-.balance-skeleton {
-  width: 100px;
-  height: 24px;
-  background: #1e293b;
-  border-radius: 6px;
-  animation: pulse 1.5s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-</style>
-

@@ -28,19 +28,19 @@ defineEmits<{
 </script>
 
 <template>
-  <div class="page-header">
-    <div class="title-area">
-      <div class="title-line">
-        <h2 class="main-title">{{ title }}</h2>
+  <div class="flex justify-between items-end flex-wrap gap-4 pb-1 mb-4">
+    <div class="flex flex-col gap-1">
+      <div class="flex items-center gap-2.5">
+        <h2 class="m-0 text-xl sm:text-2xl font-extrabold text-slate-100 leading-tight">{{ title }}</h2>
         <AppBadge v-if="badgeText" variant="info" size="sm">
           {{ badgeText }}
         </AppBadge>
       </div>
-      <p v-if="description" class="sub-description">{{ description }}</p>
+      <p v-if="description" class="m-0 text-xs sm:text-sm text-slate-400">{{ description }}</p>
     </div>
 
     <!-- Actions: either slot or prop button -->
-    <div v-if="$slots.actions || actionLabel" class="actions-area">
+    <div v-if="$slots.actions || actionLabel" class="flex items-center gap-2.5">
       <slot name="actions">
         <AppButton
           v-if="actionLabel"
@@ -56,47 +56,3 @@ defineEmits<{
     </div>
   </div>
 </template>
-
-<style scoped>
-.page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding-bottom: 4px;
-  margin-bottom: 16px;
-}
-
-.title-area {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.title-line {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.main-title {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #f8fafc;
-  line-height: 1.2;
-}
-
-.sub-description {
-  margin: 0;
-  font-size: 0.88rem;
-  color: #94a3b8;
-}
-
-.actions-area {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-</style>

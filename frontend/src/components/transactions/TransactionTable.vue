@@ -35,82 +35,97 @@ const hasSigned = (tx: MultisigTx) => {
 </script>
 
 <template>
-  <div class="tx-table-container">
-    <div v-if="loading" class="table-loading">
+  <div class="w-full bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+    <div v-if="loading" class="p-8 text-center text-slate-400 text-sm">
       <span>⏳ កំពុងទាញយកទិន្នន័យប្រតិបត្តិការ...</span>
     </div>
 
-    <div v-else-if="transactions.length === 0" class="table-empty">
-      <span class="empty-icon">📭</span>
-      <p class="empty-text">{{ emptyMessage }}</p>
+    <div v-else-if="transactions.length === 0" class="p-8 flex flex-col items-center justify-center gap-2 text-slate-400">
+      <span class="text-3xl">📭</span>
+      <p class="text-sm m-0">{{ emptyMessage }}</p>
     </div>
 
-    <div v-else class="table-responsive">
-      <table class="tx-table">
+    <div v-else class="w-full overflow-x-auto">
+      <table class="w-full border-collapse text-left text-xs sm:text-sm text-slate-300">
         <thead>
-          <tr>
-            <th># Nonce</th>
-            <th>ប្រតិបត្តិការ</th>
-            <th>ទៅកាន់ (To)</th>
-            <th>ចំនួន (Value)</th>
-            <th>ហត្ថលេខា (Signs)</th>
-            <th>ស្ថានភាព</th>
-            <th class="text-right">សកម្មភាព</th>
+          <tr class="bg-slate-950/70 border-b border-slate-800 text-slate-400 font-semibold text-xs tracking-wider uppercase">
+            <th class="px-4 py-3"># Nonce</th>
+            <th class="px-4 py-3">ប្រតិបត្តិការ</th>
+            <th class="px-4 py-3">ទៅកាន់ (To)</th>
+            <th class="px-4 py-3">ចំនួន (Value)</th>
+            <th class="px-4 py-3">ហត្ថលេខា (Signs)</th>
+            <th class="px-4 py-3">ស្ថានភាព</th>
+            <th class="px-4 py-3 text-right">សកម្មភាព</th>
           </tr>
         </thead>
-        <tbody>
-          <tr v-for="tx in transactions" :key="tx.id">
-            <td class="nonce-cell">
-              <span class="nonce-pill">#{{ tx.nonce }}</span>
+        <tbody class="divide-y divide-slate-800/60">
+          <tr
+            v-for="tx in transactions"
+            :key="tx.id"
+            class="hover:bg-slate-800/40 transition-colors"
+          >
+            <td class="px-4 py-3">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-400 border border-sky-400/20">
+                #{{ tx.nonce }}
+              </span>
             </td>
-            <td class="desc-cell">
-              <span class="tx-desc">{{ tx.title || 'ផ្ទេរប្រាក់' }}</span>
+            <td class="px-4 py-3 font-medium text-slate-200">
+              {{ tx.title || 'ផ្ទេរប្រាក់' }}
             </td>
-            <td>
+            <td class="px-4 py-3">
               <WalletAddress :address="tx.to" :digits="3" />
             </td>
-            <td>
-              <div class="value-col">
-                <span class="val-eth">{{ tx.value }} ETH</span>
-                <span v-if="tx.valueUsd" class="val-usd">{{ tx.valueUsd }}</span>
+            <td class="px-4 py-3">
+              <div class="flex flex-col">
+                <span class="font-bold text-slate-100 font-mono">{{ tx.value }} ETH</span>
+                <span v-if="tx.valueUsd" class="text-xs text-sky-400 font-mono font-medium">{{ tx.valueUsd }}</span>
               </div>
             </td>
-            <td>
-              <span class="signs-pill" :class="{ 'is-ready': tx.confirmations.length >= tx.requiredConfirmations }">
+            <td class="px-4 py-3">
+              <span
+                :class="[
+                  'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold',
+                  tx.confirmations.length >= tx.requiredConfirmations
+                    ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                    : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
+                ]"
+              >
                 {{ tx.confirmations.length }} / {{ tx.requiredConfirmations }}
               </span>
             </td>
-            <td>
+            <td class="px-4 py-3">
               <TransactionStatus :status="tx.status" />
             </td>
-            <td class="text-right actions-cell">
-              <!-- Confirm / Sign -->
-              <AppButton
-                v-if="!tx.isExecuted && isOwner && !hasSigned(tx)"
-                variant="outline"
-                size="sm"
-                @click="$emit('confirm', tx)"
-              >
-                Sign
-              </AppButton>
+            <td class="px-4 py-3 text-right">
+              <div class="flex items-center justify-end gap-1.5">
+                <!-- Confirm / Sign -->
+                <AppButton
+                  v-if="!tx.isExecuted && isOwner && !hasSigned(tx)"
+                  variant="outline"
+                  size="sm"
+                  @click="$emit('confirm', tx)"
+                >
+                  Sign
+                </AppButton>
 
-              <!-- Execute -->
-              <AppButton
-                v-if="!tx.isExecuted && tx.confirmations.length >= tx.requiredConfirmations"
-                variant="primary"
-                size="sm"
-                @click="$emit('execute', tx)"
-              >
-                Execute
-              </AppButton>
+                <!-- Execute -->
+                <AppButton
+                  v-if="!tx.isExecuted && tx.confirmations.length >= tx.requiredConfirmations"
+                  variant="primary"
+                  size="sm"
+                  @click="$emit('execute', tx)"
+                >
+                  Execute
+                </AppButton>
 
-              <AppButton
-                variant="ghost"
-                size="sm"
-                @click="$emit('view', tx)"
-              >
-                View
-              </AppButton>
+                <AppButton
+                  variant="ghost"
+                  size="sm"
+                  @click="$emit('view', tx)"
+                >
+                  View
+                </AppButton>
+              </div>
             </td>
           </tr>
         </tbody>
@@ -118,117 +133,3 @@ const hasSigned = (tx: MultisigTx) => {
     </div>
   </div>
 </template>
-
-<style scoped>
-.tx-table-container {
-  width: 100%;
-  background: #0f172a;
-  border: 1px solid #1e293b;
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-.table-loading,
-.table-empty {
-  padding: 40px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: #94a3b8;
-  font-size: 0.9rem;
-}
-
-.empty-icon {
-  font-size: 2rem;
-}
-
-.table-responsive {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.tx-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: 0.88rem;
-}
-
-.tx-table th {
-  background: #0b1120;
-  color: #94a3b8;
-  padding: 12px 16px;
-  font-weight: 600;
-  border-bottom: 1px solid #1e293b;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.tx-table td {
-  padding: 14px 16px;
-  border-bottom: 1px solid #1e293b;
-  color: #f1f5f9;
-}
-
-.tx-table tbody tr:hover {
-  background: rgba(30, 41, 59, 0.4);
-}
-
-.nonce-pill {
-  background: #1e293b;
-  color: #38bdf8;
-  border: 1px solid #334155;
-  border-radius: 6px;
-  padding: 2px 6px;
-  font-family: monospace;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.tx-desc {
-  font-weight: 600;
-}
-
-.value-col {
-  display: flex;
-  flex-direction: column;
-}
-
-.val-eth {
-  font-weight: 700;
-}
-
-.val-usd {
-  font-size: 0.75rem;
-  color: #38bdf8;
-}
-
-.signs-pill {
-  display: inline-block;
-  background: #1e293b;
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-weight: 700;
-  font-size: 0.8rem;
-  color: #f59e0b;
-}
-
-.signs-pill.is-ready {
-  color: #10b981;
-}
-
-.actions-cell {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-}
-
-.text-right {
-  text-align: right;
-}
-</style>
-

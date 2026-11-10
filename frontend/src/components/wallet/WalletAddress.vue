@@ -49,82 +49,37 @@ const handleCopy = async () => {
 </script>
 
 <template>
-  <div class="wallet-address-container">
-    <span v-if="label" class="address-label">{{ label }}</span>
+  <div class="inline-flex items-center gap-1.5">
+    <span v-if="label" class="text-xs text-slate-400 font-medium">{{ label }}</span>
 
-    <div class="address-pill">
-      <span class="address-text" :title="address">
+    <div class="inline-flex items-center gap-1 bg-slate-950/80 border border-slate-800 rounded-lg px-2 py-0.5">
+      <span class="font-mono text-xs sm:text-sm text-slate-300 font-medium" :title="address">
         {{ formatAddress(address, digits) }}
       </span>
 
       <!-- Copy Button -->
-      <button v-if="showCopy" type="button" class="action-btn copy-btn" :title="copied ? 'បានចម្លង!' : 'ចម្លង Address'"
-        @click="handleCopy">
-        <span v-if="copied" ref="badgeRef" class="copied-badge">✓</span>
+      <button
+        v-if="showCopy"
+        type="button"
+        class="bg-transparent border-none text-slate-400 hover:text-sky-400 hover:bg-slate-800 p-0.5 sm:px-1 rounded text-xs transition-colors cursor-pointer inline-flex items-center justify-center"
+        :title="copied ? 'បានចម្លង!' : 'ចម្លង Address'"
+        @click="handleCopy"
+      >
+        <span v-if="copied" ref="badgeRef" class="text-emerald-400 font-bold">✓</span>
         <span v-else>📋</span>
       </button>
 
       <!-- Explorer Link -->
-      <a v-if="showExplorer" :href="`https://sepolia.etherscan.io/address/${address}`" target="_blank"
-        rel="noopener noreferrer" class="action-btn explorer-link" title="មើលលើ Etherscan">
+      <a
+        v-if="showExplorer"
+        :href="`https://sepolia.etherscan.io/address/${address}`"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bg-transparent text-slate-400 hover:text-sky-400 hover:bg-slate-800 p-0.5 sm:px-1 rounded text-xs transition-colors cursor-pointer inline-flex items-center justify-center no-underline"
+        title="មើលលើ Etherscan"
+      >
         ↗
       </a>
     </div>
   </div>
 </template>
-
-<style scoped>
-.wallet-address-container {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.address-label {
-  font-size: 0.75rem;
-  color: #94a3b8;
-  font-weight: 500;
-}
-
-.address-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: #0b1120;
-  border: 1px solid #1e293b;
-  border-radius: 8px;
-  padding: 3px 8px;
-}
-
-.address-text {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.85rem;
-  color: #cbd5e1;
-  font-weight: 500;
-}
-
-.action-btn {
-  background: transparent;
-  border: none;
-  color: #94a3b8;
-  padding: 2px 4px;
-  border-radius: 4px;
-  font-size: 0.8rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  transition: all 0.15s;
-}
-
-.action-btn:hover {
-  background: #1e293b;
-  color: #38bdf8;
-}
-
-.copied-badge {
-  color: #10b981;
-  font-weight: bold;
-}
-</style>

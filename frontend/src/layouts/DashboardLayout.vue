@@ -81,7 +81,7 @@ watch(
 </script>
 
 <template>
-  <div class="dashboard-shell">
+  <div class="flex min-h-screen w-full bg-[#0b0f19] text-slate-100 overflow-x-hidden">
     <!-- Sidebar -->
     <slot name="sidebar">
       <AppSidebar
@@ -94,7 +94,7 @@ watch(
     </slot>
 
     <!-- Main Workspace Area -->
-    <div class="workspace-area">
+    <div class="flex-1 flex flex-col min-w-0 min-h-screen bg-[radial-gradient(circle_at_50%_0%,#171c38_0%,#0b0f19_75%)]">
       <!-- Header -->
       <slot name="header">
         <AppHeader
@@ -114,52 +114,11 @@ watch(
       </slot>
 
       <!-- Content Area -->
-      <main ref="contentRef" class="dashboard-content">
-        <div class="content-container">
+      <main ref="contentRef" class="flex-1 p-4 sm:p-6 overflow-y-auto">
+        <div class="content-container max-w-7xl mx-auto flex flex-col gap-5 w-full">
           <slot />
         </div>
       </main>
     </div>
   </div>
 </template>
-
-<style scoped>
-.dashboard-shell {
-  display: flex;
-  min-height: 100vh;
-  width: 100%;
-  background: #0b0f19;
-  color: #f1f5f9;
-  overflow-x: hidden;
-}
-
-.workspace-area {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0; /* Prevents flex children from overflowing */
-  min-height: 100vh;
-  background: radial-gradient(circle at 50% 0%, #171c38 0%, #0b0f19 75%);
-}
-
-.dashboard-content {
-  flex: 1;
-  padding: 24px;
-  overflow-y: auto;
-}
-
-.content-container {
-  max-width: 1280px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-@media (max-width: 768px) {
-  .dashboard-content {
-    padding: 16px;
-  }
-}
-</style>
-

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import type { ButtonVariant, ButtonSize } from "../../types";
 import { useMagnetic } from "../../composables/useMagnetic";
 
@@ -32,6 +32,34 @@ defineEmits<{
 
 const btnRef = ref<HTMLButtonElement | null>(null);
 useMagnetic(btnRef, { disabled: !props.magnetic, strength: 0.22 });
+
+const sizeClasses = computed(() => {
+  switch (props.size) {
+    case "sm":
+      return "px-3 py-1.5 text-xs rounded-lg";
+    case "lg":
+      return "px-5 py-3 text-base rounded-xl";
+    case "md":
+    default:
+      return "px-4 py-2 text-sm rounded-xl";
+  }
+});
+
+const variantClasses = computed(() => {
+  switch (props.variant) {
+    case "secondary":
+      return "bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700 hover:text-white";
+    case "outline":
+      return "bg-transparent text-sky-400 border-sky-400/40 hover:bg-sky-400/10 hover:border-sky-400";
+    case "danger":
+      return "bg-gradient-to-r from-red-600 to-rose-600 text-white hover:from-red-500 hover:to-rose-500 hover:-translate-y-0.5";
+    case "ghost":
+      return "bg-transparent text-slate-400 border-transparent hover:bg-white/5 hover:text-slate-100";
+    case "primary":
+    default:
+      return "bg-gradient-to-r from-sky-600 to-blue-600 text-white shadow-lg shadow-sky-600/25 hover:from-sky-500 hover:to-blue-500 hover:-translate-y-0.5 hover:shadow-sky-600/40";
+  }
+});
 </script>
 
 <template>
@@ -40,138 +68,17 @@ useMagnetic(btnRef, { disabled: !props.magnetic, strength: 0.22 });
     :type="type"
     :disabled="disabled || loading"
     :class="[
-      'app-btn',
-      `btn-${variant}`,
-      `btn-${size}`,
-      { 'btn-block': block, 'btn-loading': loading, 'is-magnetic': magnetic },
+      'inline-flex items-center justify-center gap-2 font-semibold border transition-all duration-200 cursor-pointer select-none whitespace-nowrap active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none',
+      sizeClasses,
+      variantClasses,
+      { 'w-full': block }
     ]"
     @click="$emit('click', $event)"
   >
-    <span v-if="loading" class="spinner" aria-hidden="true"></span>
-    <span v-else-if="icon" class="btn-icon">{{ icon }}</span>
-    <span class="btn-content">
+    <span v-if="loading" class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin shrink-0" aria-hidden="true"></span>
+    <span v-else-if="icon" class="text-base shrink-0">{{ icon }}</span>
+    <span class="truncate">
       <slot />
     </span>
   </button>
 </template>
-
-<style scoped>
-.app-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-family: inherit;
-  font-weight: 600;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  white-space: nowrap;
-  user-select: none;
-}
-
-.app-btn:active:not(:disabled) {
-  transform: scale(0.97);
-}
-
-.app-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none !important;
-}
-
-/* Sizes */
-.btn-sm {
-  padding: 6px 12px;
-  font-size: 0.8rem;
-  border-radius: 8px;
-}
-
-.btn-md {
-  padding: 9px 16px;
-  font-size: 0.9rem;
-}
-
-.btn-lg {
-  padding: 12px 22px;
-  font-size: 1rem;
-  border-radius: 12px;
-}
-
-.btn-block {
-  width: 100%;
-}
-
-/* Variants */
-.btn-primary {
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
-  color: #ffffff;
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
-}
-
-.btn-primary:hover:not(:disabled) {
-  opacity: 0.95;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
-}
-
-.btn-secondary {
-  background: #1e293b;
-  color: #e2e8f0;
-  border-color: #334155;
-}
-
-.btn-secondary:hover:not(:disabled) {
-  background: #334155;
-  color: #ffffff;
-}
-
-.btn-outline {
-  background: transparent;
-  color: #38bdf8;
-  border-color: rgba(56, 189, 248, 0.4);
-}
-
-.btn-outline:hover:not(:disabled) {
-  background: rgba(56, 189, 248, 0.1);
-  border-color: #38bdf8;
-}
-
-.btn-danger {
-  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-  color: #ffffff;
-}
-
-.btn-danger:hover:not(:disabled) {
-  opacity: 0.95;
-  transform: translateY(-1px);
-}
-
-.btn-ghost {
-  background: transparent;
-  color: #94a3b8;
-}
-
-.btn-ghost:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.05);
-  color: #f8fafc;
-}
-
-/* Spinner */
-.spinner {
-  width: 16px;
-  height: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #ffffff;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-</style>
-

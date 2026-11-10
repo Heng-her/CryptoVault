@@ -173,73 +173,83 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="card">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="icon">🪙</span>
+  <div class="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col gap-5">
+    <!-- Header -->
+    <div class="flex justify-between items-center flex-wrap gap-3">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl sm:text-3xl shrink-0">🪙</span>
         <div>
-          <h3>{{ tokenName }}</h3>
-          <p class="subtitle">{{ tokenSymbol }} Token Dashboard & Sale</p>
+          <h3 class="m-0 text-base sm:text-lg font-bold text-slate-100">{{ tokenName }}</h3>
+          <p class="m-0 mt-0.5 text-xs text-slate-400">{{ tokenSymbol }} Token Dashboard & Sale</p>
         </div>
       </div>
       <a
         :href="`https://sepolia.etherscan.io/address/${CONTRACT_ADDRESSES.governanceToken}`"
         target="_blank"
-        class="badge-link"
+        rel="noopener noreferrer"
+        class="text-sky-400 text-xs px-2.5 py-1 bg-sky-500/10 hover:bg-sky-500/20 rounded-md transition-colors no-underline font-medium"
       >
         Etherscan ↗
       </a>
     </div>
 
-    <div class="stats-grid">
-      <div class="stat-box">
-        <span class="stat-label">Total Supply</span>
-        <span class="stat-value">{{ totalSupply }} {{ tokenSymbol }}</span>
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+      <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-3.5 flex flex-col gap-1">
+        <span class="text-xs text-slate-400 font-medium">Total Supply</span>
+        <span class="text-base sm:text-lg font-bold text-slate-100 font-mono">{{ totalSupply }} {{ tokenSymbol }}</span>
       </div>
-      <div class="stat-box highlight">
-        <span class="stat-label">សមតុល្យរបស់អ្នក (Your Balance)</span>
-        <div class="balance-container">
-          <span class="stat-value">{{ isConnected ? `${userBalance} ${tokenSymbol}` : 'សូមភ្ជាប់ Wallet' }}</span>
-          <span v-if="isConnected && ethPriceUsd > 0" class="usd-subtext">≈ {{ userBalanceUsd }}</span>
+      <div class="bg-slate-950/60 border border-sky-500/30 rounded-xl p-3.5 flex flex-col gap-1">
+        <span class="text-xs text-slate-400 font-medium">សមតុល្យរបស់អ្នក (Your Balance)</span>
+        <div class="flex items-baseline gap-2 flex-wrap">
+          <span class="text-base sm:text-lg font-bold text-slate-100 font-mono">
+            {{ isConnected ? `${userBalance} ${tokenSymbol}` : 'សូមភ្ជាប់ Wallet' }}
+          </span>
+          <span v-if="isConnected && ethPriceUsd > 0" class="text-xs sm:text-sm text-sky-400 font-semibold font-mono">
+            ≈ {{ userBalanceUsd }}
+          </span>
         </div>
       </div>
     </div>
 
     <!-- Buy CVG Tokens Section (Public for All Users) -->
-    <div class="buy-section">
-      <div class="buy-header">
-        <div class="buy-title">
+    <div class="bg-slate-950/50 border border-indigo-500/30 rounded-xl p-4 sm:p-5 flex flex-col gap-4">
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between flex-wrap gap-2 text-sm sm:text-base font-bold text-slate-100">
           <span>🛒 ទិញកាក់ {{ tokenSymbol }} ដោយប្រើ Sepolia ETH</span>
-          <span class="rate-badge">1 ETH = {{ saleRate.toLocaleString() }} {{ tokenSymbol }} <span v-if="ethPriceUsd > 0">(1 {{ tokenSymbol }} ≈ {{ cvgPriceFormatted }})</span></span>
+          <span class="text-xs px-2.5 py-1 bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 rounded-full font-semibold">
+            1 ETH = {{ saleRate.toLocaleString() }} {{ tokenSymbol }}
+            <span v-if="ethPriceUsd > 0" class="ml-1">(1 {{ tokenSymbol }} ≈ {{ cvgPriceFormatted }})</span>
+          </span>
         </div>
-        <p class="buy-desc">
+        <p class="text-xs text-slate-400 leading-relaxed m-0">
           អ្នកប្រើប្រាស់ទូទៅអាចទិញកាក់បានដោយសេរី។ ចំណូល ETH នឹងត្រូវបញ្ជូនដោយស្វ័យប្រវត្តិទៅកាន់ 
-          <a :href="`https://sepolia.etherscan.io/address/${CONTRACT_ADDRESSES.safeTreasury}`" target="_blank" class="safe-link">
+          <a :href="`https://sepolia.etherscan.io/address/${CONTRACT_ADDRESSES.safeTreasury}`" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline font-medium">
             Safe Multisig (2-of-3) Treasury ↗
           </a>
         </p>
       </div>
 
-      <div v-if="isConnected" class="buy-input-group">
-        <div class="input-wrapper">
-          <label>ចំនួន ETH ដែលត្រូវទិញ:</label>
-          <div class="input-row">
+      <div v-if="isConnected" class="flex flex-col gap-3.5">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-semibold text-slate-300">ចំនួន ETH ដែលត្រូវទិញ:</label>
+          <div class="relative flex items-center">
             <input
               v-model="buyAmountEth"
               type="text"
               inputmode="decimal"
               placeholder="0.005"
-              class="eth-input"
+              class="w-full bg-slate-900 border border-slate-700 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 rounded-xl px-3.5 py-2.5 pr-14 text-sm font-mono text-slate-100 outline-none transition-all"
             />
-            <span class="input-unit">ETH</span>
+            <span class="absolute right-3.5 text-xs font-bold text-slate-400 pointer-events-none">ETH</span>
           </div>
         </div>
 
-        <div class="estimate-box">
-          <span class="estimate-label">អ្នកនឹងទទួលបាន:</span>
-          <span class="estimate-value">
+        <div class="flex items-center justify-between px-3.5 py-2.5 bg-slate-900/60 border border-slate-800 rounded-xl text-xs sm:text-sm">
+          <span class="text-slate-400">អ្នកនឹងទទួលបាន:</span>
+          <span class="font-bold text-emerald-400 font-mono">
             ~{{ ((Number(buyAmountEth) || 0) * saleRate).toLocaleString() }} {{ tokenSymbol }}
-            <span v-if="ethPriceUsd > 0" class="estimate-usd">
+            <span v-if="ethPriceUsd > 0" class="text-xs text-sky-400 ml-1 font-semibold">
               (≈ {{ formatUsd(((Number(buyAmountEth) || 0) * saleRate) * cvgPriceUsd) }})
             </span>
           </span>
@@ -248,34 +258,34 @@ onMounted(() => {
         <button
           @click="buyTokens"
           :disabled="isBuying || !buyAmountEth || Number(buyAmountEth) <= 0"
-          class="btn-buy"
+          class="w-full py-2.5 sm:py-3 px-4 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 active:scale-[0.99] text-white font-bold rounded-xl text-xs sm:text-sm shadow-lg shadow-indigo-600/25 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed border-none"
         >
           <span v-if="isBuying">⏳ កំពុងដំណើរការទិញលើ Sepolia...</span>
           <span v-else>⚡ ទិញកាក់ {{ tokenSymbol }} ឥឡូវនេះ (Buy Now)</span>
         </button>
 
-        <div v-if="buyTxHash" class="success-message">
-          🎉 ទិញជោគជ័យ! អ្នកទទួលបានកាក់ {{ tokenSymbol }} រួចរាល់ហើយ!
-          <a :href="`https://sepolia.etherscan.io/tx/${buyTxHash}`" target="_blank" class="tx-link">
+        <div v-if="buyTxHash" class="p-3 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 rounded-xl text-xs sm:text-sm flex items-center justify-between flex-wrap gap-2">
+          <span>🎉 ទិញជោគជ័យ! អ្នកទទួលបានកាក់ {{ tokenSymbol }} រួចរាល់ហើយ!</span>
+          <a :href="`https://sepolia.etherscan.io/tx/${buyTxHash}`" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline font-medium text-xs">
             មើល Tx លើ Etherscan ↗
           </a>
         </div>
 
-        <div v-if="buyError" class="error-message">
+        <div v-if="buyError" class="p-3 bg-red-500/15 border border-red-500/30 text-red-300 rounded-xl text-xs sm:text-sm">
           ❌ {{ buyError }}
         </div>
       </div>
 
-      <div v-else class="connect-prompt">
+      <div v-else class="text-center py-4 text-xs sm:text-sm text-slate-400 bg-slate-900/40 border border-slate-800 rounded-xl">
         សូមចុច "ភ្ជាប់ Wallet" ខាងលើដើម្បីទិញកាក់ {{ tokenSymbol }}
       </div>
     </div>
 
     <!-- Admin / Minter Role Section -->
-    <div v-if="isConnected && isMinter" class="action-section">
-      <div class="minter-status">
+    <div v-if="isConnected && isMinter" class="pt-4 border-t border-slate-800 flex flex-col gap-3">
+      <div class="flex items-center justify-between text-xs sm:text-sm text-slate-300">
         <span>តួនាទី Minter: </span>
-        <span class="badge-role role-yes">
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
           ✅ Authorized Minter
         </span>
       </div>
@@ -283,388 +293,22 @@ onMounted(() => {
       <button
         @click="mintTokens"
         :disabled="isMinting"
-        class="btn-mint"
+        class="w-full py-2.5 px-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 active:scale-[0.99] text-white font-bold rounded-xl text-xs sm:text-sm shadow-lg shadow-emerald-600/25 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed border-none"
       >
         <span v-if="isMinting">⏳ កំពុងដំណើរការ Mint លើ Sepolia...</span>
         <span v-else>✨ Admin Mint 100 {{ tokenSymbol }} ចូលកាបូប</span>
       </button>
 
-      <div v-if="txHash" class="success-message">
-        🎉 Mint ជោគជ័យ!
-        <a :href="`https://sepolia.etherscan.io/tx/${txHash}`" target="_blank" class="tx-link">
+      <div v-if="txHash" class="p-3 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 rounded-xl text-xs sm:text-sm flex items-center justify-between flex-wrap gap-2">
+        <span>🎉 Mint ជោគជ័យ!</span>
+        <a :href="`https://sepolia.etherscan.io/tx/${txHash}`" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline font-medium text-xs">
           មើល Transaction ↗
         </a>
       </div>
 
-      <div v-if="mintError" class="error-message">
+      <div v-if="mintError" class="p-3 bg-red-500/15 border border-red-500/30 text-red-300 rounded-xl text-xs sm:text-sm">
         ❌ {{ mintError }}
       </div>
     </div>
   </div>
 </template>
-
-<style scoped>
-.card {
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.card-title-group {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.icon {
-  font-size: 2rem;
-}
-
-h3 {
-  margin: 0;
-  color: #f8fafc;
-  font-size: 1.3rem;
-}
-
-.subtitle {
-  margin: 2px 0 0;
-  color: #94a3b8;
-  font-size: 0.85rem;
-}
-
-.badge-link {
-  color: #38bdf8;
-  text-decoration: none;
-  font-size: 0.85rem;
-  padding: 4px 10px;
-  background: rgba(56, 189, 248, 0.1);
-  border-radius: 6px;
-  border: 1px solid rgba(56, 189, 248, 0.2);
-}
-
-.badge-link:hover {
-  background: rgba(56, 189, 248, 0.2);
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.stat-box {
-  background: #0f172a;
-  border: 1px solid #1e293b;
-  border-radius: 12px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.stat-box.highlight {
-  border-color: rgba(56, 189, 248, 0.3);
-  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-}
-
-.stat-label {
-  color: #94a3b8;
-  font-size: 0.85rem;
-}
-
-.stat-value {
-  color: #f1f5f9;
-  font-size: 1.4rem;
-  font-weight: 700;
-}
-
-.balance-container {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.usd-subtext {
-  color: #38bdf8;
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.estimate-usd {
-  color: #38bdf8;
-  font-weight: 600;
-  margin-left: 4px;
-}
-
-/* Buy Section Styling */
-.buy-section {
-  background: #0f172a;
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  border-radius: 14px;
-  padding: 20px;
-  margin-bottom: 16px;
-}
-
-.buy-header {
-  margin-bottom: 16px;
-}
-
-.buy-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-weight: 700;
-  color: #f8fafc;
-  font-size: 1.05rem;
-}
-
-.rate-badge {
-  background: rgba(56, 189, 248, 0.15);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  color: #38bdf8;
-  padding: 3px 10px;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.buy-desc {
-  margin: 6px 0 0;
-  font-size: 0.82rem;
-  color: #94a3b8;
-  line-height: 1.4;
-}
-
-.safe-link {
-  color: #38bdf8;
-  text-decoration: underline;
-}
-
-.buy-input-group {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.input-wrapper label {
-  display: block;
-  font-size: 0.85rem;
-  color: #cbd5e1;
-  margin-bottom: 6px;
-}
-
-.input-row {
-  display: flex;
-  position: relative;
-  align-items: center;
-}
-
-.eth-input {
-  width: 100%;
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 10px;
-  padding: 10px 50px 10px 14px;
-  color: #f8fafc;
-  font-size: 1.1rem;
-  font-weight: 600;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.eth-input:focus {
-  border-color: #38bdf8;
-}
-
-.input-unit {
-  position: absolute;
-  right: 14px;
-  color: #94a3b8;
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-.estimate-box {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 14px;
-  background: rgba(30, 41, 59, 0.6);
-  border-radius: 8px;
-  font-size: 0.9rem;
-}
-
-.estimate-label {
-  color: #94a3b8;
-}
-
-.estimate-value {
-  color: #34d399;
-  font-weight: 700;
-  font-size: 1.05rem;
-}
-
-.btn-buy {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  color: white;
-  border: none;
-  padding: 13px;
-  border-radius: 10px;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
-}
-
-.btn-buy:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
-}
-
-.btn-buy:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.connect-prompt {
-  text-align: center;
-  padding: 14px;
-  color: #94a3b8;
-  font-size: 0.9rem;
-}
-
-.action-section {
-  border-top: 1px solid #334155;
-  padding-top: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.minter-status {
-  font-size: 0.9rem;
-  color: #cbd5e1;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.badge-role {
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.role-yes {
-  background: rgba(16, 185, 129, 0.2);
-  color: #34d399;
-}
-
-.btn-mint {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-  color: white;
-  border: none;
-  padding: 10px;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 0.9rem;
-  transition: all 0.2s ease;
-}
-
-.btn-mint:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
-}
-
-.btn-mint:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.success-message {
-  padding: 10px;
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid #10b981;
-  color: #6ee7b7;
-  border-radius: 8px;
-  font-size: 0.88rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.tx-link {
-  color: #34d399;
-  text-decoration: underline;
-  font-weight: 600;
-}
-
-.error-message {
-  padding: 10px;
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid #ef4444;
-  color: #fca5a5;
-  border-radius: 8px;
-  font-size: 0.88rem;
-}
-
-@media (max-width: 640px) {
-  .card {
-    padding: 16px;
-  }
-
-  .stats-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .stat-box {
-    padding: 12px;
-  }
-
-  .stat-value {
-    font-size: 1.15rem;
-  }
-
-  .buy-section {
-    padding: 14px;
-  }
-
-  .buy-title {
-    font-size: 0.95rem;
-  }
-
-  .rate-badge {
-    font-size: 0.72rem;
-  }
-
-  .btn-buy,
-  .btn-mint {
-    padding: 10px;
-    font-size: 0.88rem;
-  }
-}
-
-@media (max-width: 420px) {
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>

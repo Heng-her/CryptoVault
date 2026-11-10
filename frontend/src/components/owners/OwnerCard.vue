@@ -10,25 +10,34 @@ defineProps<{
 </script>
 
 <template>
-  <div :class="['owner-card', { 'is-current': owner.isCurrentUser }]">
-    <div class="owner-avatar">
-      <span>👤</span>
-    </div>
-
-    <div class="owner-details">
-      <div class="owner-header-line">
-        <span class="owner-title">
-          {{ owner.name || `Signer ${index !== undefined ? index + 1 : ''}` }}
-        </span>
-        <AppBadge v-if="owner.isCurrentUser" variant="info" size="sm">
-          You (កាបូបអ្នក)
-        </AppBadge>
+  <div
+    :class="[
+      'flex items-center justify-between gap-3 border rounded-xl p-3 sm:px-4 transition-all',
+      owner.isCurrentUser
+        ? 'bg-slate-900/80 border-sky-500/40'
+        : 'bg-slate-950/80 border-slate-800'
+    ]"
+  >
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 bg-slate-800 border border-slate-700 rounded-full flex items-center justify-center text-base shrink-0">
+        <span>👤</span>
       </div>
 
-      <WalletAddress :address="owner.address" :digits="4" />
+      <div class="flex flex-col gap-1">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-xs sm:text-sm text-slate-100">
+            {{ owner.name || `Signer ${index !== undefined ? index + 1 : ''}` }}
+          </span>
+          <AppBadge v-if="owner.isCurrentUser" variant="info" size="sm">
+            You (កាបូបអ្នក)
+          </AppBadge>
+        </div>
+
+        <WalletAddress :address="owner.address" :digits="4" />
+      </div>
     </div>
 
-    <div class="owner-status">
+    <div class="shrink-0">
       <AppBadge v-if="owner.hasConfirmed" variant="success" dot size="sm">
         បានចុះហត្ថលេខា
       </AppBadge>
@@ -38,59 +47,3 @@ defineProps<{
     </div>
   </div>
 </template>
-
-<style scoped>
-.owner-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: #0b1120;
-  border: 1px solid #1e293b;
-  border-radius: 12px;
-  padding: 12px 16px;
-  transition: all 0.2s;
-}
-
-.owner-card.is-current {
-  border-color: rgba(56, 189, 248, 0.4);
-  background: rgba(15, 23, 42, 0.8);
-}
-
-.owner-avatar {
-  width: 36px;
-  height: 36px;
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  flex-shrink: 0;
-}
-
-.owner-details {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex: 1;
-}
-
-.owner-header-line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.owner-title {
-  font-weight: 700;
-  font-size: 0.88rem;
-  color: #f8fafc;
-}
-
-.owner-status {
-  flex-shrink: 0;
-}
-</style>
-

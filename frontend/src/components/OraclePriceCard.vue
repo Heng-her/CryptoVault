@@ -59,226 +59,68 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="card">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="icon">📈</span>
+  <div class="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col gap-5">
+    <!-- Header -->
+    <div class="flex justify-between items-center flex-wrap gap-3">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl sm:text-3xl shrink-0">📈</span>
         <div>
-          <h3>Chainlink Price Oracle</h3>
-          <p class="subtitle">Official Ethereum Sepolia ETH/USD Feed</p>
+          <h3 class="m-0 text-base sm:text-lg font-bold text-slate-100">Chainlink Price Oracle</h3>
+          <p class="m-0 mt-0.5 text-xs text-slate-400">Official Ethereum Sepolia ETH/USD Feed</p>
         </div>
       </div>
-      <button @click="fetchOraclePrice" :disabled="isLoading" class="btn-refresh">
+      <button
+        @click="fetchOraclePrice"
+        :disabled="isLoading"
+        class="text-xs px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-md transition-colors border-none cursor-pointer font-medium disabled:opacity-50"
+      >
         {{ isLoading ? '🔄 កំពុងទាញយក...' : '🔄 Refresh' }}
       </button>
     </div>
 
-    <div class="price-display">
-      <span class="price-label">តម្លៃបច្ចុប្បន្ន (Live Reference Price)</span>
-      <div class="price-value-row">
-        <span class="price-value">{{ livePrice }}</span>
-        <span class="currency-tag">USD / ETH</span>
+    <!-- Live Price Display -->
+    <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-4 sm:p-5 flex flex-col gap-1 items-start">
+      <span class="text-xs text-slate-400 font-medium">តម្លៃបច្ចុប្បន្ន (Live Reference Price)</span>
+      <div class="flex items-baseline gap-2 flex-wrap">
+        <span class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono tracking-tight">{{ livePrice }}</span>
+        <span class="text-xs font-semibold text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded">USD / ETH</span>
       </div>
-      <span class="update-info">ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ: {{ lastUpdated || '...' }}</span>
+      <span class="text-[0.7rem] sm:text-xs text-slate-500 mt-1">ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ: {{ lastUpdated || '...' }}</span>
     </div>
 
-    <div class="security-checklist">
-      <span class="checklist-title">🛡️ ការពារដោយ 4-Point Security Checks:</span>
-      <div class="checks-grid">
-        <div class="check-item">✅ តម្លៃវិជ្ជមាន (> 0)</div>
-        <div class="check-item">✅ ជុំបញ្ចប់សព្វគ្រប់ (updatedAt != 0)</div>
-        <div class="check-item">✅ មិនកកស្ទះ (&le; {{ maxStaleness }} នាទី)</div>
-        <div class="check-item">✅ 18 Decimals Normalized</div>
+    <!-- Security Checklist -->
+    <div class="bg-slate-950/40 border border-slate-800/60 rounded-xl p-3.5 flex flex-col gap-2">
+      <span class="text-xs font-semibold text-slate-300">🛡️ ការពារដោយ 4-Point Security Checks:</span>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-emerald-400 font-medium">
+        <div class="flex items-center gap-1.5">✅ តម្លៃវិជ្ជមាន (&gt; 0)</div>
+        <div class="flex items-center gap-1.5">✅ ជុំបញ្ចប់សព្វគ្រប់ (updatedAt != 0)</div>
+        <div class="flex items-center gap-1.5">✅ មិនកកស្ទះ (&le; {{ maxStaleness }} នាទី)</div>
+        <div class="flex items-center gap-1.5">✅ 18 Decimals Normalized</div>
       </div>
     </div>
 
-    <div class="footer-links">
+    <!-- Footer Links -->
+    <div class="flex items-center gap-3 flex-wrap pt-2 border-t border-slate-800">
       <a
         :href="`https://sepolia.etherscan.io/address/${CONTRACT_ADDRESSES.priceConsumer}`"
         target="_blank"
-        class="feed-link"
+        rel="noopener noreferrer"
+        class="text-sky-400 text-xs hover:underline font-medium"
       >
         Consumer Contract ↗
       </a>
       <a
         href="https://sepolia.etherscan.io/address/0x694AA1769357215DE4FAC081bf1f309aDC325306"
         target="_blank"
-        class="feed-link"
+        rel="noopener noreferrer"
+        class="text-sky-400 text-xs hover:underline font-medium"
       >
         Chainlink Official Feed ↗
       </a>
     </div>
 
-    <div v-if="error" class="error-box">
+    <div v-if="error" class="p-3 bg-red-500/15 border border-red-500/30 text-red-300 rounded-xl text-xs sm:text-sm">
       ⚠️ {{ error }}
     </div>
   </div>
 </template>
-
-<style scoped>
-.card {
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.card-title-group {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.icon {
-  font-size: 2rem;
-}
-
-h3 {
-  margin: 0;
-  color: #f8fafc;
-  font-size: 1.3rem;
-}
-
-.subtitle {
-  margin: 2px 0 0;
-  color: #94a3b8;
-  font-size: 0.85rem;
-}
-
-.btn-refresh {
-  background: #0f172a;
-  border: 1px solid #334155;
-  color: #cbd5e1;
-  padding: 6px 14px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 0.85rem;
-  transition: all 0.2s;
-}
-
-.btn-refresh:hover:not(:disabled) {
-  border-color: #38bdf8;
-  color: #38bdf8;
-}
-
-.price-display {
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
-  border: 1px solid #334155;
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 20px;
-}
-
-.price-label {
-  color: #94a3b8;
-  font-size: 0.85rem;
-  display: block;
-  margin-bottom: 6px;
-}
-
-.price-value-row {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.price-value {
-  color: #38bdf8;
-  font-size: 2.2rem;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-}
-
-.currency-tag {
-  color: #64748b;
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.update-info {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.8rem;
-  color: #64748b;
-}
-
-.security-checklist {
-  background: #0f172a;
-  border-radius: 10px;
-  padding: 14px;
-  margin-bottom: 16px;
-}
-
-.checklist-title {
-  display: block;
-  font-size: 0.85rem;
-  color: #94a3b8;
-  margin-bottom: 8px;
-  font-weight: 600;
-}
-
-.checks-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 8px;
-  font-size: 0.8rem;
-  color: #cbd5e1;
-}
-
-.footer-links {
-  display: flex;
-  gap: 12px;
-}
-
-.feed-link {
-  font-size: 0.8rem;
-  color: #94a3b8;
-  text-decoration: none;
-}
-
-.feed-link:hover {
-  color: #38bdf8;
-  text-decoration: underline;
-}
-
-.error-box {
-  margin-top: 12px;
-  padding: 10px;
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid #ef4444;
-  color: #fca5a5;
-  border-radius: 8px;
-  font-size: 0.85rem;
-}
-
-@media (max-width: 640px) {
-  .card {
-    padding: 16px;
-  }
-
-  .price-display {
-    padding: 14px;
-  }
-
-  .price-value {
-    font-size: 1.7rem;
-  }
-
-  .checks-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-links {
-    flex-direction: column;
-    gap: 6px;
-  }
-}
-</style>

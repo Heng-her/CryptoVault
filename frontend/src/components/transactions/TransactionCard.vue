@@ -45,40 +45,44 @@ const isReadyToExecute = computed(() => {
 </script>
 
 <template>
-  <AppCard class="transaction-card">
+  <AppCard class="w-full">
     <template #header>
-      <div class="tx-card-header">
-        <div class="tx-id-badge">
-          <span class="nonce-tag">#{{ tx.nonce }}</span>
-          <span class="tx-title">{{ tx.title || "ប្រតិបត្តិការផ្ទេរប្រាក់" }}</span>
+      <div class="flex justify-between items-center w-full flex-wrap gap-2">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-400 border border-sky-400/20">
+            #{{ tx.nonce }}
+          </span>
+          <span class="font-bold text-sm sm:text-base text-slate-100">
+            {{ tx.title || "ប្រតិបត្តិការផ្ទេរប្រាក់" }}
+          </span>
         </div>
         <TransactionStatus :status="tx.status" />
       </div>
     </template>
 
     <!-- Details Grid -->
-    <div class="tx-details-grid">
-      <div class="detail-item">
-        <span class="detail-label">ទៅកាន់ (Recipient):</span>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm py-2">
+      <div class="flex flex-col gap-1">
+        <span class="text-xs text-slate-400">ទៅកាន់ (Recipient):</span>
         <WalletAddress :address="tx.to" :digits="4" />
       </div>
 
-      <div class="detail-item">
-        <span class="detail-label">ចំនួនទឹកប្រាក់ (Amount):</span>
-        <div class="amount-line">
-          <span class="amount-eth">{{ tx.value }} ETH</span>
-          <span v-if="tx.valueUsd" class="amount-usd">({{ tx.valueUsd }})</span>
+      <div class="flex flex-col gap-1">
+        <span class="text-xs text-slate-400">ចំនួនទឹកប្រាក់ (Amount):</span>
+        <div class="flex items-baseline gap-1.5">
+          <span class="font-bold text-slate-100 font-mono">{{ tx.value }} ETH</span>
+          <span v-if="tx.valueUsd" class="text-xs text-sky-400 font-mono font-medium">({{ tx.valueUsd }})</span>
         </div>
       </div>
 
-      <div class="detail-item">
-        <span class="detail-label">ស្នើបង្កើតដោយ:</span>
+      <div class="flex flex-col gap-1">
+        <span class="text-xs text-slate-400">ស្នើបង្កើតដោយ:</span>
         <WalletAddress :address="tx.proposedBy" :digits="3" />
       </div>
 
-      <div class="detail-item">
-        <span class="detail-label">កាលបរិច្ឆេទ:</span>
-        <span class="detail-date">{{ formatTimestamp(tx.timestamp) }}</span>
+      <div class="flex flex-col gap-1">
+        <span class="text-xs text-slate-400">កាលបរិច្ឆេទ:</span>
+        <span class="text-slate-300 font-mono text-xs">{{ formatTimestamp(tx.timestamp) }}</span>
       </div>
     </div>
 
@@ -91,19 +95,19 @@ const isReadyToExecute = computed(() => {
 
     <!-- Action Buttons -->
     <template #footer>
-      <div class="tx-actions">
+      <div class="flex justify-between items-center flex-wrap gap-3 w-full">
         <!-- Executed Hash Link -->
         <a
           v-if="tx.txHash"
           :href="`https://sepolia.etherscan.io/tx/${tx.txHash}`"
           target="_blank"
           rel="noopener noreferrer"
-          class="tx-hash-link"
+          class="text-xs text-sky-400 hover:underline font-medium"
         >
           មើល On-Chain Tx លើ Etherscan ↗
         </a>
 
-        <div class="btn-group">
+        <div class="flex items-center gap-2 ml-auto">
           <!-- Sign/Confirm Button -->
           <AppButton
             v-if="!tx.isExecuted && isOwner && !hasAlreadyConfirmed"
@@ -130,108 +134,3 @@ const isReadyToExecute = computed(() => {
     </template>
   </AppCard>
 </template>
-
-<style scoped>
-.transaction-card {
-  width: 100%;
-}
-
-.tx-card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.tx-id-badge {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.nonce-tag {
-  background: #1e293b;
-  border: 1px solid #334155;
-  color: #38bdf8;
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-family: monospace;
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.tx-title {
-  color: #f8fafc;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-.tx-details-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
-  background: #0b1120;
-  border: 1px solid #1e293b;
-  border-radius: 12px;
-  padding: 12px 16px;
-}
-
-.detail-item {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.detail-label {
-  font-size: 0.72rem;
-  color: #94a3b8;
-}
-
-.amount-line {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-.amount-eth {
-  font-weight: 700;
-  color: #f1f5f9;
-  font-size: 0.95rem;
-}
-
-.amount-usd {
-  font-size: 0.78rem;
-  color: #38bdf8;
-}
-
-.detail-date {
-  font-size: 0.8rem;
-  color: #cbd5e1;
-}
-
-.tx-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.tx-hash-link {
-  color: #38bdf8;
-  font-size: 0.82rem;
-  text-decoration: underline;
-  font-weight: 500;
-}
-
-.btn-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-}
-</style>
-

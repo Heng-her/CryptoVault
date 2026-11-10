@@ -61,38 +61,38 @@ const accountDropdownItems = computed<DropdownItem[]>(() => [
 </script>
 
 <template>
-  <header class="app-header">
+  <header class="h-16 sm:h-18 bg-slate-900 border-b border-slate-800 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-40">
     <!-- Left: Hamburger (Mobile) + Breadcrumbs / Title -->
-    <div class="header-left">
+    <div class="flex items-center gap-3">
       <!-- Mobile hamburger toggle -->
       <button
         type="button"
-        class="mobile-menu-btn"
+        class="md:hidden p-2 text-slate-400 hover:text-white bg-slate-800 rounded-lg flex flex-col gap-1 items-center justify-center cursor-pointer border-none"
         aria-label="Toggle navigation menu"
         @click="$emit('toggle-mobile-menu')"
       >
-        <span class="hamburger-bar"></span>
-        <span class="hamburger-bar"></span>
-        <span class="hamburger-bar"></span>
+        <span class="w-4 h-0.5 bg-current rounded-full"></span>
+        <span class="w-4 h-0.5 bg-current rounded-full"></span>
+        <span class="w-4 h-0.5 bg-current rounded-full"></span>
       </button>
 
-      <div class="title-and-breadcrumb">
-        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+      <div class="flex flex-col">
+        <nav class="flex items-center gap-1.5 text-xs text-slate-400" aria-label="Breadcrumb">
           <span
             v-for="(crumb, idx) in breadcrumb"
             :key="idx"
-            class="breadcrumb-item"
+            class="inline-flex items-center gap-1.5"
           >
-            <span class="crumb-text">{{ crumb }}</span>
-            <span v-if="idx < breadcrumb.length - 1" class="crumb-separator">/</span>
+            <span>{{ crumb }}</span>
+            <span v-if="idx < breadcrumb.length - 1" class="text-slate-600">/</span>
           </span>
         </nav>
-        <h1 class="header-page-title">{{ pageTitle }}</h1>
+        <h1 class="m-0 text-base sm:text-lg font-bold text-slate-100">{{ pageTitle }}</h1>
       </div>
     </div>
 
     <!-- Right: Network Indicator + Wallet / Account Controls -->
-    <div class="header-right">
+    <div class="flex items-center gap-2.5 sm:gap-3">
       <!-- Network Badge -->
       <NetworkBadge
         :chain-id="chainId"
@@ -101,20 +101,23 @@ const accountDropdownItems = computed<DropdownItem[]>(() => [
       />
 
       <!-- Connected State -->
-      <div v-if="isConnected && account" class="user-account-zone">
+      <div v-if="isConnected && account" class="flex items-center gap-2">
         <WalletAddress :address="account" :digits="4" :show-explorer="false" />
 
         <!-- User Dropdown Menu -->
-        <div class="dropdown-wrapper">
+        <div class="w-auto">
           <AppDropdown
             :items="accountDropdownItems"
             placeholder="Account"
             @select="(item) => $emit('account-action', String(item.id))"
           >
             <template #trigger>
-              <button type="button" class="account-menu-trigger">
-                <span class="account-avatar">👤</span>
-                <span class="trigger-caret">▾</span>
+              <button
+                type="button"
+                class="flex items-center gap-1 bg-slate-800 hover:bg-slate-700 px-2 py-1.5 rounded-lg border border-slate-700 cursor-pointer text-slate-300 transition-colors"
+              >
+                <span class="text-xs">👤</span>
+                <span class="text-xs text-slate-400">▾</span>
               </button>
             </template>
           </AppDropdown>
@@ -122,7 +125,7 @@ const accountDropdownItems = computed<DropdownItem[]>(() => [
       </div>
 
       <!-- Disconnected State -->
-      <div v-else class="connect-zone">
+      <div v-else class="flex items-center">
         <AppButton
           variant="primary"
           size="sm"
@@ -136,128 +139,3 @@ const accountDropdownItems = computed<DropdownItem[]>(() => [
     </div>
   </header>
 </template>
-
-<style scoped>
-.app-header {
-  height: 72px;
-  background: #0f172a;
-  border-bottom: 1px solid #1e293b;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 24px;
-  box-sizing: border-box;
-  position: sticky;
-  top: 0;
-  z-index: 30;
-}
-
-/* Left side */
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.mobile-menu-btn {
-  display: none;
-  background: transparent;
-  border: 1px solid #334155;
-  border-radius: 8px;
-  padding: 8px;
-  cursor: pointer;
-  flex-direction: column;
-  gap: 4px;
-  align-items: center;
-  justify-content: center;
-}
-
-.mobile-menu-btn:hover {
-  background: #1e293b;
-  border-color: #38bdf8;
-}
-
-.hamburger-bar {
-  width: 18px;
-  height: 2px;
-  background: #cbd5e1;
-  border-radius: 2px;
-}
-
-.title-and-breadcrumb {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.breadcrumb-trail {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.72rem;
-  color: #94a3b8;
-}
-
-.crumb-separator {
-  color: #475569;
-}
-
-.header-page-title {
-  margin: 0;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #f8fafc;
-  line-height: 1.2;
-}
-
-/* Right side */
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.user-account-zone {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.dropdown-wrapper {
-  position: relative;
-  width: auto;
-}
-
-.account-menu-trigger {
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 8px;
-  padding: 5px 8px;
-  color: #94a3b8;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.account-menu-trigger:hover {
-  background: #334155;
-  color: #f8fafc;
-  border-color: #38bdf8;
-}
-
-.account-avatar {
-  font-size: 0.9rem;
-}
-
-.trigger-caret {
-  font-size: 0.75rem;
-}
-
-@media (max-width: 1024px) {
-  .mobile-menu-btn {
-    display: flex;
-  }
-}
-</style>

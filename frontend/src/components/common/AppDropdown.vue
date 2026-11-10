@@ -51,157 +51,50 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="dropdownRef" class="app-dropdown">
+  <div ref="dropdownRef" class="relative inline-block w-full">
     <button
       type="button"
       :disabled="disabled"
-      class="dropdown-trigger"
-      :class="{ 'is-open': isOpen }"
+      class="w-full bg-slate-950/80 border rounded-xl px-3.5 py-2.5 text-slate-100 flex items-center justify-between gap-2 cursor-pointer font-medium text-sm transition-all hover:border-sky-400 disabled:opacity-50 disabled:cursor-not-allowed"
+      :class="isOpen ? 'border-sky-400 ring-2 ring-sky-400/20' : 'border-slate-800'"
       @click="toggle"
     >
       <slot name="trigger" :selected-item="items.find((i) => i.id === selectedId)">
-        <span class="trigger-label">
+        <span class="truncate">
           {{ items.find((i) => i.id === selectedId)?.label || placeholder }}
         </span>
-        <span class="trigger-arrow">▾</span>
+        <span class="text-xs text-slate-400">▾</span>
       </slot>
     </button>
 
-    <Transition name="dropdown-slide">
-      <div v-if="isOpen" class="dropdown-menu">
+    <Transition
+      enter-active-class="transition duration-150 ease-out"
+      enter-from-class="opacity-0 -translate-y-1"
+      enter-to-class="opacity-100 translate-y-0"
+      leave-active-class="transition duration-100 ease-in"
+      leave-from-class="opacity-100 translate-y-0"
+      leave-to-class="opacity-0 -translate-y-1"
+    >
+      <div
+        v-if="isOpen"
+        class="absolute top-[calc(100%+6px)] left-0 right-0 bg-slate-900 border border-slate-800 rounded-xl p-1.5 shadow-2xl z-50 flex flex-col gap-0.5 max-h-60 overflow-y-auto"
+      >
         <button
           v-for="item in items"
           :key="item.id"
           type="button"
           :disabled="item.disabled"
-          :class="['menu-item', { active: item.id === selectedId }]"
+          class="w-full bg-transparent border-none rounded-lg px-3 py-2 text-slate-300 flex items-center gap-2.5 cursor-pointer text-left text-xs sm:text-sm transition-all hover:bg-slate-800 hover:text-sky-400 disabled:opacity-40 disabled:cursor-not-allowed"
+          :class="{ 'bg-sky-500/15 text-sky-400 font-semibold': item.id === selectedId }"
           @click="handleSelect(item)"
         >
-          <span v-if="item.icon" class="item-icon">{{ item.icon }}</span>
-          <div class="item-text">
-            <span class="item-label">{{ item.label }}</span>
-            <span v-if="item.sublabel" class="item-sublabel">{{ item.sublabel }}</span>
+          <span v-if="item.icon" class="text-base shrink-0">{{ item.icon }}</span>
+          <div class="flex flex-col">
+            <span class="font-medium">{{ item.label }}</span>
+            <span v-if="item.sublabel" class="text-[0.7rem] text-slate-500">{{ item.sublabel }}</span>
           </div>
         </button>
       </div>
     </Transition>
   </div>
 </template>
-
-<style scoped>
-.app-dropdown {
-  position: relative;
-  display: inline-block;
-  width: 100%;
-}
-
-.dropdown-trigger {
-  width: 100%;
-  background: #0b1120;
-  border: 1px solid #1e293b;
-  border-radius: 10px;
-  padding: 10px 14px;
-  color: #f8fafc;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: all 0.2s;
-}
-
-.dropdown-trigger:hover:not(:disabled) {
-  border-color: #38bdf8;
-}
-
-.dropdown-trigger.is-open {
-  border-color: #38bdf8;
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
-}
-
-.dropdown-trigger:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.trigger-arrow {
-  color: #94a3b8;
-  font-size: 0.8rem;
-}
-
-.dropdown-menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  right: 0;
-  background: #0f172a;
-  border: 1px solid #1e293b;
-  border-radius: 12px;
-  padding: 6px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  max-height: 240px;
-  overflow-y: auto;
-}
-
-.menu-item {
-  background: transparent;
-  border: none;
-  border-radius: 8px;
-  padding: 8px 12px;
-  color: #cbd5e1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  text-align: left;
-  font-family: inherit;
-  font-size: 0.85rem;
-  transition: all 0.15s;
-}
-
-.menu-item:hover:not(:disabled) {
-  background: #1e293b;
-  color: #38bdf8;
-}
-
-.menu-item.active {
-  background: rgba(56, 189, 248, 0.12);
-  color: #38bdf8;
-  font-weight: 600;
-}
-
-.menu-item:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.item-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.item-sublabel {
-  font-size: 0.72rem;
-  color: #64748b;
-}
-
-/* Slide Transition */
-.dropdown-slide-enter-active,
-.dropdown-slide-leave-active {
-  transition: all 0.15s ease-out;
-}
-
-.dropdown-slide-enter-from,
-.dropdown-slide-leave-to {
-  opacity: 0;
-  transform: translateY(-4px);
-}
-</style>
-

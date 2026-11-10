@@ -7,198 +7,52 @@ import RiskCheckerCard from "./components/RiskCheckerCard.vue";
 </script>
 
 <template>
-  <div class="app-layout">
+  <div class="flex flex-col gap-4 sm:gap-6">
     <!-- Navbar Header -->
-    <header class="app-header">
-      <div class="brand">
-        <img src="/image.png" class="brand-icon" />
+    <header class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-4 sm:pb-5 border-b border-slate-800">
+      <div class="flex items-center gap-3 sm:gap-3.5">
+        <img src="/image.png" alt="CryptoVault Logo" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover shrink-0 border border-sky-400/30" />
         <div>
-          <h1 class="brand-title">CryptoVault</h1>
-          <p class="brand-sub">Web3 Governance & Oracle Risk Management Lab</p>
+          <h1 class="m-0 text-xl sm:text-2xl md:text-3xl font-extrabold bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
+            CryptoVault
+          </h1>
+          <p class="m-0 mt-0.5 text-xs sm:text-sm text-slate-400">
+            Web3 Governance & Oracle Risk Management Lab
+          </p>
         </div>
       </div>
       <WalletConnect />
     </header>
 
     <!-- Info Banner -->
-    <div class="network-strip">
-      <span class="live-dot"></span>
-      <span>
-        កំពុងដំណើរការផ្ទាល់លើ <strong>Ethereum Sepolia Testnet</strong> (Chain ID: 11155111) —
+    <div class="bg-slate-800/50 border border-slate-700/60 rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 flex items-center gap-2.5 text-xs sm:text-sm text-slate-300">
+      <span class="w-2 h-2 bg-emerald-500 rounded-full shadow-[0_0_8px_#10b981] shrink-0"></span>
+      <span class="leading-relaxed">
+        កំពុងដំណើរការផ្ទាល់លើ <strong class="text-slate-100 font-semibold">Ethereum Sepolia Testnet</strong> (Chain ID: 11155111) —
         បានផ្ទៀងផ្ទាត់ On-Chain ជាមួយ Chainlink Oracle & OpenZeppelin Contracts
       </span>
     </div>
 
     <!-- Main Grid Content -->
-    <main class="dashboard-grid">
+    <main class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-start">
       <!-- Left Column: Token Management & DEX Swap -->
-      <section class="grid-col flex-col">
+      <section class="flex flex-col gap-4 sm:gap-6">
         <TokenCard />
         <SwapCard />
       </section>
 
       <!-- Right Column: Oracle & Risk Engine -->
-      <section class="grid-col flex-col">
+      <section class="flex flex-col gap-4 sm:gap-6">
         <OraclePriceCard />
         <RiskCheckerCard />
       </section>
     </main>
 
     <!-- Footer -->
-    <footer class="app-footer">
-      <p>
+    <footer class="mt-5 pt-5 border-t border-slate-800 text-center text-slate-500 text-xs sm:text-sm">
+      <p class="m-0">
         Blockchain Learning Lab • បង្កើតឡើងដោយ Solidity 0.8.28, Viem, Vue 3, Chainlink, និង OpenZeppelin
       </p>
     </footer>
   </div>
 </template>
-
-<style scoped>
-.app-layout {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.app-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #1e293b;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.brand-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-}
-
-.brand-title {
-  margin: 0;
-  font-size: 1.8rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.brand-sub {
-  margin: 2px 0 0;
-  font-size: 0.9rem;
-  color: #94a3b8;
-}
-
-.network-strip {
-  background: rgba(30, 41, 59, 0.5);
-  border: 1px solid #334155;
-  border-radius: 10px;
-  padding: 10px 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.85rem;
-  color: #cbd5e1;
-}
-
-.live-dot {
-  width: 8px;
-  height: 8px;
-  background: #10b981;
-  border-radius: 50%;
-  box-shadow: 0 0 8px #10b981;
-  flex-shrink: 0;
-}
-
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-
-@media (max-width: 900px) {
-  .dashboard-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-}
-
-@media (max-width: 768px) {
-  .app-layout {
-    gap: 16px;
-  }
-
-  .app-header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 14px;
-    padding-bottom: 14px;
-  }
-
-  .brand {
-    gap: 12px;
-  }
-
-  .brand-title {
-    font-size: 1.4rem;
-  }
-
-  .brand-sub {
-    font-size: 0.8rem;
-  }
-
-  .network-strip {
-    font-size: 0.78rem;
-    padding: 8px 12px;
-    line-height: 1.4;
-  }
-
-  .grid-col,
-  .flex-col {
-    gap: 16px;
-  }
-}
-
-@media (max-width: 480px) {
-  .brand-icon {
-    width: 40px;
-    height: 40px;
-  }
-
-  .brand-title {
-    font-size: 1.25rem;
-  }
-}
-
-.grid-col {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.flex-col {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.app-footer {
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid #1e293b;
-  text-align: center;
-  color: #64748b;
-  font-size: 0.85rem;
-}
-</style>

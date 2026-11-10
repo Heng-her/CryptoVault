@@ -91,31 +91,42 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="card">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="icon">🚨</span>
+  <div class="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col gap-5">
+    <!-- Header -->
+    <div class="flex justify-between items-center flex-wrap gap-3">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl sm:text-3xl shrink-0">🚨</span>
         <div>
-          <h3>Circuit Breaker & Price-Risk Checker</h3>
-          <p class="subtitle">Threshold អតិបរមា: {{ (maxDeviationBps / 100).toFixed(1) }}% ({{ maxDeviationBps }} Bps)</p>
+          <h3 class="m-0 text-base sm:text-lg font-bold text-slate-100">Circuit Breaker & Price-Risk Checker</h3>
+          <p class="m-0 mt-0.5 text-xs text-slate-400">Threshold អតិបរមា: {{ (maxDeviationBps / 100).toFixed(1) }}% ({{ maxDeviationBps }} Bps)</p>
         </div>
       </div>
       <a
         :href="`https://sepolia.etherscan.io/address/${CONTRACT_ADDRESSES.riskChecker}`"
         target="_blank"
-        class="badge-link"
+        rel="noopener noreferrer"
+        class="text-sky-400 text-xs px-2.5 py-1 bg-sky-500/10 hover:bg-sky-500/20 rounded-md transition-colors no-underline font-medium"
       >
         Contract ↗
       </a>
     </div>
 
     <!-- Live Risk Meter Badge -->
-    <div :class="['status-banner', riskStatus === 0 ? 'banner-safe' : 'banner-alert']">
-      <div class="status-content">
-        <span class="status-icon">{{ riskStatus === 0 ? '🛡️' : '⚠️' }}</span>
+    <div
+      :class="[
+        'p-4 rounded-xl flex items-center justify-between flex-wrap gap-3 border transition-colors',
+        riskStatus === 0
+          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+          : 'bg-red-500/15 border-red-500/40 text-red-300'
+      ]"
+    >
+      <div class="flex items-start gap-3">
+        <span class="text-2xl shrink-0">{{ riskStatus === 0 ? '🛡️' : '⚠️' }}</span>
         <div>
-          <h4>{{ riskStatus === 0 ? 'ស្ថានភាព: SAFE (សុវត្ថិភាព)' : 'ស្ថានភាព: DEVIATION EXCEEDED (កេះ Circuit Breaker!)' }}</h4>
-          <p>
+          <h4 class="m-0 text-sm sm:text-base font-bold">
+            {{ riskStatus === 0 ? 'ស្ថានភាព: SAFE (សុវត្ថិភាព)' : 'ស្ថានភាព: DEVIATION EXCEEDED (កេះ Circuit Breaker!)' }}
+          </h4>
+          <p class="m-0 mt-1 text-xs leading-relaxed opacity-90">
             {{ riskStatus === 0
               ? `គម្លាតតម្លៃ ${(currentDeviationBps / 100).toFixed(2)}% ស្ថិតក្នុងកម្រិតអនុញ្ញាត <= ${(maxDeviationBps / 100).toFixed(1)}%`
               : `គម្លាតតម្លៃ ${(currentDeviationBps / 100).toFixed(2)}% លើសកម្រិតកំណត់ ${(maxDeviationBps / 100).toFixed(1)}% - ប្រព័ន្ធ Revert ប្រតិបត្តិការ!`
@@ -123,343 +134,74 @@ onMounted(() => {
           </p>
         </div>
       </div>
-      <div class="deviation-badge">
-        {{ (currentDeviationBps / 100).toFixed(2) }}%
-        <span class="bps-text">({{ currentDeviationBps }} Bps)</span>
+      <div
+        :class="[
+          'px-3 py-1.5 rounded-lg font-mono font-bold text-sm sm:text-base flex flex-col items-end shrink-0',
+          riskStatus === 0 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300'
+        ]"
+      >
+        <span>{{ (currentDeviationBps / 100).toFixed(2) }}%</span>
+        <span class="text-[0.7rem] opacity-75 font-normal">({{ currentDeviationBps }} Bps)</span>
       </div>
     </div>
 
     <!-- Inputs & Comparison -->
-    <div class="simulator-box">
-      <div class="input-row">
-        <div class="price-input-group">
-          <label>តម្លៃជួញដូរលើ Exchange (Sample Price $):</label>
-          <div class="input-wrapper">
-            <span class="currency-prefix">$</span>
+    <div class="bg-slate-950/50 border border-slate-800/80 rounded-xl p-4 sm:p-5 flex flex-col gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 items-center">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-semibold text-slate-300">តម្លៃជួញដូរលើ Exchange (Sample Price $):</label>
+          <div class="relative flex items-center bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 focus-within:border-sky-400 focus-within:ring-1 focus-within:ring-sky-400">
+            <span class="text-slate-400 font-bold mr-2 text-sm">$</span>
             <input
               v-model="samplePriceInput"
               type="number"
               step="10"
               placeholder="ឧ. 2250"
+              class="w-full bg-transparent border-none text-slate-100 font-mono text-sm sm:text-base outline-none p-0"
             />
           </div>
         </div>
 
-        <div class="reference-box">
-          <span class="ref-label">Oracle Reference Price:</span>
-          <span class="ref-val">${{ referencePrice }} USD</span>
+        <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-3 sm:p-3.5 flex flex-col gap-1">
+          <span class="text-xs text-slate-400 font-medium">Oracle Reference Price:</span>
+          <span class="text-sm sm:text-base font-bold text-sky-400 font-mono">${{ referencePrice }} USD</span>
         </div>
       </div>
 
       <!-- Quick Scenario Presets -->
-      <div class="presets-section">
-        <span class="preset-label">សាកល្បងសេណារីយ៉ូគំរូ (Quick Scenarios):</span>
-        <div class="preset-buttons">
-          <button @click="applyPreset(1.02)" class="btn-preset btn-preset-safe">
+      <div class="flex flex-col gap-2 pt-2 border-t border-slate-800/80">
+        <span class="text-xs font-semibold text-slate-400">សាកល្បងសេណារីយ៉ូគំរូ (Quick Scenarios):</span>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button
+            @click="applyPreset(1.02)"
+            class="py-2 px-2.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer text-center bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border-emerald-500/30"
+          >
             ✅ ធម្មតា (+2%)
           </button>
-          <button @click="applyPreset(1.045)" class="btn-preset btn-preset-safe">
+          <button
+            @click="applyPreset(1.045)"
+            class="py-2 px-2.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer text-center bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border-emerald-500/30"
+          >
             ✅ ជិតដល់ព្រំដែន (+4.5%)
           </button>
-          <button @click="applyPreset(1.15)" class="btn-preset btn-preset-danger">
+          <button
+            @click="applyPreset(1.15)"
+            class="py-2 px-2.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer text-center bg-red-500/10 hover:bg-red-500/20 text-red-300 border-red-500/30"
+          >
             🚨 Pump ក្លែងបន្លំ (+15%)
           </button>
-          <button @click="applyPreset(0.80)" class="btn-preset btn-preset-danger">
+          <button
+            @click="applyPreset(0.80)"
+            class="py-2 px-2.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer text-center bg-red-500/10 hover:bg-red-500/20 text-red-300 border-red-500/30"
+          >
             🚨 Flash Crash / Dump (-20%)
           </button>
         </div>
       </div>
     </div>
 
-    <div v-if="errorMessage" class="error-box">
+    <div v-if="errorMessage" class="p-3 bg-red-500/15 border border-red-500/30 text-red-300 rounded-xl text-xs sm:text-sm">
       ⚠️ {{ errorMessage }}
     </div>
   </div>
 </template>
-
-<style scoped>
-.card {
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.card-title-group {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.icon {
-  font-size: 2rem;
-}
-
-h3 {
-  margin: 0;
-  color: #f8fafc;
-  font-size: 1.3rem;
-}
-
-.subtitle {
-  margin: 2px 0 0;
-  color: #94a3b8;
-  font-size: 0.85rem;
-}
-
-.badge-link {
-  color: #38bdf8;
-  text-decoration: none;
-  font-size: 0.85rem;
-  padding: 4px 10px;
-  background: rgba(56, 189, 248, 0.1);
-  border-radius: 6px;
-  border: 1px solid rgba(56, 189, 248, 0.2);
-}
-
-.status-banner {
-  border-radius: 12px;
-  padding: 16px 20px;
-  margin-bottom: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.banner-safe {
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid #10b981;
-}
-
-.banner-alert {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid #ef4444;
-}
-
-.status-content {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.status-icon {
-  font-size: 1.8rem;
-}
-
-.banner-safe h4 {
-  margin: 0;
-  color: #34d399;
-  font-size: 1.1rem;
-}
-
-.banner-alert h4 {
-  margin: 0;
-  color: #f87171;
-  font-size: 1.1rem;
-}
-
-.status-content p {
-  margin: 4px 0 0;
-  color: #cbd5e1;
-  font-size: 0.85rem;
-}
-
-.deviation-badge {
-  background: #0f172a;
-  padding: 10px 16px;
-  border-radius: 10px;
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: #f8fafc;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-}
-
-.bps-text {
-  font-size: 0.75rem;
-  color: #94a3b8;
-  font-weight: 500;
-}
-
-.simulator-box {
-  background: #0f172a;
-  border: 1px solid #334155;
-  border-radius: 12px;
-  padding: 20px;
-}
-
-.input-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-  align-items: flex-end;
-  margin-bottom: 20px;
-}
-
-.price-input-group label {
-  display: block;
-  font-size: 0.85rem;
-  color: #94a3b8;
-  margin-bottom: 8px;
-}
-
-.input-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.currency-prefix {
-  position: absolute;
-  left: 14px;
-  color: #94a3b8;
-  font-weight: 700;
-  font-size: 1.1rem;
-}
-
-input {
-  width: 100%;
-  background: #1e293b;
-  border: 1px solid #475569;
-  color: #f8fafc;
-  padding: 12px 14px 12px 30px;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  font-weight: 700;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-input:focus {
-  border-color: #38bdf8;
-}
-
-.reference-box {
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 8px;
-  padding: 12px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.ref-label {
-  font-size: 0.8rem;
-  color: #94a3b8;
-}
-
-.ref-val {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #38bdf8;
-}
-
-.presets-section {
-  border-top: 1px solid #1e293b;
-  padding-top: 16px;
-}
-
-.preset-label {
-  display: block;
-  font-size: 0.85rem;
-  color: #94a3b8;
-  margin-bottom: 10px;
-}
-
-.preset-buttons {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.btn-preset {
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: all 0.2s;
-}
-
-.btn-preset-safe {
-  background: rgba(16, 185, 129, 0.1);
-  border-color: rgba(16, 185, 129, 0.3);
-  color: #34d399;
-}
-
-.btn-preset-safe:hover {
-  background: rgba(16, 185, 129, 0.2);
-}
-
-.btn-preset-danger {
-  background: rgba(239, 68, 68, 0.1);
-  border-color: rgba(239, 68, 68, 0.3);
-  color: #f87171;
-}
-
-.btn-preset-danger:hover {
-  background: rgba(239, 68, 68, 0.2);
-}
-
-.error-box {
-  margin-top: 14px;
-  padding: 10px;
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid #ef4444;
-  color: #fca5a5;
-  border-radius: 8px;
-  font-size: 0.85rem;
-}
-
-@media (max-width: 640px) {
-  .card {
-    padding: 16px;
-  }
-
-  .status-banner {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 14px;
-    gap: 12px;
-  }
-
-  .deviation-badge {
-    align-self: flex-start;
-    padding: 6px 12px;
-    font-size: 1.1rem;
-  }
-
-  .simulator-box {
-    padding: 14px;
-  }
-
-  .input-row {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-
-  .btn-check {
-    width: 100%;
-  }
-
-  .btn-preset {
-    flex: 1;
-    text-align: center;
-  }
-}
-</style>
-

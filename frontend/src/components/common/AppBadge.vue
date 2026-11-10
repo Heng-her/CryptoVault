@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import type { BadgeVariant } from "../../types";
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     variant?: BadgeVariant;
     dot?: boolean;
@@ -13,101 +14,57 @@ withDefaults(
     size: "md",
   }
 );
+
+const sizeClasses = computed(() => {
+  return props.size === "sm" ? "text-[0.7rem] px-2 py-0.5" : "text-xs px-3 py-1";
+});
+
+const variantClasses = computed(() => {
+  switch (props.variant) {
+    case "success":
+      return "bg-emerald-500/15 text-emerald-400 border-emerald-500/30";
+    case "warning":
+      return "bg-amber-500/15 text-amber-400 border-amber-500/30";
+    case "danger":
+      return "bg-red-500/15 text-red-400 border-red-500/30";
+    case "info":
+      return "bg-sky-500/15 text-sky-400 border-sky-500/30";
+    case "purple":
+      return "bg-violet-500/15 text-violet-400 border-violet-500/30";
+    case "default":
+    default:
+      return "bg-slate-700/30 text-slate-400 border-slate-700/50";
+  }
+});
+
+const dotClasses = computed(() => {
+  switch (props.variant) {
+    case "success":
+      return "bg-emerald-400 shadow-[0_0_6px_#10b981]";
+    case "warning":
+      return "bg-amber-400 shadow-[0_0_6px_#f59e0b]";
+    case "danger":
+      return "bg-red-400 shadow-[0_0_6px_#ef4444]";
+    case "info":
+      return "bg-sky-400 shadow-[0_0_6px_#38bdf8]";
+    case "purple":
+      return "bg-violet-400 shadow-[0_0_6px_#a78bfa]";
+    case "default":
+    default:
+      return "bg-slate-400";
+  }
+});
 </script>
 
 <template>
-  <span :class="['app-badge', `badge-${variant}`, `badge-${size}`]">
-    <span v-if="dot" class="badge-dot"></span>
+  <span
+    :class="[
+      'inline-flex items-center gap-1.5 font-semibold rounded-full border whitespace-nowrap leading-none',
+      sizeClasses,
+      variantClasses,
+    ]"
+  >
+    <span v-if="dot" :class="['w-1.5 h-1.5 rounded-full shrink-0', dotClasses]"></span>
     <slot />
   </span>
 </template>
-
-<style scoped>
-.app-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  border-radius: 9999px;
-  border: 1px solid transparent;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.badge-sm {
-  font-size: 0.7rem;
-  padding: 3px 8px;
-}
-
-.badge-md {
-  font-size: 0.78rem;
-  padding: 5px 12px;
-}
-
-.badge-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
-
-/* Variants */
-.badge-default {
-  background: rgba(148, 163, 184, 0.1);
-  color: #94a3b8;
-  border-color: rgba(148, 163, 184, 0.2);
-}
-.badge-default .badge-dot {
-  background: #94a3b8;
-}
-
-.badge-success {
-  background: rgba(16, 185, 129, 0.12);
-  color: #10b981;
-  border-color: rgba(16, 185, 129, 0.3);
-}
-.badge-success .badge-dot {
-  background: #10b981;
-  box-shadow: 0 0 6px #10b981;
-}
-
-.badge-warning {
-  background: rgba(245, 158, 11, 0.12);
-  color: #f59e0b;
-  border-color: rgba(245, 158, 11, 0.3);
-}
-.badge-warning .badge-dot {
-  background: #f59e0b;
-  box-shadow: 0 0 6px #f59e0b;
-}
-
-.badge-danger {
-  background: rgba(239, 68, 68, 0.12);
-  color: #ef4444;
-  border-color: rgba(239, 68, 68, 0.3);
-}
-.badge-danger .badge-dot {
-  background: #ef4444;
-  box-shadow: 0 0 6px #ef4444;
-}
-
-.badge-info {
-  background: rgba(56, 189, 248, 0.12);
-  color: #38bdf8;
-  border-color: rgba(56, 189, 248, 0.3);
-}
-.badge-info .badge-dot {
-  background: #38bdf8;
-  box-shadow: 0 0 6px #38bdf8;
-}
-
-.badge-purple {
-  background: rgba(139, 92, 246, 0.12);
-  color: #a78bfa;
-  border-color: rgba(139, 92, 246, 0.3);
-}
-.badge-purple .badge-dot {
-  background: #a78bfa;
-  box-shadow: 0 0 6px #a78bfa;
-}
-</style>
-
