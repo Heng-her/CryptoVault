@@ -110,3 +110,4 @@ contract CryptoVaultSwap is ReentrancyGuard {
         emit Swapped(msg.sender, "CVG_TO_ETH", tokenAmountIn, ethOut);
     }
 }
+

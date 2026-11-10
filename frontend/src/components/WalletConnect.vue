@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import { useWeb3 } from "../composables/useWeb3";
+import { usePrice } from "../composables/usePrice";
 
 const {
   account,
@@ -12,6 +14,12 @@ const {
   disconnectWallet,
   switchNetwork,
 } = useWeb3();
+
+const { ethPriceUsd, formatUsd } = usePrice();
+
+const ethUsdValue = computed(() => {
+  return formatUsd(Number(balance.value) * ethPriceUsd.value);
+});
 
 const formatAddress = (addr: string) => {
   return `${addr.slice(0, 6)}...${addr.slice(-4)}`;
@@ -36,7 +44,10 @@ const formatAddress = (addr: string) => {
           Sepolia Testnet
         </div>
         <div class="account-pill">
-          <span class="balance-text">{{ balance }} ETH</span>
+          <span class="balance-text">
+            {{ balance }} ETH
+            <span v-if="ethPriceUsd > 0" class="balance-usd">({{ ethUsdValue }})</span>
+          </span>
           <span class="address-text">{{ formatAddress(account) }}</span>
         </div>
         <button @click="disconnectWallet" class="btn-disconnect">ផ្តាច់ Wallet</button>
@@ -126,6 +137,15 @@ const formatAddress = (addr: string) => {
   padding: 6px 12px;
   color: #e2e8f0;
   font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.balance-usd {
+  color: #38bdf8;
+  font-size: 0.8rem;
+  font-weight: 500;
 }
 
 .address-text {

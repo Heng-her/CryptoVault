@@ -2,6 +2,7 @@
 import { ref, computed, watch, onMounted } from "vue";
 import { formatEther, parseEther } from "viem";
 import { useWeb3, publicClient } from "../composables/useWeb3";
+import { usePrice } from "../composables/usePrice";
 import {
   CONTRACT_ADDRESSES,
   SWAP_ABI,
@@ -9,6 +10,7 @@ import {
 } from "../config/contracts";
 
 const { account, balance, isConnected, getWalletClient, updateBalance } = useWeb3();
+const { ethPriceUsd, cvgPriceUsd, formatUsd, fetchEthPrice } = usePrice();
 
 // State
 const mode = ref<"ETH_TO_CVG" | "CVG_TO_ETH">("ETH_TO_CVG");
@@ -36,6 +38,18 @@ const formattedTokenReserve = computed(() => {
   return Number(formatEther(tokenReserve.value)).toFixed(4);
 });
 
+const ethReserveUsd = computed(() => {
+  return formatUsd(Number(formatEther(ethReserve.value)) * ethPriceUsd.value);
+});
+
+const tokenReserveUsd = computed(() => {
+  return formatUsd(Number(formatEther(tokenReserve.value)) * cvgPriceUsd.value);
+});
+
+const cvgPriceFormatted = computed(() => {
+  return formatUsd(cvgPriceUsd.value, 4);
+});
+
 const spotRate = computed(() => {
   if (ethReserve.value === 0n || tokenReserve.value === 0n) return "0";
   const eth = Number(formatEther(ethReserve.value));
@@ -45,6 +59,26 @@ const spotRate = computed(() => {
 
 const formattedUserCvg = computed(() => {
   return Number(formatEther(userCvgBalance.value)).toFixed(4);
+});
+
+const userCvgUsd = computed(() => {
+  return formatUsd(Number(formatEther(userCvgBalance.value)) * cvgPriceUsd.value);
+});
+
+const userEthUsd = computed(() => {
+  return formatUsd(Number(balance.value) * ethPriceUsd.value);
+});
+
+const payAmountUsd = computed(() => {
+  const num = Number(payAmount.value) || 0;
+  const unitPrice = mode.value === "ETH_TO_CVG" ? ethPriceUsd.value : cvgPriceUsd.value;
+  return formatUsd(num * unitPrice);
+});
+
+const estimatedOutUsd = computed(() => {
+  const num = Number(estimatedOut.value) || 0;
+  const unitPrice = mode.value === "ETH_TO_CVG" ? cvgPriceUsd.value : ethPriceUsd.value;
+  return formatUsd(num * unitPrice);
 });
 
 const needsApproval = computed(() => {
@@ -248,6 +282,7 @@ watch(account, () => {
 
 onMounted(() => {
   fetchSwapData();
+  fetchEthPrice();
 });
 </script>
 
@@ -285,16 +320,19 @@ onMounted(() => {
       <div class="res-item">
         <span class="res-label">💧 ETH Reserve</span>
         <span class="res-val">{{ formattedEthReserve }} ETH</span>
+        <span v-if="ethPriceUsd > 0" class="res-sub-usd">≈ {{ ethReserveUsd }}</span>
       </div>
       <div class="res-divider"></div>
       <div class="res-item">
         <span class="res-label">🪙 CVG Reserve</span>
         <span class="res-val">{{ formattedTokenReserve }} CVG</span>
+        <span v-if="ethPriceUsd > 0" class="res-sub-usd">≈ {{ tokenReserveUsd }}</span>
       </div>
       <div class="res-divider"></div>
       <div class="res-item">
         <span class="res-label">📊 Pool Rate</span>
         <span class="res-val">1 ETH ≈ {{ spotRate }} CVG</span>
+        <span v-if="ethPriceUsd > 0" class="res-sub-usd">1 CVG ≈ {{ cvgPriceFormatted }}</span>
       </div>
     </div>
 
@@ -332,6 +370,9 @@ onMounted(() => {
               <strong>
                 {{ mode === 'ETH_TO_CVG' ? `${balance} ETH` : `${formattedUserCvg} CVG` }}
               </strong>
+              <span v-if="ethPriceUsd > 0" class="bal-usd">
+                (≈ {{ mode === 'ETH_TO_CVG' ? userEthUsd : userCvgUsd }})
+              </span>
             </span>
             <button class="max-btn" @click="setMax" type="button">MAX</button>
           </div>
@@ -345,9 +386,14 @@ onMounted(() => {
             placeholder="0.0"
             class="crypto-input"
           />
-          <span class="asset-tag">
-            {{ mode === 'ETH_TO_CVG' ? 'ETH' : 'CVG' }}
-          </span>
+          <div class="asset-col">
+            <span class="asset-tag">
+              {{ mode === 'ETH_TO_CVG' ? 'ETH' : 'CVG' }}
+            </span>
+            <span v-if="ethPriceUsd > 0 && Number(payAmount) > 0" class="mini-usd">
+              ≈ {{ payAmountUsd }}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -371,9 +417,14 @@ onMounted(() => {
           <div class="crypto-input readonly-text">
             {{ estimatedOut }}
           </div>
-          <span class="asset-tag">
-            {{ mode === 'ETH_TO_CVG' ? 'CVG' : 'ETH' }}
-          </span>
+          <div class="asset-col">
+            <span class="asset-tag">
+              {{ mode === 'ETH_TO_CVG' ? 'CVG' : 'ETH' }}
+            </span>
+            <span v-if="ethPriceUsd > 0 && Number(estimatedOut) > 0" class="mini-usd">
+              ≈ {{ estimatedOutUsd }}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -385,7 +436,12 @@ onMounted(() => {
         </div>
         <div class="detail-row">
           <span>អប្បបរមាដែលនឹងទទួលបាន (Slippage 1%):</span>
-          <strong>{{ minOut }} {{ mode === 'ETH_TO_CVG' ? 'CVG' : 'ETH' }}</strong>
+          <strong>
+            {{ minOut }} {{ mode === 'ETH_TO_CVG' ? 'CVG' : 'ETH' }}
+            <span v-if="ethPriceUsd > 0 && Number(minOut) > 0" class="detail-usd">
+              (≈ {{ formatUsd(Number(minOut) * (mode === 'ETH_TO_CVG' ? cvgPriceUsd : ethPriceUsd)) }})
+            </span>
+          </strong>
         </div>
       </div>
 
@@ -555,6 +611,12 @@ h3 {
   color: #38bdf8;
 }
 
+.res-sub-usd {
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
 .res-divider {
   width: 1px;
   height: 28px;
@@ -637,6 +699,11 @@ h3 {
   color: #94a3b8;
 }
 
+.bal-usd {
+  color: #38bdf8;
+  font-weight: 500;
+}
+
 .max-btn {
   background: rgba(56, 189, 248, 0.15);
   border: 1px solid rgba(56, 189, 248, 0.3);
@@ -688,6 +755,24 @@ h3 {
   border-radius: 8px;
   font-weight: 700;
   font-size: 0.85rem;
+}
+
+.asset-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.mini-usd {
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.detail-usd {
+  color: #38bdf8;
+  font-weight: 600;
+  margin-left: 4px;
 }
 
 .arrow-container {
@@ -814,3 +899,4 @@ h3 {
   cursor: not-allowed;
 }
 </style>
+

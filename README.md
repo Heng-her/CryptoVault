@@ -57,35 +57,35 @@ flowchart TD
 
 កិច្ចសន្យាទាំង ៣ ត្រូវបាន Deploy និងផ្ទៀងផ្ទាត់ដោយផ្ទាល់លើ **Ethereum Sepolia Testnet**៖
 
-| កិច្ចសន្យា (Contract) | អាសយដ្ឋាន (Deployed Address) | Verified Explorer & Source Code |
-|---|---|---|
+| កិច្ចសន្យា (Contract)                | អាសយដ្ឋាន (Deployed Address)                 | Verified Explorer & Source Code                                                                                                                                                                                                                                                                                      |
+| ------------------------------------ | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **CryptoVaultGovernanceToken (CVG)** | `0x7ce34bcf814660e06956151d20f9471d7b31ef0a` | [Blockscout Code](https://eth-sepolia.blockscout.com/address/0x7ce34bcf814660e06956151d20f9471d7b31ef0a#code) \| [Sourcify](https://sourcify.dev/server/repo-ui/11155111/0x7ce34bcf814660e06956151d20f9471d7b31ef0a) \| [Etherscan](https://sepolia.etherscan.io/address/0x7ce34bcf814660e06956151d20f9471d7b31ef0a) |
-| **ChainlinkPriceConsumer** | `0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e` | [Blockscout Code](https://eth-sepolia.blockscout.com/address/0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e#code) \| [Sourcify](https://sourcify.dev/server/repo-ui/11155111/0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e) \| [Etherscan](https://sepolia.etherscan.io/address/0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e) |
-| **ExchangePriceRiskChecker** | `0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e` | [Blockscout Code](https://eth-sepolia.blockscout.com/address/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e#code) \| [Sourcify](https://sourcify.dev/server/repo-ui/11155111/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e) \| [Etherscan](https://sepolia.etherscan.io/address/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e) |
-| **Safe Multisig (2-of-3)** | `0x72f6E37A87143E6544542355B11f75B152C6f014` | [Safe App](https://app.safe.global/home?safe=sep:0x72f6E37A87143E6544542355B11f75B152C6f014) \| [Etherscan](https://sepolia.etherscan.io/address/0x72f6E37A87143E6544542355B11f75B152C6f014) |
-| **CryptoVaultTokenSale** | `0xf7744a7c13500ba72f9175ea87dea1352ccad4a0` | [Etherscan](https://sepolia.etherscan.io/address/0xf7744a7c13500ba72f9175ea87dea1352ccad4a0) |
-| **CryptoVaultSwap (DEX AMM)** | `0x0bafdfcbb44d26b47e1f7866475f081b5ca7178b` | [Etherscan](https://sepolia.etherscan.io/address/0x0bafdfcbb44d26b47e1f7866475f081b5ca7178b) |
+| **ChainlinkPriceConsumer**           | `0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e` | [Blockscout Code](https://eth-sepolia.blockscout.com/address/0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e#code) \| [Sourcify](https://sourcify.dev/server/repo-ui/11155111/0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e) \| [Etherscan](https://sepolia.etherscan.io/address/0x9d293215d20c9c13c01b7ce97a41ff15ebe7ca0e) |
+| **ExchangePriceRiskChecker**         | `0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e` | [Blockscout Code](https://eth-sepolia.blockscout.com/address/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e#code) \| [Sourcify](https://sourcify.dev/server/repo-ui/11155111/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e) \| [Etherscan](https://sepolia.etherscan.io/address/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e) |
+| **Safe Multisig (2-of-3)**           | `0x72f6E37A87143E6544542355B11f75B152C6f014` | [Safe App](https://app.safe.global/home?safe=sep:0x72f6E37A87143E6544542355B11f75B152C6f014) \| [Etherscan](https://sepolia.etherscan.io/address/0x72f6E37A87143E6544542355B11f75B152C6f014)                                                                                                                         |
+| **CryptoVaultTokenSale**             | `0xf7744a7c13500ba72f9175ea87dea1352ccad4a0` | [Etherscan](https://sepolia.etherscan.io/address/0xf7744a7c13500ba72f9175ea87dea1352ccad4a0)                                                                                                                                                                                                                         |
+| **CryptoVaultSwap (DEX AMM)**        | `0x0bafdfcbb44d26b47e1f7866475f081b5ca7178b` | [Etherscan](https://sepolia.etherscan.io/address/0x0bafdfcbb44d26b47e1f7866475f081b5ca7178b)                                                                                                                                                                                                                         |
 
 ---
 
 ## 3. បញ្ជីកិច្ចសន្យា និងតួនាទី (Contracts & Roles Directory)
 
-| កិច្ចសន្យា (Contract)          | ទីតាំង (Location)                          | តួនាទី និងការទទួលខុសត្រូវ (Responsibilities)                                              |
-| ------------------------------ | ------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| **Counter**                    | `contracts/Counter.sol`                    | កិច្ចសន្យាដំបូងផ្ទៀងផ្ទាត់ Hardhat 3, Viem និង Deployment pipeline                        |
-| **VaultPractice**              | `contracts/VaultPractice.sol`              | អនុវត្ត Solidity fundamentals, deposit/withdraw, CEI pattern និង Custom errors            |
-| **CryptoVaultToken**           | `contracts/CryptoVaultToken.sol`           | ស្តង់ដារ OpenZeppelin ERC-20, Decimals, Allowances និង Transfers                          |
-| **CryptoVaultGovernanceToken** | `contracts/CryptoVaultGovernanceToken.sol` | OpenZeppelin AccessControl, `DEFAULT_ADMIN_ROLE`, `MINTER_ROLE`, `BURNER_ROLE`            |
-| **SafeMultisigMock**           | `contracts/SafeMultisigMock.sol`           | កិច្ចសន្យា Multisig (2-of-3 Threshold), Proposal, Nonce, Confirmation & Replay protection |
-| **VaultV1 & VaultV2**          | `contracts/upgradeable/`                   | កិច្ចសន្យា Logic តាម UUPS Pattern, Initializers, Storage layout append-only               |
-| **VaultProxy**                 | `contracts/upgradeable/VaultProxy.sol`     | Proxy រក្សាទុក State variables និងបញ្ជូន call តាម `delegatecall`                          |
-| **CryptoVaultTimelock**        | `contracts/CryptoVaultTimelock.sol`        | បង្ខំឱ្យមានការពន្យារពេល (Delay) មុននឹងអនុវត្តប្រតិបត្តិការរដ្ឋបាលសំខាន់ៗ                  |
-| **TimelockManagedVault**       | `contracts/TimelockManagedVault.sol`       | Vault គំរូដែលតម្រូវឱ្យប្រតិបត្តិការត្រូវបានសម្រេចតាមរយៈ Timelock ប៉ុណ្ណោះ                 |
-| **MockV3Aggregator**           | `contracts/mocks/MockV3Aggregator.sol`     | កិច្ចសន្យា Mock Chainlink Aggregator សម្រាប់ Local Unit Testing                           |
-| **ChainlinkPriceConsumer**     | `contracts/ChainlinkPriceConsumer.sol`     | អានតម្លៃ Oracle ជាមួយ 4-point security check និងបំលែងទៅកាន់ 18 Decimals                   |
-| **ExchangePriceRiskChecker**   | `contracts/ExchangePriceRiskChecker.sol`   | គណនា Percentage deviation (Bps), ផ្តល់សញ្ញា Alert និង Revert នៅពេល Stale                  |
-| **CryptoVaultTokenSale**       | `contracts/CryptoVaultTokenSale.sol`       | កិច្ចសន្យាលក់កាក់ CVG ដោយផ្ទាល់ជាមួយ ETH (ចំណូលចូល Safe Multisig)                       |
-| **CryptoVaultSwap**            | `contracts/CryptoVaultSwap.sol`            | Automated Market Maker (AMM DEX) ដោះដូរទ្វេទិស ETH ↔ CVG តាម Constant Product (x * y = k) |
+| កិច្ចសន្យា (Contract)          | ទីតាំង (Location)                          | តួនាទី និងការទទួលខុសត្រូវ (Responsibilities)                                               |
+| ------------------------------ | ------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| **Counter**                    | `contracts/Counter.sol`                    | កិច្ចសន្យាដំបូងផ្ទៀងផ្ទាត់ Hardhat 3, Viem និង Deployment pipeline                         |
+| **VaultPractice**              | `contracts/VaultPractice.sol`              | អនុវត្ត Solidity fundamentals, deposit/withdraw, CEI pattern និង Custom errors             |
+| **CryptoVaultToken**           | `contracts/CryptoVaultToken.sol`           | ស្តង់ដារ OpenZeppelin ERC-20, Decimals, Allowances និង Transfers                           |
+| **CryptoVaultGovernanceToken** | `contracts/CryptoVaultGovernanceToken.sol` | OpenZeppelin AccessControl, `DEFAULT_ADMIN_ROLE`, `MINTER_ROLE`, `BURNER_ROLE`             |
+| **SafeMultisigMock**           | `contracts/SafeMultisigMock.sol`           | កិច្ចសន្យា Multisig (2-of-3 Threshold), Proposal, Nonce, Confirmation & Replay protection  |
+| **VaultV1 & VaultV2**          | `contracts/upgradeable/`                   | កិច្ចសន្យា Logic តាម UUPS Pattern, Initializers, Storage layout append-only                |
+| **VaultProxy**                 | `contracts/upgradeable/VaultProxy.sol`     | Proxy រក្សាទុក State variables និងបញ្ជូន call តាម `delegatecall`                           |
+| **CryptoVaultTimelock**        | `contracts/CryptoVaultTimelock.sol`        | បង្ខំឱ្យមានការពន្យារពេល (Delay) មុននឹងអនុវត្តប្រតិបត្តិការរដ្ឋបាលសំខាន់ៗ                   |
+| **TimelockManagedVault**       | `contracts/TimelockManagedVault.sol`       | Vault គំរូដែលតម្រូវឱ្យប្រតិបត្តិការត្រូវបានសម្រេចតាមរយៈ Timelock ប៉ុណ្ណោះ                  |
+| **MockV3Aggregator**           | `contracts/mocks/MockV3Aggregator.sol`     | កិច្ចសន្យា Mock Chainlink Aggregator សម្រាប់ Local Unit Testing                            |
+| **ChainlinkPriceConsumer**     | `contracts/ChainlinkPriceConsumer.sol`     | អានតម្លៃ Oracle ជាមួយ 4-point security check និងបំលែងទៅកាន់ 18 Decimals                    |
+| **ExchangePriceRiskChecker**   | `contracts/ExchangePriceRiskChecker.sol`   | គណនា Percentage deviation (Bps), ផ្តល់សញ្ញា Alert និង Revert នៅពេល Stale                   |
+| **CryptoVaultTokenSale**       | `contracts/CryptoVaultTokenSale.sol`       | កិច្ចសន្យាលក់កាក់ CVG ដោយផ្ទាល់ជាមួយ ETH (ចំណូលចូល Safe Multisig)                          |
+| **CryptoVaultSwap**            | `contracts/CryptoVaultSwap.sol`            | Automated Market Maker (AMM DEX) ដោះដូរទ្វេទិស ETH ↔ CVG តាម Constant Product (x \* y = k) |
 
 ---
 

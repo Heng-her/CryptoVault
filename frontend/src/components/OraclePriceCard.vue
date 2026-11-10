@@ -2,8 +2,10 @@
 import { ref, onMounted } from "vue";
 import { formatEther } from "viem";
 import { publicClient } from "../composables/useWeb3";
+import { usePrice } from "../composables/usePrice";
 import { CONTRACT_ADDRESSES, PRICE_CONSUMER_ABI } from "../config/contracts";
 
+const { ethPriceUsd } = usePrice();
 const livePrice = ref<string>("Loading...");
 const lastUpdated = ref<string>("");
 const maxStaleness = ref<string>("3600");
@@ -34,6 +36,7 @@ const fetchOraclePrice = async () => {
     ]);
 
     const ethUsd = Number(formatEther(normalizedPrice));
+    ethPriceUsd.value = ethUsd;
     livePrice.value = ethUsd.toLocaleString("en-US", {
       style: "currency",
       currency: "USD",

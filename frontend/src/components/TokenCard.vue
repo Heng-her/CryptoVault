@@ -1,15 +1,18 @@
 <script setup lang="ts">
-import { ref, onMounted, watch } from "vue";
+import { ref, computed, onMounted, watch } from "vue";
 import { formatEther, parseEther } from "viem";
 import { useWeb3, publicClient } from "../composables/useWeb3";
+import { usePrice } from "../composables/usePrice";
 import { CONTRACT_ADDRESSES, TOKEN_ABI, TOKEN_SALE_ABI } from "../config/contracts";
 
 const { account, isConnected, getWalletClient, updateBalance } = useWeb3();
+const { ethPriceUsd, cvgPriceUsd, formatUsd, fetchEthPrice } = usePrice();
 
 const tokenName = ref("Loading...");
 const tokenSymbol = ref("...");
 const totalSupply = ref("0");
 const userBalance = ref("0");
+const userBalanceNum = ref(0);
 const isMinter = ref(false);
 const isMinting = ref(false);
 const txHash = ref<string | null>(null);
@@ -22,6 +25,14 @@ const buyTxHash = ref<string | null>(null);
 const buyError = ref<string | null>(null);
 const saleRate = ref(1000);
 const totalSold = ref("0");
+
+const userBalanceUsd = computed(() => {
+  return formatUsd(userBalanceNum.value * cvgPriceUsd.value);
+});
+
+const cvgPriceFormatted = computed(() => {
+  return formatUsd(cvgPriceUsd.value, 4);
+});
 
 const fetchTokenData = async () => {
   try {
@@ -66,7 +77,9 @@ const fetchTokenData = async () => {
         functionName: "balanceOf",
         args: [account.value],
       });
-      userBalance.value = Number(formatEther(bal)).toLocaleString();
+      const balNum = Number(formatEther(bal));
+      userBalanceNum.value = balNum;
+      userBalance.value = balNum.toLocaleString();
 
       // Check MINTER_ROLE
       const minterRole = await publicClient.readContract({
@@ -155,6 +168,7 @@ watch(account, () => {
 
 onMounted(() => {
   fetchTokenData();
+  fetchEthPrice();
 });
 </script>
 
@@ -184,7 +198,10 @@ onMounted(() => {
       </div>
       <div class="stat-box highlight">
         <span class="stat-label">សមតុល្យរបស់អ្នក (Your Balance)</span>
-        <span class="stat-value">{{ isConnected ? `${userBalance} ${tokenSymbol}` : 'សូមភ្ជាប់ Wallet' }}</span>
+        <div class="balance-container">
+          <span class="stat-value">{{ isConnected ? `${userBalance} ${tokenSymbol}` : 'សូមភ្ជាប់ Wallet' }}</span>
+          <span v-if="isConnected && ethPriceUsd > 0" class="usd-subtext">≈ {{ userBalanceUsd }}</span>
+        </div>
       </div>
     </div>
 
@@ -193,7 +210,7 @@ onMounted(() => {
       <div class="buy-header">
         <div class="buy-title">
           <span>🛒 ទិញកាក់ {{ tokenSymbol }} ដោយប្រើ Sepolia ETH</span>
-          <span class="rate-badge">1 ETH = {{ saleRate.toLocaleString() }} {{ tokenSymbol }}</span>
+          <span class="rate-badge">1 ETH = {{ saleRate.toLocaleString() }} {{ tokenSymbol }} <span v-if="ethPriceUsd > 0">(1 {{ tokenSymbol }} ≈ {{ cvgPriceFormatted }})</span></span>
         </div>
         <p class="buy-desc">
           អ្នកប្រើប្រាស់ទូទៅអាចទិញកាក់បានដោយសេរី។ ចំណូល ETH នឹងត្រូវបញ្ជូនដោយស្វ័យប្រវត្តិទៅកាន់ 
@@ -222,6 +239,9 @@ onMounted(() => {
           <span class="estimate-label">អ្នកនឹងទទួលបាន:</span>
           <span class="estimate-value">
             ~{{ ((Number(buyAmountEth) || 0) * saleRate).toLocaleString() }} {{ tokenSymbol }}
+            <span v-if="ethPriceUsd > 0" class="estimate-usd">
+              (≈ {{ formatUsd(((Number(buyAmountEth) || 0) * saleRate) * cvgPriceUsd) }})
+            </span>
           </span>
         </div>
 
@@ -366,6 +386,24 @@ h3 {
   color: #f1f5f9;
   font-size: 1.4rem;
   font-weight: 700;
+}
+
+.balance-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.usd-subtext {
+  color: #38bdf8;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.estimate-usd {
+  color: #38bdf8;
+  font-weight: 600;
+  margin-left: 4px;
 }
 
 /* Buy Section Styling */
