@@ -58,26 +58,15 @@ const handleCopy = async () => {
       </span>
 
       <!-- Copy Button -->
-      <button
-        v-if="showCopy"
-        type="button"
-        class="action-btn copy-btn"
-        :title="copied ? 'បានចម្លង!' : 'ចម្លង Address'"
-        @click="handleCopy"
-      >
+      <button v-if="showCopy" type="button" class="action-btn copy-btn" :title="copied ? 'បានចម្លង!' : 'ចម្លង Address'"
+        @click="handleCopy">
         <span v-if="copied" ref="badgeRef" class="copied-badge">✓</span>
         <span v-else>📋</span>
       </button>
 
       <!-- Explorer Link -->
-      <a
-        v-if="showExplorer"
-        :href="`https://sepolia.etherscan.io/address/${address}`"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="action-btn explorer-link"
-        title="មើលលើ Etherscan"
-      >
+      <a v-if="showExplorer" :href="`https://sepolia.etherscan.io/address/${address}`" target="_blank"
+        rel="noopener noreferrer" class="action-btn explorer-link" title="មើលលើ Etherscan">
         ↗
       </a>
     </div>
@@ -139,4 +128,3 @@ const handleCopy = async () => {
   font-weight: bold;
 }
 </style>
-
