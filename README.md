@@ -2,7 +2,7 @@
 
 [![Live Web3 DApp](https://img.shields.io/badge/Live_Demo-Cloudflare_Pages-F38020?style=for-the-badge&logo=cloudflare)](https://cryptovault.crypten.workers.dev/)
 [![Sepolia Testnet](https://img.shields.io/badge/Network-Ethereum_Sepolia-627EEA?style=for-the-badge&logo=ethereum)](https://sepolia.etherscan.io/)
-[![Passing Tests](https://img.shields.io/badge/Automated_Tests-51%2F51_Passed-brightgreen?style=for-the-badge)](https://github.com/Heng-her/CryptoVault/actions)
+[![Passing Tests](https://img.shields.io/badge/Automated_Tests-62%2F62_Passed-brightgreen?style=for-the-badge)](https://github.com/Heng-her/CryptoVault/actions)
 
 🌐 **Live Web3 Application URL**: [https://cryptovault.crypten.workers.dev/](https://cryptovault.crypten.workers.dev/)
 **_ this is my domain for production _** [https://app.hengcrypten.online](https://app.hengcrypten.online)
@@ -64,6 +64,7 @@ flowchart TD
 | **ExchangePriceRiskChecker** | `0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e` | [Blockscout Code](https://eth-sepolia.blockscout.com/address/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e#code) \| [Sourcify](https://sourcify.dev/server/repo-ui/11155111/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e) \| [Etherscan](https://sepolia.etherscan.io/address/0x5dfde2a2e5ecfdc7cc95ce93372b8980512cb46e) |
 | **Safe Multisig (2-of-3)** | `0x72f6E37A87143E6544542355B11f75B152C6f014` | [Safe App](https://app.safe.global/home?safe=sep:0x72f6E37A87143E6544542355B11f75B152C6f014) \| [Etherscan](https://sepolia.etherscan.io/address/0x72f6E37A87143E6544542355B11f75B152C6f014) |
 | **CryptoVaultTokenSale** | `0xf7744a7c13500ba72f9175ea87dea1352ccad4a0` | [Etherscan](https://sepolia.etherscan.io/address/0xf7744a7c13500ba72f9175ea87dea1352ccad4a0) |
+| **CryptoVaultSwap (DEX AMM)** | `0x0bafdfcbb44d26b47e1f7866475f081b5ca7178b` | [Etherscan](https://sepolia.etherscan.io/address/0x0bafdfcbb44d26b47e1f7866475f081b5ca7178b) |
 
 ---
 
@@ -83,6 +84,8 @@ flowchart TD
 | **MockV3Aggregator**           | `contracts/mocks/MockV3Aggregator.sol`     | កិច្ចសន្យា Mock Chainlink Aggregator សម្រាប់ Local Unit Testing                           |
 | **ChainlinkPriceConsumer**     | `contracts/ChainlinkPriceConsumer.sol`     | អានតម្លៃ Oracle ជាមួយ 4-point security check និងបំលែងទៅកាន់ 18 Decimals                   |
 | **ExchangePriceRiskChecker**   | `contracts/ExchangePriceRiskChecker.sol`   | គណនា Percentage deviation (Bps), ផ្តល់សញ្ញា Alert និង Revert នៅពេល Stale                  |
+| **CryptoVaultTokenSale**       | `contracts/CryptoVaultTokenSale.sol`       | កិច្ចសន្យាលក់កាក់ CVG ដោយផ្ទាល់ជាមួយ ETH (ចំណូលចូល Safe Multisig)                       |
+| **CryptoVaultSwap**            | `contracts/CryptoVaultSwap.sol`            | Automated Market Maker (AMM DEX) ដោះដូរទ្វេទិស ETH ↔ CVG តាម Constant Product (x * y = k) |
 
 ---
 

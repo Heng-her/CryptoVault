@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import WalletConnect from "./components/WalletConnect.vue";
 import TokenCard from "./components/TokenCard.vue";
+import SwapCard from "./components/SwapCard.vue";
 import OraclePriceCard from "./components/OraclePriceCard.vue";
 import RiskCheckerCard from "./components/RiskCheckerCard.vue";
 </script>
@@ -30,9 +31,10 @@ import RiskCheckerCard from "./components/RiskCheckerCard.vue";
 
     <!-- Main Grid Content -->
     <main class="dashboard-grid">
-      <!-- Left Column: Token Management -->
-      <section class="grid-col">
+      <!-- Left Column: Token Management & DEX Swap -->
+      <section class="grid-col flex-col">
         <TokenCard />
+        <SwapCard />
       </section>
 
       <!-- Right Column: Oracle & Risk Engine -->

@@ -84,6 +84,11 @@
   - [x] Lesson 15.1: CryptoVaultTokenSale Implementation & Automated Tests (56/56 tests passing)
   - [x] Lesson 15.2: Sepolia Testnet Deployment (`0xf7744a...`) & Safe Multisig Treasury Integration
   - [x] Lesson 15.3: Web3 Frontend "Buy CVG with ETH" Interface (Live on app.hengcrypten.online)
+- [x] **Phase 16: DEX AMM Swap Pool (Two-Way Trading ETH ↔ CVG)** _(បានបញ្ចប់ជោគជ័យ)_
+  - [x] Lesson 16.1: Constant Product $(x \cdot y = k)$ AMM Pool Smart Contract (`CryptoVaultSwap.sol`) ជាមួយ 0.3% Fee
+  - [x] Lesson 16.2: Automated Unit Tests សម្រាប់ Reserves, Fee calculation, Slippage protection និង Swaps (62/62 Tests Passing)
+  - [x] Lesson 16.3: Sepolia Testnet Deployment (`0x0bafdfcbb44d26b47e1f7866475f081b5ca7178b`) និងការចាក់ទុនដំបូង (Initial Liquidity: 0.01 ETH + 10 CVG)
+  - [x] Lesson 16.4: Interactive Web3 DEX UI Component (`SwapCard.vue`) ជាមួយទ្វេទិស (ETH ➔ CVG និង CVG ➔ ETH), Real-time Quotes, Slippage Protection និង ERC-20 Approval flow
 
 ---
 
@@ -121,3 +126,4 @@
 - **2026-11-07**: ធ្វើបច្ចុប្បន្នភាព Threshold នៃ Safe Multisig ពី 1 ទៅជា **2-of-3** ដោយជោគជ័យ ១០០% លើ Sepolia Testnet (Tx: [`0x7c9bfb07d8af1e05a7d9a5bf80b8d26322831ee3cdefabc7d7a36b1fd90874d6`](https://sepolia.etherscan.io/tx/0x7c9bfb07d8af1e05a7d9a5bf80b8d26322831ee3cdefabc7d7a36b1fd90874d6))។ ពេលនេះ Safe ត្រូវបានការពារដោយស្ថាបត្យកម្ម Multi-Signature យ៉ាងតឹងរ៉ឹងបំផុត ដោយទាមទារការចុះហត្ថលេខាយ៉ាងតិច ២ នាក់ មុននឹងប្រតិបត្តិការអាច Execute បាន។
 - **2026-11-07**: អនុវត្ត និងផ្ទៀងផ្ទាត់ដោយជោគជ័យ ១០០% នូវ **Full 2-of-3 Multisig Approval & Execution Lifecycle លើ Ethereum Sepolia**៖ Account Test 3 ស្នើបង្កើត Transaction (1st Signature) ➔ រង់ចាំការអនុម័ត (Queue) ➔ Owner 1 ផ្តល់ការយល់ព្រម (2nd Signature) និង Execute ចូល Sepolia Blockchain (Current Safe Nonce = 4)។
 - **2026-11-07**: បង្កើត និង Deploy កិច្ចសន្យា `CryptoVaultTokenSale.sol` ទៅកាន់ Ethereum Sepolia ([`0xf7744a7c13500ba72f9175ea87dea1352ccad4a0`](https://sepolia.etherscan.io/address/0xf7744a7c13500ba72f9175ea87dea1352ccad4a0)) ភ្ជាប់ `MINTER_ROLE` និង Safe Multisig Treasury (1 ETH = 1,000 CVG)។ បន្ថែមផ្ទាំងទិញកាក់ "Buy CVG with ETH" លើ Web3 UI ផ្តល់លទ្ធភាពឱ្យអ្នកប្រើប្រាស់ទូទៅទិញកាក់ CVG ដោយផ្ទាល់។ Unit tests កើនឡើងដល់ ៥៦/៥៦ Tests Pass ១០០%។
+- **2026-11-10**: បង្កើត និង Deploy កិច្ចសន្យា **`CryptoVaultSwap.sol`** (DEX AMM Constant Product $x \cdot y = k$ Pool) ទៅកាន់ Ethereum Sepolia ([`0x0bafdfcbb44d26b47e1f7866475f081b5ca7178b`](https://sepolia.etherscan.io/address/0x0bafdfcbb44d26b47e1f7866475f081b5ca7178b)) ជាមួយ 0.3% LP fee (`FEE_NUMERATOR = 997`)។ បានចាក់ទុនដំបូង (Initial Liquidity) ចំនួន `0.01 ETH + 10 CVG`។ សរសេរ Automated Unit Tests ចំនួន ៦ បន្ថែមទៀត ធានាសុវត្ថិភាពពី Slippage និង Reentrancy (សរុប ៦២/៦២ Tests Pass ១០០%)។ បង្កើតផ្ទាំង Web3 DEX Swap UI លើ Frontend (`SwapCard.vue`) ដែលអនុញ្ញាតឱ្យអ្នកប្រើប្រាស់អាចដោះដូរទ្វេទិស (ទិញ CVG ឬលក់ CVG យក ETH មកវិញ) ដោយរលូន និងសុវត្ថិភាព។
