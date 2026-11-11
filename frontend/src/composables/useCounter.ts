@@ -9,13 +9,13 @@ export interface CounterOptions {
 }
 
 /**
- * Animate a numeric value rolling up from previous to next target
+ * Animate a numeric value smoothly from its previous value to the next target.
  */
 export function useAnimatedCounter(
   targetValue: () => number,
   options: CounterOptions = {}
 ) {
-  const { duration = 1.0, decimals = 4, ease = "power2.out" } = options;
+  const { duration = 0.7, decimals = 4, ease = "power2.out" } = options;
 
   const displayValue = ref<string>("0");
   const tweenObj = { val: 0 };
@@ -29,16 +29,16 @@ export function useAnimatedCounter(
   };
 
   const animateTo = (newVal: number) => {
+    const safeVal = Number.isFinite(newVal) ? newVal : 0;
     if (prefersReducedMotion()) {
-      tweenObj.val = newVal;
+      tweenObj.val = safeVal;
       updateDisplay();
       return;
     }
 
     tween?.kill();
-
     tween = gsap.to(tweenObj, {
-      val: newVal,
+      val: safeVal,
       duration,
       ease,
       onUpdate: updateDisplay,
@@ -62,4 +62,3 @@ export function useAnimatedCounter(
     displayValue,
   };
 }
-

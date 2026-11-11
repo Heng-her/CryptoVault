@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Component } from "vue";
 import AppBadge from "../common/AppBadge.vue";
 import AppButton from "../common/AppButton.vue";
 
@@ -8,7 +9,7 @@ withDefaults(
     description?: string;
     badgeText?: string;
     actionLabel?: string;
-    actionIcon?: string;
+    actionIcon?: Component;
     actionLoading?: boolean;
     actionVariant?: "primary" | "secondary" | "outline" | "danger" | "ghost";
   }>(),
@@ -16,9 +17,9 @@ withDefaults(
     description: "",
     badgeText: "",
     actionLabel: "",
-    actionIcon: "",
+    actionIcon: undefined,
     actionLoading: false,
-    actionVariant: "primary",
+    actionVariant: "outline",
   }
 );
 
@@ -28,19 +29,18 @@ defineEmits<{
 </script>
 
 <template>
-  <div class="flex justify-between items-end flex-wrap gap-4 pb-1 mb-4">
+  <div class="flex justify-between items-end flex-wrap gap-3 pb-3 border-b border-slate-200">
     <div class="flex flex-col gap-1">
       <div class="flex items-center gap-2.5">
-        <h2 class="m-0 text-xl sm:text-2xl font-extrabold text-slate-100 leading-tight">{{ title }}</h2>
+        <h2 class="m-0 text-lg sm:text-xl font-bold text-slate-900">{{ title }}</h2>
         <AppBadge v-if="badgeText" variant="info" size="sm">
           {{ badgeText }}
         </AppBadge>
       </div>
-      <p v-if="description" class="m-0 text-xs sm:text-sm text-slate-400">{{ description }}</p>
+      <p v-if="description" class="m-0 text-xs sm:text-sm text-slate-600">{{ description }}</p>
     </div>
 
-    <!-- Actions: either slot or prop button -->
-    <div v-if="$slots.actions || actionLabel" class="flex items-center gap-2.5">
+    <div v-if="$slots.actions || actionLabel" class="flex items-center gap-2">
       <slot name="actions">
         <AppButton
           v-if="actionLabel"

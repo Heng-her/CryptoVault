@@ -1,10 +1,11 @@
+import type { Component } from "vue";
+
 export type BadgeVariant =
   | "default"
   | "success"
   | "warning"
   | "danger"
-  | "info"
-  | "purple";
+  | "info";
 
 export type ButtonVariant =
   | "primary"
@@ -15,58 +16,33 @@ export type ButtonVariant =
 
 export type ButtonSize = "sm" | "md" | "lg";
 
-export type TxStatus =
-  | "pending"
-  | "ready"
-  | "executed"
-  | "failed"
-  | "cancelled";
-
 export interface OwnerInfo {
   address: `0x${string}` | string;
   name?: string;
   isCurrentUser?: boolean;
-  hasConfirmed?: boolean;
-}
-
-export interface MultisigTx {
-  id: number;
-  nonce: number;
-  to: `0x${string}` | string;
-  value: string; // in ETH (formatted or wei string)
-  valueUsd?: string;
-  data?: string;
-  operation?: number; // 0: Call, 1: DelegateCall
-  proposedBy: `0x${string}` | string;
-  proposerName?: string;
-  timestamp: number;
-  title?: string;
-  description?: string;
-  confirmations: (`0x${string}` | string)[];
-  requiredConfirmations: number;
-  isExecuted: boolean;
-  status: TxStatus;
-  txHash?: `0x${string}` | string;
-}
-
-export interface SafeWalletInfo {
-  address: `0x${string}` | string;
-  name: string;
-  threshold: number;
-  owners: OwnerInfo[];
-  nonce: number;
-  ethBalance: string;
-  ethBalanceUsd: string;
-  tokenBalance?: string;
-  tokenBalanceUsd?: string;
 }
 
 export interface DropdownItem {
   id: string | number;
   label: string;
   sublabel?: string;
-  icon?: string;
+  icon?: Component;
   disabled?: boolean;
   action?: () => void;
 }
 
+export interface SidebarNavItem {
+  id: string;
+  to: string;
+  label: string;
+  sublabel: string;
+  icon: Component;
+}
+
+export interface ContractDirectoryItem {
+  name: string;
+  role: string;
+  address: `0x${string}`;
+  explorerUrl: string;
+  extraUrl?: { label: string; url: string };
+}

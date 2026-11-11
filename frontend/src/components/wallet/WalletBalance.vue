@@ -25,7 +25,7 @@ const props = withDefaults(
 
 const { displayValue } = useAnimatedCounter(
   () => (props.animate ? Number(props.balance) || 0 : 0),
-  { decimals: props.decimals, duration: 1.1 }
+  { decimals: props.decimals, duration: 0.7 }
 );
 
 const renderedBalance = computed(() => {
@@ -34,7 +34,7 @@ const renderedBalance = computed(() => {
 });
 
 const formattedUsd = computed(() => {
-  if (!props.usdValue) return "";
+  if (!props.usdValue && props.usdValue !== 0) return "";
   if (typeof props.usdValue === "string" && props.usdValue.startsWith("$")) {
     return props.usdValue;
   }
@@ -46,24 +46,24 @@ const sizeClasses = computed(() => {
     case "sm":
       return { num: "text-sm", sym: "text-xs", usd: "text-xs" };
     case "lg":
-      return { num: "text-2xl sm:text-3xl", sym: "text-sm sm:text-base", usd: "text-sm sm:text-base" };
+      return { num: "text-2xl", sym: "text-sm", usd: "text-xs" };
     case "md":
     default:
-      return { num: "text-lg sm:text-xl", sym: "text-xs sm:text-sm", usd: "text-xs sm:text-sm" };
+      return { num: "text-lg", sym: "text-xs", usd: "text-xs" };
   }
 });
 </script>
 
 <template>
   <div class="flex flex-col">
-    <div v-if="loading" class="w-24 h-6 bg-slate-800 rounded animate-pulse"></div>
+    <div v-if="loading" class="w-24 h-6 bg-slate-100 rounded animate-pulse"></div>
 
     <template v-else>
-      <div class="inline-flex items-baseline gap-1">
-        <span :class="['font-bold text-slate-100 font-mono', sizeClasses.num]">{{ renderedBalance }}</span>
-        <span :class="['text-slate-400 font-semibold', sizeClasses.sym]">{{ symbol }}</span>
+      <div class="inline-flex items-baseline gap-1.5">
+        <span :class="['font-bold text-slate-900 font-mono', sizeClasses.num]">{{ renderedBalance }}</span>
+        <span :class="['text-slate-500 font-medium', sizeClasses.sym]">{{ symbol }}</span>
       </div>
-      <div v-if="formattedUsd" :class="['text-sky-400 font-medium font-mono', sizeClasses.usd]">
+      <div v-if="formattedUsd" :class="['text-slate-500 font-mono mt-0.5', sizeClasses.usd]">
         ≈ {{ formattedUsd }}
       </div>
     </template>

@@ -1,16 +1,29 @@
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref, computed, onMounted } from "vue";
 import { formatEther } from "viem";
+import { TrendingUp, RefreshCw, Check, ExternalLink, TriangleExclamationPoint } from "@lucide/vue";
 import { publicClient } from "../composables/useWeb3";
 import { usePrice } from "../composables/usePrice";
+import { useAnimatedCounter } from "../composables/useCounter";
 import { CONTRACT_ADDRESSES, PRICE_CONSUMER_ABI } from "../config/contracts";
+import AppCard from "./common/AppCard.vue";
+import AppButton from "./common/AppButton.vue";
 
 const { ethPriceUsd } = usePrice();
-const livePrice = ref<string>("Loading...");
-const lastUpdated = ref<string>("");
-const maxStaleness = ref<string>("3600");
+const ethUsdNum = ref<number>(0);
+const lastUpdated = ref<string>("...");
+const maxStaleness = ref<string>("60");
 const isLoading = ref(false);
 const error = ref<string | null>(null);
+
+const { displayValue: animatedPrice } = useAnimatedCounter(() => ethUsdNum.value, {
+  decimals: 2,
+  duration: 0.7,
+});
+
+const formattedLivePrice = computed(() => {
+  return ethUsdNum.value > 0 ? `$${animatedPrice.value}` : "Loading...";
+});
 
 const fetchOraclePrice = async () => {
   try {
@@ -37,11 +50,7 @@ const fetchOraclePrice = async () => {
 
     const ethUsd = Number(formatEther(normalizedPrice));
     ethPriceUsd.value = ethUsd;
-    livePrice.value = ethUsd.toLocaleString("en-US", {
-      style: "currency",
-      currency: "USD",
-      minimumFractionDigits: 2,
-    });
+    ethUsdNum.value = ethUsd;
 
     const date = new Date(Number(updatedAt) * 1000);
     lastUpdated.value = date.toLocaleTimeString();
@@ -59,68 +68,79 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col gap-5">
-    <!-- Header -->
-    <div class="flex justify-between items-center flex-wrap gap-3">
-      <div class="flex items-center gap-3">
-        <span class="text-2xl sm:text-3xl shrink-0">📈</span>
-        <div>
-          <h3 class="m-0 text-base sm:text-lg font-bold text-slate-100">Chainlink Price Oracle</h3>
-          <p class="m-0 mt-0.5 text-xs text-slate-400">Official Ethereum Sepolia ETH/USD Feed</p>
+  <AppCard
+    class="gsap-card"
+    title="Chainlink Price Oracle"
+    subtitle="Official Ethereum Sepolia ETH/USD Data Feed"
+    :icon="TrendingUp"
+  >
+    <template #header-actions>
+      <AppButton variant="outline" size="sm" :icon="RefreshCw" :loading="isLoading" @click="fetchOraclePrice">
+        Refresh
+      </AppButton>
+    </template>
+
+    <!-- Live Price -->
+    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 flex flex-col gap-1">
+      <span class="text-xs font-medium text-slate-500">តម្លៃយោងបច្ចុប្បន្ន (Live Reference Price)</span>
+      <div class="flex items-baseline gap-2 flex-wrap">
+        <span class="text-2xl sm:text-3xl font-bold text-slate-900 font-mono">{{ formattedLivePrice }}</span>
+        <span class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded">
+          USD / ETH
+        </span>
+      </div>
+      <span class="text-xs text-slate-500 mt-1">ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ: {{ lastUpdated }}</span>
+    </div>
+
+    <!-- 4-Point Security Checks -->
+    <div class="border border-slate-200 rounded-lg p-3.5 flex flex-col gap-2">
+      <span class="text-xs font-semibold text-slate-700">ការពារដោយ 4-Point Security Checks:</span>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-emerald-700 font-medium">
+        <div class="inline-flex items-center gap-1.5">
+          <Check class="w-3.5 h-3.5 shrink-0" />
+          <span>តម្លៃវិជ្ជមាន (&gt; 0)</span>
+        </div>
+        <div class="inline-flex items-center gap-1.5">
+          <Check class="w-3.5 h-3.5 shrink-0" />
+          <span>ជុំបញ្ចប់សព្វគ្រប់ (updatedAt != 0)</span>
+        </div>
+        <div class="inline-flex items-center gap-1.5">
+          <Check class="w-3.5 h-3.5 shrink-0" />
+          <span>មិនកកស្ទះ (&le; {{ maxStaleness }} នាទី)</span>
+        </div>
+        <div class="inline-flex items-center gap-1.5">
+          <Check class="w-3.5 h-3.5 shrink-0" />
+          <span>18 Decimals Normalized</span>
         </div>
       </div>
-      <button
-        @click="fetchOraclePrice"
-        :disabled="isLoading"
-        class="text-xs px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-md transition-colors border-none cursor-pointer font-medium disabled:opacity-50"
-      >
-        {{ isLoading ? '🔄 កំពុងទាញយក...' : '🔄 Refresh' }}
-      </button>
     </div>
 
-    <!-- Live Price Display -->
-    <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-4 sm:p-5 flex flex-col gap-1 items-start">
-      <span class="text-xs text-slate-400 font-medium">តម្លៃបច្ចុប្បន្ន (Live Reference Price)</span>
-      <div class="flex items-baseline gap-2 flex-wrap">
-        <span class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono tracking-tight">{{ livePrice }}</span>
-        <span class="text-xs font-semibold text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded">USD / ETH</span>
+    <div v-if="error" class="p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-xs sm:text-sm flex items-center gap-2">
+      <TriangleExclamationPoint class="w-4 h-4 shrink-0" />
+      <span>{{ error }}</span>
+    </div>
+
+    <template #footer>
+      <div class="flex items-center gap-4 flex-wrap text-xs">
+        <a
+          :href="`https://sepolia.etherscan.io/address/${CONTRACT_ADDRESSES.priceConsumer}`"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 text-blue-600 hover:underline font-medium no-underline"
+        >
+          <span>Consumer Contract</span>
+          <ExternalLink class="w-3.5 h-3.5" />
+        </a>
+        <a
+          href="https://sepolia.etherscan.io/address/0x694AA1769357215DE4FAC081bf1f309aDC325306"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 text-blue-600 hover:underline font-medium no-underline"
+        >
+          <span>Chainlink Official Feed</span>
+          <ExternalLink class="w-3.5 h-3.5" />
+        </a>
       </div>
-      <span class="text-[0.7rem] sm:text-xs text-slate-500 mt-1">ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ: {{ lastUpdated || '...' }}</span>
-    </div>
-
-    <!-- Security Checklist -->
-    <div class="bg-slate-950/40 border border-slate-800/60 rounded-xl p-3.5 flex flex-col gap-2">
-      <span class="text-xs font-semibold text-slate-300">🛡️ ការពារដោយ 4-Point Security Checks:</span>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-emerald-400 font-medium">
-        <div class="flex items-center gap-1.5">✅ តម្លៃវិជ្ជមាន (&gt; 0)</div>
-        <div class="flex items-center gap-1.5">✅ ជុំបញ្ចប់សព្វគ្រប់ (updatedAt != 0)</div>
-        <div class="flex items-center gap-1.5">✅ មិនកកស្ទះ (&le; {{ maxStaleness }} នាទី)</div>
-        <div class="flex items-center gap-1.5">✅ 18 Decimals Normalized</div>
-      </div>
-    </div>
-
-    <!-- Footer Links -->
-    <div class="flex items-center gap-3 flex-wrap pt-2 border-t border-slate-800">
-      <a
-        :href="`https://sepolia.etherscan.io/address/${CONTRACT_ADDRESSES.priceConsumer}`"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-sky-400 text-xs hover:underline font-medium"
-      >
-        Consumer Contract ↗
-      </a>
-      <a
-        href="https://sepolia.etherscan.io/address/0x694AA1769357215DE4FAC081bf1f309aDC325306"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-sky-400 text-xs hover:underline font-medium"
-      >
-        Chainlink Official Feed ↗
-      </a>
-    </div>
-
-    <div v-if="error" class="p-3 bg-red-500/15 border border-red-500/30 text-red-300 rounded-xl text-xs sm:text-sm">
-      ⚠️ {{ error }}
-    </div>
-  </div>
+    </template>
+  </AppCard>
 </template>

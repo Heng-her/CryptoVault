@@ -15,6 +15,7 @@ const chainId = ref<number | null>(null);
 const balance = ref<string>("0");
 const isConnecting = ref(false);
 const error = ref<string | null>(null);
+let listenersRegistered = false;
 
 // Sepolia Public Client for Read Operations
 export const publicClient = createPublicClient({
@@ -107,8 +108,9 @@ export function useWeb3() {
     balance.value = "0";
   };
 
-  // Setup Event Listeners
-  if (typeof window !== "undefined" && (window as any).ethereum) {
+  // Setup Event Listeners once at module/singleton level
+  if (!listenersRegistered && typeof window !== "undefined" && (window as any).ethereum) {
+    listenersRegistered = true;
     const ethereum = (window as any).ethereum;
     ethereum.on("accountsChanged", (accounts: string[]) => {
       if (accounts.length === 0) {

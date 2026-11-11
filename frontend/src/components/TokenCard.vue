@@ -1,42 +1,47 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, watch } from "vue";
+import { ref, computed, onMounted, watch, nextTick } from "vue";
 import { formatEther, parseEther } from "viem";
+import { Coins, RefreshCw, ExternalLink, CircleCheck, CircleX } from "@lucide/vue";
 import { useWeb3, publicClient } from "../composables/useWeb3";
 import { usePrice } from "../composables/usePrice";
-import { CONTRACT_ADDRESSES, TOKEN_ABI, TOKEN_SALE_ABI } from "../config/contracts";
+import { CONTRACT_ADDRESSES, TOKEN_ABI } from "../config/contracts";
+import AppCard from "./common/AppCard.vue";
+import AppBadge from "./common/AppBadge.vue";
+import AppButton from "./common/AppButton.vue";
+import WalletBalance from "./wallet/WalletBalance.vue";
+import { gsap, prefersReducedMotion } from "../composables/useGsap";
+
+const props = withDefaults(
+  defineProps<{
+    refreshTrigger?: number;
+  }>(),
+  {
+    refreshTrigger: 0,
+  }
+);
 
 const { account, isConnected, getWalletClient, updateBalance } = useWeb3();
 const { ethPriceUsd, cvgPriceUsd, formatUsd, fetchEthPrice } = usePrice();
 
-const tokenName = ref("Loading...");
-const tokenSymbol = ref("...");
-const totalSupply = ref("0");
-const userBalance = ref("0");
+const tokenName = ref("CryptoVault Governance");
+const tokenSymbol = ref("CVG");
+const totalSupplyNum = ref(0);
 const userBalanceNum = ref(0);
 const isMinter = ref(false);
+const isLoading = ref(false);
 const isMinting = ref(false);
 const txHash = ref<string | null>(null);
 const mintError = ref<string | null>(null);
-
-// Token Sale states
-const buyAmountEth = ref("0.005");
-const isBuying = ref(false);
-const buyTxHash = ref<string | null>(null);
-const buyError = ref<string | null>(null);
-const saleRate = ref(1000);
-const totalSold = ref("0");
+const alertRef = ref<HTMLElement | null>(null);
 
 const userBalanceUsd = computed(() => {
-  return formatUsd(userBalanceNum.value * cvgPriceUsd.value);
-});
-
-const cvgPriceFormatted = computed(() => {
-  return formatUsd(cvgPriceUsd.value, 4);
+  return ethPriceUsd.value > 0 ? formatUsd(userBalanceNum.value * cvgPriceUsd.value) : "";
 });
 
 const fetchTokenData = async () => {
   try {
-    const [name, symbol, supply, rate, sold] = await Promise.all([
+    isLoading.value = true;
+    const [name, symbol, supply] = await Promise.all([
       publicClient.readContract({
         address: CONTRACT_ADDRESSES.governanceToken,
         abi: TOKEN_ABI,
@@ -52,50 +57,42 @@ const fetchTokenData = async () => {
         abi: TOKEN_ABI,
         functionName: "totalSupply",
       }),
-      publicClient.readContract({
-        address: CONTRACT_ADDRESSES.tokenSale,
-        abi: TOKEN_SALE_ABI,
-        functionName: "rate",
-      }),
-      publicClient.readContract({
-        address: CONTRACT_ADDRESSES.tokenSale,
-        abi: TOKEN_SALE_ABI,
-        functionName: "totalTokensSold",
-      }),
     ]);
 
     tokenName.value = name;
     tokenSymbol.value = symbol;
-    totalSupply.value = Number(formatEther(supply)).toLocaleString();
-    saleRate.value = Number(rate);
-    totalSold.value = Number(formatEther(sold)).toLocaleString();
+    totalSupplyNum.value = Number(formatEther(supply));
 
     if (account.value) {
-      const bal = await publicClient.readContract({
-        address: CONTRACT_ADDRESSES.governanceToken,
-        abi: TOKEN_ABI,
-        functionName: "balanceOf",
-        args: [account.value],
-      });
-      const balNum = Number(formatEther(bal));
-      userBalanceNum.value = balNum;
-      userBalance.value = balNum.toLocaleString();
+      const [bal, minterRole] = await Promise.all([
+        publicClient.readContract({
+          address: CONTRACT_ADDRESSES.governanceToken,
+          abi: TOKEN_ABI,
+          functionName: "balanceOf",
+          args: [account.value],
+        }),
+        publicClient.readContract({
+          address: CONTRACT_ADDRESSES.governanceToken,
+          abi: TOKEN_ABI,
+          functionName: "MINTER_ROLE",
+        }),
+      ]);
 
-      // Check MINTER_ROLE
-      const minterRole = await publicClient.readContract({
-        address: CONTRACT_ADDRESSES.governanceToken,
-        abi: TOKEN_ABI,
-        functionName: "MINTER_ROLE",
-      });
+      userBalanceNum.value = Number(formatEther(bal));
       isMinter.value = await publicClient.readContract({
         address: CONTRACT_ADDRESSES.governanceToken,
         abi: TOKEN_ABI,
         functionName: "hasRole",
         args: [minterRole, account.value],
       });
+    } else {
+      userBalanceNum.value = 0;
+      isMinter.value = false;
     }
   } catch (err) {
     console.error("Failed to fetch token data:", err);
+  } finally {
+    isLoading.value = false;
   }
 };
 
@@ -118,197 +115,131 @@ const mintTokens = async () => {
 
     txHash.value = hash;
     await publicClient.waitForTransactionReceipt({ hash });
-    await fetchTokenData();
-    await updateBalance();
+    await Promise.all([fetchTokenData(), updateBalance()]);
   } catch (err: any) {
     mintError.value = err.shortMessage || err.message || "Minting failed";
   } finally {
     isMinting.value = false;
-  }
-};
-
-const buyTokens = async () => {
-  if (!account.value) return;
-  const walletClient = getWalletClient();
-  if (!walletClient) return;
-
-  try {
-    isBuying.value = true;
-    buyError.value = null;
-    buyTxHash.value = null;
-
-    const ethStr = String(buyAmountEth.value || "0").trim();
-    if (!ethStr || Number(ethStr) <= 0) {
-      throw new Error("សូមបញ្ចូលចំនួន ETH ធំជាង 0");
+    await nextTick();
+    if (alertRef.value && !prefersReducedMotion()) {
+      gsap.fromTo(
+        alertRef.value,
+        { y: 6, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.25, clearProps: "transform,opacity" }
+      );
     }
-
-    const ethValue = parseEther(ethStr);
-    const hash = await walletClient.writeContract({
-      address: CONTRACT_ADDRESSES.tokenSale,
-      abi: TOKEN_SALE_ABI,
-      functionName: "buyTokens",
-      args: [account.value],
-      value: ethValue,
-    });
-
-    buyTxHash.value = hash;
-    await publicClient.waitForTransactionReceipt({ hash });
-    await fetchTokenData();
-    await updateBalance();
-  } catch (err: any) {
-    buyError.value = err.shortMessage || err.message || "ការទិញមិនជោគជ័យ";
-  } finally {
-    isBuying.value = false;
   }
 };
 
-watch(account, () => {
+watch([account, () => props.refreshTrigger], () => {
   fetchTokenData();
 });
 
 onMounted(() => {
   fetchTokenData();
-  fetchEthPrice();
+  if (ethPriceUsd.value === 0) fetchEthPrice();
 });
+
+defineExpose({ fetchTokenData });
 </script>
 
 <template>
-  <div class="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col gap-5">
-    <!-- Header -->
-    <div class="flex justify-between items-center flex-wrap gap-3">
-      <div class="flex items-center gap-3">
-        <span class="text-2xl sm:text-3xl shrink-0">🪙</span>
-        <div>
-          <h3 class="m-0 text-base sm:text-lg font-bold text-slate-100">{{ tokenName }}</h3>
-          <p class="m-0 mt-0.5 text-xs text-slate-400">{{ tokenSymbol }} Token Dashboard & Sale</p>
-        </div>
-      </div>
+  <AppCard
+    class="gsap-card"
+    :title="tokenName"
+    :subtitle="`${tokenSymbol} ERC-20 Governance Token`"
+    :icon="Coins"
+  >
+    <template #header-actions>
+      <AppButton variant="outline" size="sm" :icon="RefreshCw" :loading="isLoading" @click="fetchTokenData">
+        Refresh
+      </AppButton>
       <a
         :href="`https://sepolia.etherscan.io/address/${CONTRACT_ADDRESSES.governanceToken}`"
         target="_blank"
         rel="noopener noreferrer"
-        class="text-sky-400 text-xs px-2.5 py-1 bg-sky-500/10 hover:bg-sky-500/20 rounded-md transition-colors no-underline font-medium"
+        class="inline-flex items-center gap-1 text-blue-600 hover:underline text-xs font-medium px-2 py-1 no-underline"
       >
-        Etherscan ↗
+        <span>Etherscan</span>
+        <ExternalLink class="w-3.5 h-3.5" />
       </a>
+    </template>
+
+    <!-- Supply & User Balance -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 flex flex-col gap-1.5">
+        <span class="text-xs font-medium text-slate-500">Total Supply</span>
+        <WalletBalance :balance="totalSupplyNum" :symbol="tokenSymbol" :decimals="2" size="md" />
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 flex flex-col gap-1.5">
+        <span class="text-xs font-medium text-slate-500">សមតុល្យរបស់អ្នក (Your Balance)</span>
+        <WalletBalance
+          v-if="isConnected"
+          :balance="userBalanceNum"
+          :symbol="tokenSymbol"
+          :usd-value="userBalanceUsd"
+          :decimals="2"
+          size="md"
+        />
+        <span v-else class="text-sm text-slate-500 font-medium">សូមភ្ជាប់ Wallet ខាងលើ</span>
+      </div>
     </div>
 
-    <!-- Stats Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-      <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-3.5 flex flex-col gap-1">
-        <span class="text-xs text-slate-400 font-medium">Total Supply</span>
-        <span class="text-base sm:text-lg font-bold text-slate-100 font-mono">{{ totalSupply }} {{ tokenSymbol }}</span>
-      </div>
-      <div class="bg-slate-950/60 border border-sky-500/30 rounded-xl p-3.5 flex flex-col gap-1">
-        <span class="text-xs text-slate-400 font-medium">សមតុល្យរបស់អ្នក (Your Balance)</span>
-        <div class="flex items-baseline gap-2 flex-wrap">
-          <span class="text-base sm:text-lg font-bold text-slate-100 font-mono">
-            {{ isConnected ? `${userBalance} ${tokenSymbol}` : 'សូមភ្ជាប់ Wallet' }}
-          </span>
-          <span v-if="isConnected && ethPriceUsd > 0" class="text-xs sm:text-sm text-sky-400 font-semibold font-mono">
-            ≈ {{ userBalanceUsd }}
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Buy CVG Tokens Section (Public for All Users) -->
-    <div class="bg-slate-950/50 border border-indigo-500/30 rounded-xl p-4 sm:p-5 flex flex-col gap-4">
-      <div class="flex flex-col gap-1.5">
-        <div class="flex items-center justify-between flex-wrap gap-2 text-sm sm:text-base font-bold text-slate-100">
-          <span>🛒 ទិញកាក់ {{ tokenSymbol }} ដោយប្រើ Sepolia ETH</span>
-          <span class="text-xs px-2.5 py-1 bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 rounded-full font-semibold">
-            1 ETH = {{ saleRate.toLocaleString() }} {{ tokenSymbol }}
-            <span v-if="ethPriceUsd > 0" class="ml-1">(1 {{ tokenSymbol }} ≈ {{ cvgPriceFormatted }})</span>
-          </span>
-        </div>
-        <p class="text-xs text-slate-400 leading-relaxed m-0">
-          អ្នកប្រើប្រាស់ទូទៅអាចទិញកាក់បានដោយសេរី។ ចំណូល ETH នឹងត្រូវបញ្ជូនដោយស្វ័យប្រវត្តិទៅកាន់ 
-          <a :href="`https://sepolia.etherscan.io/address/${CONTRACT_ADDRESSES.safeTreasury}`" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline font-medium">
-            Safe Multisig (2-of-3) Treasury ↗
-          </a>
-        </p>
+    <!-- Role Status & Admin Minting -->
+    <div class="pt-3 border-t border-slate-100 flex flex-col gap-3">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <span class="text-xs font-medium text-slate-600">ស្ថានភាពសិទ្ធិ (MINTER_ROLE):</span>
+        <AppBadge v-if="isConnected && isMinter" variant="success" dot size="sm">
+          Authorized Minter
+        </AppBadge>
+        <AppBadge v-else-if="isConnected" variant="default" size="sm">
+          Standard User (Read / Buy Only)
+        </AppBadge>
+        <AppBadge v-else variant="default" size="sm">
+          Not Connected
+        </AppBadge>
       </div>
 
-      <div v-if="isConnected" class="flex flex-col gap-3.5">
-        <div class="flex flex-col gap-1.5">
-          <label class="text-xs font-semibold text-slate-300">ចំនួន ETH ដែលត្រូវទិញ:</label>
-          <div class="relative flex items-center">
-            <input
-              v-model="buyAmountEth"
-              type="text"
-              inputmode="decimal"
-              placeholder="0.005"
-              class="w-full bg-slate-900 border border-slate-700 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 rounded-xl px-3.5 py-2.5 pr-14 text-sm font-mono text-slate-100 outline-none transition-all"
-            />
-            <span class="absolute right-3.5 text-xs font-bold text-slate-400 pointer-events-none">ETH</span>
+      <div v-if="isConnected && isMinter" class="flex flex-col gap-3">
+        <AppButton
+          variant="primary"
+          block
+          :loading="isMinting"
+          @click="mintTokens"
+        >
+          {{ isMinting ? "កំពុងដំណើរការ Mint លើ Sepolia..." : `Admin Mint 100 ${tokenSymbol}` }}
+        </AppButton>
+
+        <div ref="alertRef" v-if="txHash || mintError">
+          <div
+            v-if="txHash"
+            class="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg text-xs sm:text-sm flex items-center justify-between flex-wrap gap-2"
+          >
+            <span class="inline-flex items-center gap-1.5">
+              <CircleCheck class="w-4 h-4 shrink-0 text-emerald-600" />
+              <span>Mint 100 {{ tokenSymbol }} ជោគជ័យ!</span>
+            </span>
+            <a
+              :href="`https://sepolia.etherscan.io/tx/${txHash}`"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-blue-600 hover:underline font-medium text-xs no-underline"
+            >
+              <span>មើល Transaction</span>
+              <ExternalLink class="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div
+            v-if="mintError"
+            class="p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-xs sm:text-sm flex items-center gap-2"
+          >
+            <CircleX class="w-4 h-4 shrink-0" />
+            <span>{{ mintError }}</span>
           </div>
         </div>
-
-        <div class="flex items-center justify-between px-3.5 py-2.5 bg-slate-900/60 border border-slate-800 rounded-xl text-xs sm:text-sm">
-          <span class="text-slate-400">អ្នកនឹងទទួលបាន:</span>
-          <span class="font-bold text-emerald-400 font-mono">
-            ~{{ ((Number(buyAmountEth) || 0) * saleRate).toLocaleString() }} {{ tokenSymbol }}
-            <span v-if="ethPriceUsd > 0" class="text-xs text-sky-400 ml-1 font-semibold">
-              (≈ {{ formatUsd(((Number(buyAmountEth) || 0) * saleRate) * cvgPriceUsd) }})
-            </span>
-          </span>
-        </div>
-
-        <button
-          @click="buyTokens"
-          :disabled="isBuying || !buyAmountEth || Number(buyAmountEth) <= 0"
-          class="w-full py-2.5 sm:py-3 px-4 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 active:scale-[0.99] text-white font-bold rounded-xl text-xs sm:text-sm shadow-lg shadow-indigo-600/25 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed border-none"
-        >
-          <span v-if="isBuying">⏳ កំពុងដំណើរការទិញលើ Sepolia...</span>
-          <span v-else>⚡ ទិញកាក់ {{ tokenSymbol }} ឥឡូវនេះ (Buy Now)</span>
-        </button>
-
-        <div v-if="buyTxHash" class="p-3 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 rounded-xl text-xs sm:text-sm flex items-center justify-between flex-wrap gap-2">
-          <span>🎉 ទិញជោគជ័យ! អ្នកទទួលបានកាក់ {{ tokenSymbol }} រួចរាល់ហើយ!</span>
-          <a :href="`https://sepolia.etherscan.io/tx/${buyTxHash}`" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline font-medium text-xs">
-            មើល Tx លើ Etherscan ↗
-          </a>
-        </div>
-
-        <div v-if="buyError" class="p-3 bg-red-500/15 border border-red-500/30 text-red-300 rounded-xl text-xs sm:text-sm">
-          ❌ {{ buyError }}
-        </div>
-      </div>
-
-      <div v-else class="text-center py-4 text-xs sm:text-sm text-slate-400 bg-slate-900/40 border border-slate-800 rounded-xl">
-        សូមចុច "ភ្ជាប់ Wallet" ខាងលើដើម្បីទិញកាក់ {{ tokenSymbol }}
       </div>
     </div>
-
-    <!-- Admin / Minter Role Section -->
-    <div v-if="isConnected && isMinter" class="pt-4 border-t border-slate-800 flex flex-col gap-3">
-      <div class="flex items-center justify-between text-xs sm:text-sm text-slate-300">
-        <span>តួនាទី Minter: </span>
-        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
-          ✅ Authorized Minter
-        </span>
-      </div>
-
-      <button
-        @click="mintTokens"
-        :disabled="isMinting"
-        class="w-full py-2.5 px-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 active:scale-[0.99] text-white font-bold rounded-xl text-xs sm:text-sm shadow-lg shadow-emerald-600/25 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed border-none"
-      >
-        <span v-if="isMinting">⏳ កំពុងដំណើរការ Mint លើ Sepolia...</span>
-        <span v-else>✨ Admin Mint 100 {{ tokenSymbol }} ចូលកាបូប</span>
-      </button>
-
-      <div v-if="txHash" class="p-3 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 rounded-xl text-xs sm:text-sm flex items-center justify-between flex-wrap gap-2">
-        <span>🎉 Mint ជោគជ័យ!</span>
-        <a :href="`https://sepolia.etherscan.io/tx/${txHash}`" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline font-medium text-xs">
-          មើល Transaction ↗
-        </a>
-      </div>
-
-      <div v-if="mintError" class="p-3 bg-red-500/15 border border-red-500/30 text-red-300 rounded-xl text-xs sm:text-sm">
-        ❌ {{ mintError }}
-      </div>
-    </div>
-  </div>
+  </AppCard>
 </template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, nextTick } from "vue";
+import { Copy, Check, ExternalLink } from "@lucide/vue";
 import { formatAddress, copyToClipboard } from "../../utils/formatters";
 import { gsap, prefersReducedMotion } from "../../composables/useGsap";
 
@@ -36,49 +37,49 @@ const handleCopy = async () => {
     if (badgeRef.value && !prefersReducedMotion()) {
       gsap.fromTo(
         badgeRef.value,
-        { scale: 0.4, opacity: 0, rotate: -20 },
-        { scale: 1, opacity: 1, rotate: 0, duration: 0.35, ease: "back.out(2.2)" }
+        { scale: 0.6, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(1.7)" }
       );
     }
 
     setTimeout(() => {
       copied.value = false;
-    }, 2000);
+    }, 1800);
   }
 };
 </script>
 
 <template>
   <div class="inline-flex items-center gap-1.5">
-    <span v-if="label" class="text-xs text-slate-400 font-medium">{{ label }}</span>
+    <span v-if="label" class="text-xs text-slate-500 font-medium">{{ label }}</span>
 
-    <div class="inline-flex items-center gap-1 bg-slate-950/80 border border-slate-800 rounded-lg px-2 py-0.5">
-      <span class="font-mono text-xs sm:text-sm text-slate-300 font-medium" :title="address">
+    <div class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200 rounded-lg px-2 py-1">
+      <span class="font-mono text-xs text-slate-700 font-medium" :title="address">
         {{ formatAddress(address, digits) }}
       </span>
 
-      <!-- Copy Button -->
       <button
         v-if="showCopy"
         type="button"
-        class="bg-transparent border-none text-slate-400 hover:text-sky-400 hover:bg-slate-800 p-0.5 sm:px-1 rounded text-xs transition-colors cursor-pointer inline-flex items-center justify-center"
+        class="bg-transparent border-none text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 p-1 rounded cursor-pointer inline-flex items-center justify-center"
         :title="copied ? 'បានចម្លង!' : 'ចម្លង Address'"
         @click="handleCopy"
       >
-        <span v-if="copied" ref="badgeRef" class="text-emerald-400 font-bold">✓</span>
-        <span v-else>📋</span>
+        <span v-if="copied" ref="badgeRef" class="text-emerald-600 inline-flex">
+          <Check class="w-3.5 h-3.5" />
+        </span>
+        <Copy v-else class="w-3.5 h-3.5" />
       </button>
 
-      <!-- Explorer Link -->
       <a
         v-if="showExplorer"
         :href="`https://sepolia.etherscan.io/address/${address}`"
         target="_blank"
         rel="noopener noreferrer"
-        class="bg-transparent text-slate-400 hover:text-sky-400 hover:bg-slate-800 p-0.5 sm:px-1 rounded text-xs transition-colors cursor-pointer inline-flex items-center justify-center no-underline"
+        class="text-slate-500 hover:text-blue-600 hover:bg-slate-200/70 p-1 rounded inline-flex items-center justify-center no-underline"
         title="មើលលើ Etherscan"
       >
-        ↗
+        <ExternalLink class="w-3.5 h-3.5" />
       </a>
     </div>
   </div>

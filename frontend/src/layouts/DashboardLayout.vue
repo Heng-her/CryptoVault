@@ -1,124 +1,104 @@
 <script setup lang="ts">
-import { ref, watch, onMounted, nextTick } from "vue";
+import { ref } from "vue";
+import { TriangleExclamationPoint } from "@lucide/vue";
 import AppSidebar from "../components/layout/AppSidebar.vue";
 import AppHeader from "../components/layout/AppHeader.vue";
-import { useGsapContext, prefersReducedMotion } from "../composables/useGsap";
+import AppButton from "../components/common/AppButton.vue";
 
 const props = withDefaults(
   defineProps<{
     pageTitle?: string;
     breadcrumb?: string[];
-    activeNavId?: string;
-    approvalsCount?: number;
     isConnected?: boolean;
+    isWrongNetwork?: boolean;
     account?: string;
+    balance?: string;
     chainId?: number | null;
     chainName?: string;
     isConnecting?: boolean;
+    walletError?: string | null;
   }>(),
   {
-    pageTitle: "Vault Overview",
+    pageTitle: "Overview",
     breadcrumb: () => ["CryptoVault", "Overview"],
-    activeNavId: "overview",
-    approvalsCount: 0,
     isConnected: false,
+    isWrongNetwork: false,
     account: "",
-    chainId: 11155111,
+    balance: "0",
+    chainId: null,
     chainName: "Sepolia Testnet",
     isConnecting: false,
+    walletError: null,
   }
 );
 
 defineEmits<{
-  (e: "navigate", id: string): void;
   (e: "connect-wallet"): void;
   (e: "disconnect-wallet"): void;
   (e: "switch-network"): void;
-  (e: "account-action", action: string): void;
 }>();
 
 const isMobileSidebarOpen = ref(false);
-const contentRef = ref<HTMLElement | null>(null);
-const { initContext, gsap } = useGsapContext(contentRef);
-
-const toggleMobileSidebar = () => {
-  isMobileSidebarOpen.value = !isMobileSidebarOpen.value;
-};
-
-const closeMobileSidebar = () => {
-  isMobileSidebarOpen.value = false;
-};
-
-const animateContentEntrance = () => {
-  if (!contentRef.value || prefersReducedMotion()) return;
-  initContext(() => {
-    const children = contentRef.value?.querySelectorAll(".content-container > *");
-    if (children && children.length > 0) {
-      gsap.from(children, {
-        y: 16,
-        opacity: 0,
-        stagger: 0.07,
-        duration: 0.55,
-        ease: "power3.out",
-        overwrite: "auto",
-      });
-    }
-  });
-};
-
-onMounted(() => {
-  animateContentEntrance();
-});
-
-watch(
-  () => props.activeNavId,
-  () => {
-    nextTick(() => {
-      animateContentEntrance();
-    });
-  }
-);
 </script>
 
 <template>
-  <div class="flex min-h-screen w-full bg-[#0b0f19] text-slate-100 overflow-x-hidden">
-    <!-- Sidebar -->
-    <slot name="sidebar">
-      <AppSidebar
-        :active-id="activeNavId"
-        :is-open-mobile="isMobileSidebarOpen"
-        :approvals-count="approvalsCount"
-        @navigate="(id) => $emit('navigate', id)"
-        @close-mobile="closeMobileSidebar"
+  <div class="flex min-h-screen w-full bg-slate-50 text-slate-900">
+    <AppSidebar
+      :is-open-mobile="isMobileSidebarOpen"
+      @close-mobile="isMobileSidebarOpen = false"
+    />
+
+    <div class="flex-1 flex flex-col min-w-0 min-h-screen">
+      <AppHeader
+        :page-title="props.pageTitle"
+        :breadcrumb="props.breadcrumb"
+        :chain-id="props.chainId"
+        :chain-name="props.chainName"
+        :balance="props.balance"
+        :is-connected="props.isConnected"
+        :account="props.account"
+        :is-connecting="props.isConnecting"
+        @toggle-mobile-menu="isMobileSidebarOpen = !isMobileSidebarOpen"
+        @connect-wallet="$emit('connect-wallet')"
+        @disconnect-wallet="$emit('disconnect-wallet')"
+        @switch-network="$emit('switch-network')"
       />
-    </slot>
 
-    <!-- Main Workspace Area -->
-    <div class="flex-1 flex flex-col min-w-0 min-h-screen bg-[radial-gradient(circle_at_50%_0%,#171c38_0%,#0b0f19_75%)]">
-      <!-- Header -->
-      <slot name="header">
-        <AppHeader
-          :page-title="pageTitle"
-          :breadcrumb="breadcrumb"
-          :chain-id="chainId"
-          :chain-name="chainName"
-          :is-connected="isConnected"
-          :account="account"
-          :is-connecting="isConnecting"
-          @toggle-mobile-menu="toggleMobileSidebar"
-          @connect-wallet="$emit('connect-wallet')"
-          @disconnect-wallet="$emit('disconnect-wallet')"
-          @switch-network="$emit('switch-network')"
-          @account-action="(act) => $emit('account-action', act)"
-        />
-      </slot>
+      <!-- Global Wallet / Network Alerts -->
+      <div v-if="walletError || isWrongNetwork" class="px-4 sm:px-6 pt-4 max-w-6xl w-full mx-auto flex flex-col gap-2">
+        <div
+          v-if="walletError"
+          class="px-4 py-2.5 bg-red-50 border border-red-200 text-red-700 rounded-lg text-xs sm:text-sm flex items-center gap-2"
+        >
+          <TriangleExclamationPoint class="w-4 h-4 shrink-0" />
+          <span>{{ walletError }}</span>
+        </div>
 
-      <!-- Content Area -->
-      <main ref="contentRef" class="flex-1 p-4 sm:p-6 overflow-y-auto">
-        <div class="content-container max-w-7xl mx-auto flex flex-col gap-5 w-full">
+        <div
+          v-if="isWrongNetwork"
+          class="px-4 py-2.5 bg-amber-50 border border-amber-200 text-amber-800 rounded-lg text-xs sm:text-sm flex items-center justify-between flex-wrap gap-2"
+        >
+          <span class="inline-flex items-center gap-2">
+            <TriangleExclamationPoint class="w-4 h-4 shrink-0" />
+            <span>អ្នកកំពុងស្ថិតនៅលើ Network ផ្សេង! សូមប្តូរទៅកាន់ Ethereum Sepolia (Chain ID: 11155111)។</span>
+          </span>
+          <AppButton variant="outline" size="sm" @click="$emit('switch-network')">
+            ប្តូរទៅ Sepolia
+          </AppButton>
+        </div>
+      </div>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-4 sm:p-6">
+        <div class="max-w-6xl mx-auto flex flex-col gap-5 w-full">
           <slot />
         </div>
       </main>
+
+      <!-- Simple Footer -->
+      <footer class="px-4 sm:px-6 py-4 border-t border-slate-200 bg-white text-center text-xs text-slate-500">
+        CryptoVault Learning Lab • Solidity 0.8.28, Viem, Vue 3, GSAP, Chainlink &amp; OpenZeppelin
+      </footer>
     </div>
   </div>
 </template>

@@ -62,3 +62,9 @@ export const SWAP_ABI = parseAbi([
   "event Swapped(address indexed user, string direction, uint256 amountIn, uint256 amountOut)"
 ]);
 
+export const SAFE_ABI = parseAbi([
+  "function getOwners() view returns (address[])",
+  "function getThreshold() view returns (uint256)",
+  "function nonce() view returns (uint256)"
+]);
+
