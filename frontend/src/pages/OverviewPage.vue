@@ -15,6 +15,7 @@ import { useWeb3, publicClient } from "../composables/useWeb3";
 import { usePrice } from "../composables/usePrice";
 import { useAnimatedCounter } from "../composables/useCounter";
 import { useUserRoles } from "../composables/useUserRoles";
+import { animateStaggerList, animateFlash } from "../composables/useGsap";
 import {
   CONTRACT_ADDRESSES,
   TOKEN_ABI,
@@ -35,6 +36,7 @@ const totalSupplyNum = ref(0);
 const ethReserveNum = ref(0);
 const cvgReserveNum = ref(0);
 const isLoading = ref(false);
+const statContainerRef = ref<HTMLElement | null>(null);
 
 const { displayValue: animatedEthPrice } = useAnimatedCounter(() => ethPriceUsd.value, {
   decimals: 2,
@@ -94,12 +96,19 @@ const fetchOverviewData = async () => {
   }
 };
 
+const handleRefresh = async () => {
+  await fetchOverviewData();
+  animateFlash(statContainerRef.value, "rgba(59, 130, 246, 0.12)");
+};
+
 watch(account, () => {
   fetchOverviewData();
 });
 
 onMounted(() => {
   fetchOverviewData();
+  animateStaggerList(".stat-card-item", { y: 12, stagger: 0.06, duration: 0.35 });
+  animateStaggerList(".quick-link-item", { y: 8, stagger: 0.05, duration: 0.35 });
 });
 
 const quickLinks = [
@@ -139,12 +148,12 @@ const quickLinks = [
       action-label="Refresh"
       :action-icon="RefreshCw"
       :action-loading="isLoading"
-      @action-click="fetchOverviewData"
+      @action-click="handleRefresh"
     />
 
     <!-- Top Summary Stats -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="gsap-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-2">
+    <div ref="statContainerRef" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 transition-colors rounded-xl">
+      <div class="stat-card-item gsap-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-2">
         <span class="text-xs font-medium text-slate-500">Your ETH Balance</span>
         <WalletBalance
           v-if="isConnected"
@@ -157,7 +166,7 @@ const quickLinks = [
         <span v-else class="text-sm font-medium text-slate-400">Wallet Not Connected</span>
       </div>
 
-      <div class="gsap-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-2">
+      <div class="stat-card-item gsap-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-2">
         <span class="text-xs font-medium text-slate-500">Your CVG Balance</span>
         <WalletBalance
           v-if="isConnected"
@@ -172,7 +181,7 @@ const quickLinks = [
         </span>
       </div>
 
-      <div class="gsap-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-1.5">
+      <div class="stat-card-item gsap-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-1.5">
         <span class="text-xs font-medium text-slate-500">Chainlink ETH / USD</span>
         <span class="text-lg font-bold text-slate-900 font-mono">
           {{ ethPriceUsd > 0 ? `$${animatedEthPrice}` : "Loading..." }}
@@ -183,7 +192,7 @@ const quickLinks = [
         </span>
       </div>
 
-      <div class="gsap-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-1.5">
+      <div class="stat-card-item gsap-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-1.5">
         <span class="text-xs font-medium text-slate-500">DEX Liquidity Pool</span>
         <span class="text-sm font-bold text-slate-900 font-mono">
           {{ ethReserveNum.toFixed(4) }} ETH
@@ -237,7 +246,7 @@ const quickLinks = [
           v-for="item in quickLinks"
           :key="item.to"
           :to="item.to"
-          class="flex items-start justify-between gap-3 p-4 rounded-lg border border-slate-200 bg-slate-50/70 hover:bg-slate-100/80 hover:border-slate-300 transition-colors no-underline"
+          class="quick-link-item flex items-start justify-between gap-3 p-4 rounded-lg border border-slate-200 bg-slate-50/70 hover:bg-white hover:-translate-y-1 hover:shadow-md hover:border-slate-300 transition-all duration-200 no-underline"
         >
           <div class="flex items-start gap-3">
             <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 shrink-0">

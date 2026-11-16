@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, nextTick, onMounted } from "vue";
 import { formatEther } from "viem";
 import { TrendingUp, RefreshCw, Check, ExternalLink, TriangleExclamationPoint } from "@lucide/vue";
 import { publicClient } from "../composables/useWeb3";
 import { usePrice } from "../composables/usePrice";
 import { useAnimatedCounter } from "../composables/useCounter";
+import { animateFlash } from "../composables/useGsap";
 import { CONTRACT_ADDRESSES, PRICE_CONSUMER_ABI } from "../config/contracts";
 import AppCard from "./common/AppCard.vue";
 import AppButton from "./common/AppButton.vue";
@@ -15,6 +16,7 @@ const lastUpdated = ref<string>("...");
 const maxStaleness = ref<string>("60");
 const isLoading = ref(false);
 const error = ref<string | null>(null);
+const priceBoxRef = ref<HTMLElement | null>(null);
 
 const { displayValue: animatedPrice } = useAnimatedCounter(() => ethUsdNum.value, {
   decimals: 2,
@@ -55,6 +57,9 @@ const fetchOraclePrice = async () => {
     const date = new Date(Number(updatedAt) * 1000);
     lastUpdated.value = date.toLocaleTimeString();
     maxStaleness.value = (Number(staleness) / 60).toFixed(0);
+
+    await nextTick();
+    animateFlash(priceBoxRef.value, "rgba(16, 185, 129, 0.2)");
   } catch (err: any) {
     error.value = err.shortMessage || err.message || "Failed to read price feed";
   } finally {
@@ -81,7 +86,7 @@ onMounted(() => {
     </template>
 
     <!-- Live Price -->
-    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 flex flex-col gap-1">
+    <div ref="priceBoxRef" class="bg-slate-50 border border-slate-200 rounded-lg p-4 flex flex-col gap-1 transition-colors">
       <span class="text-xs font-medium text-slate-500">Live Reference Price</span>
       <div class="flex items-baseline gap-2 flex-wrap">
         <span class="text-2xl sm:text-3xl font-bold text-slate-900 font-mono">{{ formattedLivePrice }}</span>

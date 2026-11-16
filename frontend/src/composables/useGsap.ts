@@ -47,12 +47,13 @@ export function animatePageEnter(el: Element, done?: () => void) {
 
   gsap.fromTo(
     targets,
-    { y: 10, opacity: 0 },
+    { y: 14, opacity: 0, scale: 0.99 },
     {
       y: 0,
       opacity: 1,
-      duration: 0.3,
-      stagger: 0.05,
+      scale: 1,
+      duration: 0.35,
+      stagger: 0.06,
       ease: "power2.out",
       clearProps: "transform,opacity",
       overwrite: "auto",
@@ -76,6 +77,88 @@ export function animatePageLeave(el: Element, done: () => void) {
     ease: "power1.in",
     onComplete: done,
   });
+}
+
+/**
+ * Spring bounce animation for transaction receipts and success states.
+ */
+export function animateSuccess(el: HTMLElement | null | undefined) {
+  if (!el || prefersReducedMotion()) return;
+  gsap.fromTo(
+    el,
+    { scale: 0.85, opacity: 0, y: 6 },
+    {
+      scale: 1,
+      opacity: 1,
+      y: 0,
+      duration: 0.45,
+      ease: "back.out(2)",
+      clearProps: "transform,opacity",
+    }
+  );
+}
+
+/**
+ * Flash pulse highlight animation when price data or reserves update.
+ */
+export function animateFlash(
+  el: HTMLElement | null | undefined,
+  startColor = "rgba(16, 185, 129, 0.2)",
+  endColor = "transparent",
+  duration = 0.6
+) {
+  if (!el || prefersReducedMotion()) return;
+  gsap.fromTo(
+    el,
+    { backgroundColor: startColor },
+    {
+      backgroundColor: endColor,
+      duration,
+      ease: "power2.out",
+      clearProps: "backgroundColor",
+    }
+  );
+}
+
+/**
+ * Subtle pulse animation for updated numbers or live badges.
+ */
+export function animatePulse(el: HTMLElement | null | undefined) {
+  if (!el || prefersReducedMotion()) return;
+  gsap.fromTo(
+    el,
+    { scale: 1.06 },
+    {
+      scale: 1,
+      duration: 0.3,
+      ease: "power2.out",
+      clearProps: "transform",
+    }
+  );
+}
+
+/**
+ * Stagger entrance animation for lists, tables, or collections of items.
+ */
+export function animateStaggerList(
+  targets: string | Element[] | NodeListOf<Element>,
+  options: { x?: number; y?: number; stagger?: number; duration?: number } = {}
+) {
+  if (prefersReducedMotion()) return;
+  const { x = 0, y = 8, stagger = 0.05, duration = 0.3 } = options;
+  gsap.fromTo(
+    targets,
+    { opacity: 0, x, y },
+    {
+      opacity: 1,
+      x: 0,
+      y: 0,
+      stagger,
+      duration,
+      ease: "power2.out",
+      clearProps: "transform,opacity",
+    }
+  );
 }
 
 export { gsap };

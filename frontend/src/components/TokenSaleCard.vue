@@ -8,7 +8,7 @@ import { CONTRACT_ADDRESSES, TOKEN_SALE_ABI } from "../config/contracts";
 import AppCard from "./common/AppCard.vue";
 import AppBadge from "./common/AppBadge.vue";
 import AppButton from "./common/AppButton.vue";
-import { gsap, prefersReducedMotion } from "../composables/useGsap";
+import { animateSuccess } from "../composables/useGsap";
 
 const emit = defineEmits<{
   (e: "purchased"): void;
@@ -89,13 +89,7 @@ const buyTokens = async () => {
   } finally {
     isBuying.value = false;
     await nextTick();
-    if (feedbackRef.value && !prefersReducedMotion()) {
-      gsap.fromTo(
-        feedbackRef.value,
-        { y: 6, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.25, clearProps: "transform,opacity" }
-      );
-    }
+    animateSuccess(feedbackRef.value);
   }
 };
 

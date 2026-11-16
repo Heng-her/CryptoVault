@@ -12,7 +12,7 @@ import {
 import { useWeb3, publicClient } from "../composables/useWeb3";
 import { usePrice } from "../composables/usePrice";
 import { useAnimatedCounter } from "../composables/useCounter";
-import { gsap, prefersReducedMotion } from "../composables/useGsap";
+import { gsap, prefersReducedMotion, animateSuccess } from "../composables/useGsap";
 import {
   CONTRACT_ADDRESSES,
   SWAP_ABI,
@@ -103,13 +103,7 @@ const needsApproval = computed(() => {
 
 const animateFeedback = async () => {
   await nextTick();
-  if (feedbackRef.value && !prefersReducedMotion()) {
-    gsap.fromTo(
-      feedbackRef.value,
-      { y: 6, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.25, clearProps: "transform,opacity" }
-    );
-  }
+  animateSuccess(feedbackRef.value);
 };
 
 const fetchSwapData = async () => {
@@ -199,14 +193,14 @@ const switchMode = () => {
       gsap.fromTo(
         switchBtnRef.value,
         { rotation: 0 },
-        { rotation: 180, duration: 0.35, ease: "power2.out", clearProps: "transform" }
+        { rotation: 180, duration: 0.4, ease: "back.out(2)", clearProps: "transform" }
       );
     }
     if (swapFormRef.value) {
       gsap.fromTo(
         swapFormRef.value,
-        { opacity: 0.75, y: 4 },
-        { opacity: 1, y: 0, duration: 0.25, ease: "power2.out", clearProps: "transform,opacity" }
+        { opacity: 0.7, y: 5 },
+        { opacity: 1, y: 0, duration: 0.28, ease: "power2.out", clearProps: "transform,opacity" }
       );
     }
   }

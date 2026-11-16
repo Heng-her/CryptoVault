@@ -9,7 +9,7 @@ import AppCard from "./common/AppCard.vue";
 import AppBadge from "./common/AppBadge.vue";
 import AppButton from "./common/AppButton.vue";
 import WalletBalance from "./wallet/WalletBalance.vue";
-import { gsap, prefersReducedMotion } from "../composables/useGsap";
+import { animateSuccess } from "../composables/useGsap";
 
 const props = withDefaults(
   defineProps<{
@@ -121,13 +121,7 @@ const mintTokens = async () => {
   } finally {
     isMinting.value = false;
     await nextTick();
-    if (alertRef.value && !prefersReducedMotion()) {
-      gsap.fromTo(
-        alertRef.value,
-        { y: 6, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.25, clearProps: "transform,opacity" }
-      );
-    }
+    animateSuccess(alertRef.value);
   }
 };
 

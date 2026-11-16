@@ -21,6 +21,7 @@ const riskStatus = ref<number>(0);
 const isChecking = ref(false);
 const errorMessage = ref<string | null>(null);
 const deviationBarRef = ref<HTMLElement | null>(null);
+const statusBannerRef = ref<HTMLElement | null>(null);
 
 const barPercent = computed(() => {
   const maxScale = Math.max(maxDeviationBps.value * 2, 1000);
@@ -107,6 +108,16 @@ watch(samplePriceInput, () => {
   evaluateRisk();
 });
 
+watch(riskStatus, (newVal, oldVal) => {
+  if (newVal !== oldVal && statusBannerRef.value && !prefersReducedMotion()) {
+    gsap.fromTo(
+      statusBannerRef.value,
+      { scale: 0.97, opacity: 0.75 },
+      { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.5)", clearProps: "transform,opacity" }
+    );
+  }
+});
+
 onMounted(() => {
   fetchInitialData();
 });
@@ -136,6 +147,7 @@ onMounted(() => {
 
     <!-- Status Banner -->
     <div
+      ref="statusBannerRef"
       :class="[
         'p-4 rounded-lg flex items-center justify-between flex-wrap gap-3 border',
         riskStatus === 0

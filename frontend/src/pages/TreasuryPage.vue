@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, watch, nextTick, onMounted } from "vue";
 import { formatEther } from "viem";
 import { RefreshCw, ShieldCheck, Users, FileCode, ExternalLink } from "@lucide/vue";
 import { useWeb3, publicClient } from "../composables/useWeb3";
 import { usePrice } from "../composables/usePrice";
+import { animateStaggerList, animateFlash } from "../composables/useGsap";
 import { CONTRACT_ADDRESSES, SAFE_ABI, TOKEN_ABI } from "../config/contracts";
 import type { OwnerInfo, ContractDirectoryItem } from "../types";
 import PageHeader from "../components/layout/PageHeader.vue";
@@ -23,6 +24,7 @@ const safeEthBalance = ref<number>(0);
 const safeCvgBalance = ref<number>(0);
 const isLoading = ref(false);
 const error = ref<string | null>(null);
+const balanceCardRef = ref<HTMLElement | null>(null);
 
 const ownerCards = computed<OwnerInfo[]>(() => {
   return owners.value.map((addr, idx) => ({
@@ -118,6 +120,9 @@ const fetchSafeData = async () => {
     safeNonce.value = Number(nonceVal);
     safeEthBalance.value = Number(formatEther(ethBal));
     safeCvgBalance.value = Number(formatEther(cvgBal));
+
+    await nextTick();
+    animateFlash(balanceCardRef.value, "rgba(59, 130, 246, 0.12)");
   } catch (err: any) {
     error.value = err.shortMessage || err.message || "Unable to fetch Safe data from Sepolia";
   } finally {
@@ -125,9 +130,17 @@ const fetchSafeData = async () => {
   }
 };
 
+watch(owners, async (newOwners) => {
+  if (newOwners.length > 0) {
+    await nextTick();
+    animateStaggerList(".owner-card-item", { x: -10, y: 0, stagger: 0.08, duration: 0.35 });
+  }
+});
+
 onMounted(() => {
   fetchSafeData();
   if (ethPriceUsd.value === 0) fetchEthPrice();
+  animateStaggerList(".contract-row-item", { x: -6, y: 0, stagger: 0.04, duration: 0.35 });
 });
 </script>
 
@@ -171,7 +184,7 @@ onMounted(() => {
             </div>
           </div>
 
-          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 flex flex-col gap-2">
+          <div ref="balanceCardRef" class="bg-slate-50 border border-slate-200 rounded-lg p-3 flex flex-col gap-2 transition-colors">
             <span class="text-xs text-slate-500">Treasury Balance</span>
             <WalletBalance
               :balance="safeEthBalance"
@@ -219,6 +232,7 @@ onMounted(() => {
             :key="owner.address"
             :owner="owner"
             :index="idx"
+            class="owner-card-item"
           />
         </div>
       </AppCard>
@@ -246,7 +260,7 @@ onMounted(() => {
             <tr
               v-for="item in contractsDirectory"
               :key="item.address"
-              class="hover:bg-slate-50/70 transition-colors"
+              class="contract-row-item hover:bg-slate-50/70 transition-colors"
             >
               <td class="px-5 py-3 font-semibold text-slate-900">{{ item.name }}</td>
               <td class="px-5 py-3 text-slate-600">
