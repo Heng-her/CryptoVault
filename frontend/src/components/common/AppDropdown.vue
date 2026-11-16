@@ -11,7 +11,7 @@ const props = withDefaults(
     disabled?: boolean;
   }>(),
   {
-    placeholder: "ជ្រើសរើស...",
+    placeholder: "Select...",
     disabled: false,
   }
 );

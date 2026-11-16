@@ -28,9 +28,9 @@ const emit = defineEmits<{
 const route = useRoute();
 
 const navItems: SidebarNavItem[] = [
-  { id: "overview", to: "/", label: "Overview", sublabel: "ទិដ្ឋភាពទូទៅ", icon: LayoutDashboard },
-  { id: "token", to: "/token", label: "Token & Sale", sublabel: "CVG និងការទិញកាក់", icon: Coins },
-  { id: "swap", to: "/swap", label: "DEX Swap", sublabel: "ដោះដូរ ETH ↔ CVG", icon: ArrowLeftRight },
+  { id: "overview", to: "/", label: "Overview", sublabel: "Dashboard", icon: LayoutDashboard },
+  { id: "token", to: "/token", label: "Token & Sale", sublabel: "CVG & Token Sale", icon: Coins },
+  { id: "swap", to: "/swap", label: "DEX Swap", sublabel: "ETH ↔ CVG Swap", icon: ArrowLeftRight },
   { id: "oracle", to: "/oracle", label: "Oracle & Risk", sublabel: "Chainlink & Risk", icon: TrendingUp },
   { id: "treasury", to: "/treasury", label: "Safe & Contracts", sublabel: "Multisig 2-of-3", icon: ShieldCheck },
 ];

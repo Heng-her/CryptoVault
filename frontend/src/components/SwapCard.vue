@@ -243,7 +243,7 @@ const handleApprove = async () => {
     await publicClient.waitForTransactionReceipt({ hash });
     await fetchSwapData();
   } catch (err: any) {
-    swapError.value = err.shortMessage || err.message || "ការ Approve បានបរាជ័យ";
+    swapError.value = err.shortMessage || err.message || "Approval failed";
     await animateFeedback();
   } finally {
     isApproving.value = false;
@@ -283,7 +283,7 @@ const handleSwap = async () => {
     await publicClient.waitForTransactionReceipt({ hash });
     await Promise.all([fetchSwapData(), updateBalance()]);
   } catch (err: any) {
-    swapError.value = err.shortMessage || err.message || "ការដោះដូរបានបរាជ័យ";
+    swapError.value = err.shortMessage || err.message || "Swap failed";
   } finally {
     isSwapping.value = false;
     await animateFeedback();
@@ -357,7 +357,7 @@ onMounted(() => {
         "
         @click="mode !== 'ETH_TO_CVG' && switchMode()"
       >
-        ទិញ CVG (ETH ➔ CVG)
+        Buy CVG (ETH ➔ CVG)
       </button>
       <button
         type="button"
@@ -369,7 +369,7 @@ onMounted(() => {
         "
         @click="mode !== 'CVG_TO_ETH' && switchMode()"
       >
-        លក់ CVG (CVG ➔ ETH)
+        Sell CVG (CVG ➔ ETH)
       </button>
     </div>
 
@@ -379,11 +379,11 @@ onMounted(() => {
       <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5 flex flex-col gap-2">
         <div class="flex justify-between items-center text-xs text-slate-600 flex-wrap gap-1">
           <label class="font-semibold">
-            {{ mode === "ETH_TO_CVG" ? "ចំនួន ETH ដែលត្រូវបង់ (You Pay)" : "ចំនួន CVG ដែលត្រូវលក់ (You Pay)" }}
+            {{ mode === "ETH_TO_CVG" ? "Pay with ETH (You Pay)" : "Sell CVG (You Pay)" }}
           </label>
           <div class="flex items-center gap-2">
             <span>
-              សមតុល្យ:
+              Balance:
               <strong class="text-slate-900 font-mono">
                 {{ mode === "ETH_TO_CVG" ? `${balance} ETH` : `${formattedUserCvg} CVG` }}
               </strong>
@@ -426,7 +426,7 @@ onMounted(() => {
           ref="switchBtnRef"
           type="button"
           class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 flex items-center justify-center shadow-xs cursor-pointer"
-          title="ប្តូរទិសដៅដោះដូរ"
+          title="Switch Direction"
           @click="switchMode"
         >
           <ArrowUpDown class="w-4 h-4" />
@@ -437,7 +437,7 @@ onMounted(() => {
       <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5 flex flex-col gap-2">
         <div class="flex justify-between items-center text-xs text-slate-600">
           <label class="font-semibold">
-            {{ mode === "ETH_TO_CVG" ? "ចំនួន CVG ទទួលបាន (You Receive)" : "ចំនួន ETH ទទួលបាន (You Receive)" }}
+            {{ mode === "ETH_TO_CVG" ? "Receive CVG (You Receive)" : "Receive ETH (You Receive)" }}
           </label>
           <AppBadge variant="default" size="sm">AMM Quote</AppBadge>
         </div>
@@ -460,11 +460,11 @@ onMounted(() => {
       <!-- Quote Details -->
       <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 flex flex-col gap-1.5 text-xs text-slate-600">
         <div class="flex justify-between items-center">
-          <span>កម្រៃជើងសារ Pool (Liquidity Fee):</span>
+          <span>Pool Fee (Liquidity Provider Fee):</span>
           <strong class="text-slate-900">0.30%</strong>
         </div>
         <div class="flex justify-between items-center">
-          <span>អប្បបរមាដែលទទួលបាន (Slippage 1%):</span>
+          <span>Minimum Received (1% Slippage):</span>
           <strong class="text-slate-900 font-mono">
             {{ minOut }} {{ mode === "ETH_TO_CVG" ? "CVG" : "ETH" }}
             <span v-if="ethPriceUsd > 0 && Number(minOut) > 0" class="text-slate-500 font-normal ml-1">
@@ -490,7 +490,7 @@ onMounted(() => {
         >
           <span class="inline-flex items-center gap-1.5">
             <CircleCheck class="w-4 h-4 shrink-0 text-emerald-600" />
-            <span>ដោះដូរដោយជោគជ័យ!</span>
+            <span>Swap Successful!</span>
           </span>
           <a
             :href="`https://sepolia.etherscan.io/tx/${successHash}`"
@@ -498,7 +498,7 @@ onMounted(() => {
             rel="noopener noreferrer"
             class="inline-flex items-center gap-1 text-blue-600 hover:underline font-medium text-xs no-underline"
           >
-            <span>មើលលើ Etherscan</span>
+            <span>View on Etherscan</span>
             <ExternalLink class="w-3.5 h-3.5" />
           </a>
         </div>
@@ -507,7 +507,7 @@ onMounted(() => {
       <!-- Action Button -->
       <div class="pt-1">
         <AppButton v-if="!isConnected" variant="secondary" block disabled>
-          សូមភ្ជាប់ MetaMask ជាមុនសិន
+          Please connect MetaMask first
         </AppButton>
 
         <AppButton
@@ -517,7 +517,7 @@ onMounted(() => {
           :loading="isApproving"
           @click="handleApprove"
         >
-          {{ isApproving ? "កំពុង Approve CVG Token..." : "អនុញ្ញាត CVG (Approve CVG to Swap)" }}
+          {{ isApproving ? "Approving CVG Token..." : "Approve CVG to Swap" }}
         </AppButton>
 
         <AppButton
@@ -530,10 +530,10 @@ onMounted(() => {
         >
           {{
             isSwapping
-              ? "កំពុងដំណើរការដោះដូរ..."
+              ? "Swapping..."
               : mode === "ETH_TO_CVG"
-                ? "ដោះដូរ ETH ➔ CVG"
-                : "ដោះដូរ CVG ➔ ETH"
+                ? "Swap ETH ➔ CVG"
+                : "Swap CVG ➔ ETH"
           }}
         </AppButton>
       </div>

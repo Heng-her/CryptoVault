@@ -69,7 +69,7 @@ const buyTokens = async () => {
 
     const ethStr = String(buyAmountEth.value || "0").trim();
     if (!ethStr || Number(ethStr) <= 0) {
-      throw new Error("សូមបញ្ចូលចំនួន ETH ធំជាង 0");
+      throw new Error("Please enter an ETH amount greater than 0");
     }
 
     const hash = await walletClient.writeContract({
@@ -85,7 +85,7 @@ const buyTokens = async () => {
     await Promise.all([fetchSaleInfo(), updateBalance()]);
     emit("purchased");
   } catch (err: any) {
-    buyError.value = err.shortMessage || err.message || "ការទិញមិនជោគជ័យ";
+    buyError.value = err.shortMessage || err.message || "Purchase failed";
   } finally {
     isBuying.value = false;
     await nextTick();
@@ -108,8 +108,8 @@ onMounted(() => {
 <template>
   <AppCard
     class="gsap-card"
-    title="ទិញកាក់ CVG ជាមួយ Sepolia ETH"
-    subtitle="CryptoVaultTokenSale • ចំណូល ETH បញ្ជូនចូល Safe 2-of-3 Treasury"
+    title="Buy CVG Tokens with Sepolia ETH"
+    subtitle="CryptoVaultTokenSale • ETH proceeds route directly to Safe 2-of-3 Treasury"
     :icon="ShoppingCart"
   >
     <template #header-actions>
@@ -130,14 +130,14 @@ onMounted(() => {
     <!-- Info Summary -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 border border-slate-200 rounded-lg p-3.5 text-xs">
       <div class="flex flex-col gap-0.5">
-        <span class="text-slate-500">អត្រាលក់ (Sale Rate)</span>
+        <span class="text-slate-500">Sale Rate</span>
         <span class="font-mono font-semibold text-slate-900">
           1 ETH = {{ saleRate.toLocaleString() }} CVG
           <span v-if="ethPriceUsd > 0" class="text-slate-500 font-normal">(1 CVG ≈ {{ cvgPriceFormatted }})</span>
         </span>
       </div>
       <div class="flex flex-col gap-0.5">
-        <span class="text-slate-500">កាក់បានលក់សរុប (Total Sold)</span>
+        <span class="text-slate-500">Total Sold</span>
         <span class="font-mono font-semibold text-slate-900">{{ totalSold }} CVG</span>
       </div>
     </div>
@@ -145,7 +145,7 @@ onMounted(() => {
     <!-- Buy Form -->
     <div v-if="isConnected" class="flex flex-col gap-4">
       <div class="flex flex-col gap-1.5">
-        <label class="text-xs font-semibold text-slate-700">ចំនួន ETH ដែលត្រូវបង់:</label>
+        <label class="text-xs font-semibold text-slate-700">ETH Amount to Pay:</label>
         <div class="relative flex items-center">
           <input
             v-model="buyAmountEth"
@@ -159,7 +159,7 @@ onMounted(() => {
       </div>
 
       <div class="flex items-center justify-between px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs sm:text-sm">
-        <span class="text-slate-600">អ្នកនឹងទទួលបាន:</span>
+        <span class="text-slate-600">You Receive:</span>
         <span class="font-bold text-emerald-700 font-mono">
           ~{{ estimatedTokens.toLocaleString() }} CVG
           <span v-if="ethPriceUsd > 0" class="text-xs text-slate-500 font-normal ml-1">
@@ -175,7 +175,7 @@ onMounted(() => {
         :disabled="!buyAmountEth || Number(buyAmountEth) <= 0 || Number.isNaN(Number(buyAmountEth))"
         @click="buyTokens"
       >
-        {{ isBuying ? "កំពុងដំណើរការទិញលើ Sepolia..." : "ទិញកាក់ CVG ឥឡូវនេះ (Buy CVG)" }}
+        {{ isBuying ? "Processing purchase on Sepolia..." : "Buy CVG Now" }}
       </AppButton>
 
       <div ref="feedbackRef" v-if="buyTxHash || buyError">
@@ -185,7 +185,7 @@ onMounted(() => {
         >
           <span class="inline-flex items-center gap-1.5">
             <CircleCheck class="w-4 h-4 shrink-0 text-emerald-600" />
-            <span>ទិញកាក់ CVG ជោគជ័យ!</span>
+            <span>Successfully purchased CVG tokens!</span>
           </span>
           <a
             :href="`https://sepolia.etherscan.io/tx/${buyTxHash}`"
@@ -193,7 +193,7 @@ onMounted(() => {
             rel="noopener noreferrer"
             class="inline-flex items-center gap-1 text-blue-600 hover:underline font-medium text-xs no-underline"
           >
-            <span>មើល Tx លើ Etherscan</span>
+            <span>View Tx on Etherscan</span>
             <ExternalLink class="w-3.5 h-3.5" />
           </a>
         </div>
@@ -212,12 +212,12 @@ onMounted(() => {
       v-else
       class="text-center py-5 px-4 text-xs sm:text-sm text-slate-500 bg-slate-50 border border-slate-200 rounded-lg"
     >
-      សូមចុច "ភ្ជាប់ MetaMask" នៅរបារខាងលើដើម្បីទិញកាក់ CVG។
+      Please click "Connect MetaMask" in the top navigation bar to buy CVG tokens.
     </div>
 
     <template #footer>
       <div class="flex items-center justify-between flex-wrap gap-2 text-xs text-slate-500">
-        <span>ចំណូល ETH ទាំងអស់ត្រូវបានផ្ទេរទៅកាន់ Safe Treasury ដោយស្វ័យប្រវត្តិ</span>
+        <span>All ETH proceeds are automatically forwarded to the Safe Treasury</span>
         <a
           :href="`https://sepolia.etherscan.io/address/${CONTRACT_ADDRESSES.safeTreasury}`"
           target="_blank"

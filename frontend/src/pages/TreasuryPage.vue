@@ -119,7 +119,7 @@ const fetchSafeData = async () => {
     safeEthBalance.value = Number(formatEther(ethBal));
     safeCvgBalance.value = Number(formatEther(cvgBal));
   } catch (err: any) {
-    error.value = err.shortMessage || err.message || "មិនអាចទាញយកទិន្នន័យ Safe ពី Sepolia បានទេ";
+    error.value = err.shortMessage || err.message || "Unable to fetch Safe data from Sepolia";
   } finally {
     isLoading.value = false;
   }
@@ -135,7 +135,7 @@ onMounted(() => {
   <div class="flex flex-col gap-5">
     <PageHeader
       title="Safe Multisig Treasury &amp; Contracts"
-      description="ព័ត៌មានជាក់ស្តែងនៃ Safe 2-of-3 និងបញ្ជី Smart Contracts ទាំងអស់លើ Sepolia Testnet"
+      description="Live metrics for Safe 2-of-3 Treasury and all verified smart contracts on Sepolia Testnet"
       :badge-text="`${threshold}-of-${owners.length || 3} Multisig`"
       action-label="Refresh"
       :action-icon="RefreshCw"
@@ -148,13 +148,13 @@ onMounted(() => {
       <AppCard
         class="gsap-card lg:col-span-1"
         title="Safe Treasury Wallet"
-        subtitle="ទិន្នន័យផ្ទាល់ពី Sepolia On-Chain"
+        subtitle="Live On-Chain Data from Sepolia"
         :icon="ShieldCheck"
         :error="error"
       >
         <div class="flex flex-col gap-3">
           <div class="flex flex-col gap-1">
-            <span class="text-xs text-slate-500">អាសយដ្ឋាន Safe</span>
+            <span class="text-xs text-slate-500">Safe Address</span>
             <WalletAddress :address="CONTRACT_ADDRESSES.safeTreasury" :digits="6" />
           </div>
 
@@ -172,7 +172,7 @@ onMounted(() => {
           </div>
 
           <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 flex flex-col gap-2">
-            <span class="text-xs text-slate-500">សមតុល្យក្នុង Treasury</span>
+            <span class="text-xs text-slate-500">Treasury Balance</span>
             <WalletBalance
               :balance="safeEthBalance"
               symbol="ETH"
@@ -199,7 +199,7 @@ onMounted(() => {
             rel="noopener noreferrer"
             class="inline-flex items-center gap-1 text-blue-600 hover:underline text-xs font-semibold no-underline"
           >
-            <span>បើកក្នុង Safe App Official UI</span>
+            <span>Open in Official Safe App UI</span>
             <ExternalLink class="w-3.5 h-3.5" />
           </a>
         </template>
@@ -209,7 +209,7 @@ onMounted(() => {
       <AppCard
         class="gsap-card lg:col-span-2"
         title="Safe Signers (Owners)"
-        :subtitle="`ត្រូវការហត្ថលេខាយ៉ាងតិច ${threshold} នាក់ក្នុងចំណោម ${owners.length || 3} នាក់ដើម្បី Execute`"
+        :subtitle="`Requires at least ${threshold} of ${owners.length || 3} signers to execute`"
         :icon="Users"
         :loading="isLoading && owners.length === 0"
       >
@@ -228,7 +228,7 @@ onMounted(() => {
     <AppCard
       class="gsap-card"
       title="Sepolia Contracts Directory"
-      subtitle="អាសយដ្ឋាន Smart Contracts ទាំងអស់ដែលបាន Deploy និងផ្ទៀងផ្ទាត់"
+      subtitle="Verified and deployed smart contract addresses on Sepolia"
       :icon="FileCode"
       no-padding
     >
@@ -237,7 +237,7 @@ onMounted(() => {
           <thead>
             <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 text-xs uppercase">
               <th class="px-5 py-3 font-semibold">Contract</th>
-              <th class="px-5 py-3 font-semibold">តួនាទី (Role)</th>
+              <th class="px-5 py-3 font-semibold">Role</th>
               <th class="px-5 py-3 font-semibold">Address</th>
               <th class="px-5 py-3 font-semibold text-right">Links</th>
             </tr>

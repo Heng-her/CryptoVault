@@ -27,7 +27,7 @@ defineProps<{
             {{ owner.name || `Owner #${index !== undefined ? index + 1 : ""}` }}
           </span>
           <AppBadge v-if="owner.isCurrentUser" variant="info" size="sm">
-            កាបូបរបស់អ្នក
+            Your Wallet
           </AppBadge>
         </div>
 

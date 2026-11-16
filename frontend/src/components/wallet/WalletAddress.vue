@@ -62,7 +62,7 @@ const handleCopy = async () => {
         v-if="showCopy"
         type="button"
         class="bg-transparent border-none text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 p-1 rounded cursor-pointer inline-flex items-center justify-center"
-        :title="copied ? 'បានចម្លង!' : 'ចម្លង Address'"
+        :title="copied ? 'Copied!' : 'Copy Address'"
         @click="handleCopy"
       >
         <span v-if="copied" ref="badgeRef" class="text-emerald-600 inline-flex">
@@ -77,7 +77,7 @@ const handleCopy = async () => {
         target="_blank"
         rel="noopener noreferrer"
         class="text-slate-500 hover:text-blue-600 hover:bg-slate-200/70 p-1 rounded inline-flex items-center justify-center no-underline"
-        title="មើលលើ Etherscan"
+        title="View on Etherscan"
       >
         <ExternalLink class="w-3.5 h-3.5" />
       </a>

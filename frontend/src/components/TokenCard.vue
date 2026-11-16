@@ -173,7 +173,7 @@ defineExpose({ fetchTokenData });
       </div>
 
       <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 flex flex-col gap-1.5">
-        <span class="text-xs font-medium text-slate-500">សមតុល្យរបស់អ្នក (Your Balance)</span>
+        <span class="text-xs font-medium text-slate-500">Your Balance</span>
         <WalletBalance
           v-if="isConnected"
           :balance="userBalanceNum"
@@ -182,14 +182,14 @@ defineExpose({ fetchTokenData });
           :decimals="2"
           size="md"
         />
-        <span v-else class="text-sm text-slate-500 font-medium">សូមភ្ជាប់ Wallet ខាងលើ</span>
+        <span v-else class="text-sm text-slate-500 font-medium">Please connect wallet above</span>
       </div>
     </div>
 
     <!-- Role Status & Admin Minting -->
     <div class="pt-3 border-t border-slate-100 flex flex-col gap-3">
       <div class="flex items-center justify-between flex-wrap gap-2">
-        <span class="text-xs font-medium text-slate-600">ស្ថានភាពសិទ្ធិ (MINTER_ROLE):</span>
+        <span class="text-xs font-medium text-slate-600">Role Status (MINTER_ROLE):</span>
         <AppBadge v-if="isConnected && isMinter" variant="success" dot size="sm">
           Authorized Minter
         </AppBadge>
@@ -208,7 +208,7 @@ defineExpose({ fetchTokenData });
           :loading="isMinting"
           @click="mintTokens"
         >
-          {{ isMinting ? "កំពុងដំណើរការ Mint លើ Sepolia..." : `Admin Mint 100 ${tokenSymbol}` }}
+          {{ isMinting ? "Minting on Sepolia..." : `Admin Mint 100 ${tokenSymbol}` }}
         </AppButton>
 
         <div ref="alertRef" v-if="txHash || mintError">
@@ -218,7 +218,7 @@ defineExpose({ fetchTokenData });
           >
             <span class="inline-flex items-center gap-1.5">
               <CircleCheck class="w-4 h-4 shrink-0 text-emerald-600" />
-              <span>Mint 100 {{ tokenSymbol }} ជោគជ័យ!</span>
+              <span>Successfully minted 100 {{ tokenSymbol }}!</span>
             </span>
             <a
               :href="`https://sepolia.etherscan.io/tx/${txHash}`"
@@ -226,7 +226,7 @@ defineExpose({ fetchTokenData });
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1 text-blue-600 hover:underline font-medium text-xs no-underline"
             >
-              <span>មើល Transaction</span>
+              <span>View Transaction</span>
               <ExternalLink class="w-3.5 h-3.5" />
             </a>
           </div>

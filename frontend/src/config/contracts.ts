@@ -24,6 +24,7 @@ export const TOKEN_ABI = parseAbi([
   "function mint(address to, uint256 amount)",
   "function hasRole(bytes32 role, address account) view returns (bool)",
   "function MINTER_ROLE() view returns (bytes32)",
+  "function BURNER_ROLE() view returns (bytes32)",
   "function DEFAULT_ADMIN_ROLE() view returns (bytes32)"
 ]);
 

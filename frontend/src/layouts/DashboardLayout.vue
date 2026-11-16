@@ -80,10 +80,10 @@ const isMobileSidebarOpen = ref(false);
         >
           <span class="inline-flex items-center gap-2">
             <TriangleExclamationPoint class="w-4 h-4 shrink-0" />
-            <span>អ្នកកំពុងស្ថិតនៅលើ Network ផ្សេង! សូមប្តូរទៅកាន់ Ethereum Sepolia (Chain ID: 11155111)។</span>
+            <span>You are connected to an unsupported network! Please switch to Ethereum Sepolia (Chain ID: 11155111).</span>
           </span>
           <AppButton variant="outline" size="sm" @click="$emit('switch-network')">
-            ប្តូរទៅ Sepolia
+            Switch to Sepolia
           </AppButton>
         </div>
       </div>

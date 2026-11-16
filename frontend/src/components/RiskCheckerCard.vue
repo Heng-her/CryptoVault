@@ -72,7 +72,7 @@ const fetchInitialData = async () => {
 const evaluateRisk = async () => {
   const priceVal = parseFloat(samplePriceInput.value);
   if (isNaN(priceVal) || priceVal <= 0) {
-    errorMessage.value = "សូមបញ្ចូលតម្លៃជួញដូរវិជ្ជមាន (> 0)";
+    errorMessage.value = "Please enter a positive exchange price (> 0)";
     return;
   }
 
@@ -116,7 +116,7 @@ onMounted(() => {
   <AppCard
     class="gsap-card"
     title="Circuit Breaker & Price-Risk Checker"
-    :subtitle="`Threshold អតិបរមា: ${(maxDeviationBps / 100).toFixed(1)}% (${maxDeviationBps} Bps)`"
+    :subtitle="`Max Threshold: ${(maxDeviationBps / 100).toFixed(1)}% (${maxDeviationBps} Bps)`"
     :icon="ShieldExclamationPoint"
   >
     <template #header-actions>
@@ -147,15 +147,15 @@ onMounted(() => {
         <h4 class="m-0 text-sm font-bold">
           {{
             riskStatus === 0
-              ? "ស្ថានភាព: SAFE (សុវត្ថិភាព)"
-              : "ស្ថានភាព: DEVIATION EXCEEDED (កេះ Circuit Breaker!)"
+              ? "Status: SAFE (Normal)"
+              : "Status: DEVIATION EXCEEDED (Circuit Breaker Triggered!)"
           }}
         </h4>
         <p class="m-0 text-xs opacity-90">
           {{
             riskStatus === 0
-              ? `គម្លាតតម្លៃ ${(currentDeviationBps / 100).toFixed(2)}% ស្ថិតក្នុងកម្រិតអនុញ្ញាត <= ${(maxDeviationBps / 100).toFixed(1)}%`
-              : `គម្លាតតម្លៃ ${(currentDeviationBps / 100).toFixed(2)}% លើសកម្រិតកំណត់ ${(maxDeviationBps / 100).toFixed(1)}% — ប្រព័ន្ធ Revert ប្រតិបត្តិការ!`
+              ? `Price deviation ${(currentDeviationBps / 100).toFixed(2)}% is within allowed limit <= ${(maxDeviationBps / 100).toFixed(1)}%`
+              : `Price deviation ${(currentDeviationBps / 100).toFixed(2)}% exceeds threshold ${(maxDeviationBps / 100).toFixed(1)}% — Transaction reverted!`
           }}
         </p>
       </div>
@@ -170,7 +170,7 @@ onMounted(() => {
     <div class="flex flex-col gap-1.5">
       <div class="flex justify-between text-xs text-slate-500">
         <span>0%</span>
-        <span>ព្រំដែនសុវត្ថិភាព ({{ (maxDeviationBps / 100).toFixed(1) }}%)</span>
+        <span>Safe Boundary ({{ (maxDeviationBps / 100).toFixed(1) }}%)</span>
         <span>{{ ((maxDeviationBps * 2) / 100).toFixed(1) }}%+</span>
       </div>
       <div class="relative w-full h-2.5 bg-slate-100 border border-slate-200 rounded-full overflow-hidden">
@@ -187,14 +187,14 @@ onMounted(() => {
     <!-- Input & Reference -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
       <div class="flex flex-col gap-1.5">
-        <label class="text-xs font-semibold text-slate-700">តម្លៃជួញដូរលើ Exchange (Sample Price):</label>
+        <label class="text-xs font-semibold text-slate-700">Exchange Traded Price (Sample Price):</label>
         <div class="flex items-center bg-white border border-slate-300 rounded-lg px-3 py-2 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/15">
           <span class="text-slate-500 font-semibold mr-2 text-sm">$</span>
           <input
             v-model="samplePriceInput"
             type="number"
             step="10"
-            placeholder="ឧ. 2250"
+            placeholder="e.g. 2250"
             class="w-full bg-transparent border-none text-slate-900 font-mono text-sm outline-none p-0"
           />
         </div>
@@ -208,21 +208,21 @@ onMounted(() => {
 
     <!-- Quick Presets -->
     <div class="flex flex-col gap-2 pt-2 border-t border-slate-100">
-      <span class="text-xs font-semibold text-slate-600">សាកល្បងសេណារីយ៉ូគំរូ (Quick Scenarios):</span>
+      <span class="text-xs font-semibold text-slate-600">Quick Test Scenarios:</span>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <button
           type="button"
           class="py-2 px-2.5 rounded-lg text-xs font-medium border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer"
           @click="applyPreset(1.02)"
         >
-          ធម្មតា (+2%)
+          Normal (+2%)
         </button>
         <button
           type="button"
           class="py-2 px-2.5 rounded-lg text-xs font-medium border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer"
           @click="applyPreset(1.045)"
         >
-          ជិតព្រំដែន (+4.5%)
+          Near Limit (+4.5%)
         </button>
         <button
           type="button"

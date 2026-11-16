@@ -14,6 +14,7 @@ import {
 import { useWeb3, publicClient } from "../composables/useWeb3";
 import { usePrice } from "../composables/usePrice";
 import { useAnimatedCounter } from "../composables/useCounter";
+import { useUserRoles } from "../composables/useUserRoles";
 import {
   CONTRACT_ADDRESSES,
   TOKEN_ABI,
@@ -27,6 +28,7 @@ import WalletBalance from "../components/wallet/WalletBalance.vue";
 
 const { account, balance, isConnected } = useWeb3();
 const { ethPriceUsd, cvgPriceUsd, formatUsd, fetchEthPrice } = usePrice();
+const { primaryRole, isCheckingRoles } = useUserRoles();
 
 const cvgBalanceNum = ref(0);
 const totalSupplyNum = ref(0);
@@ -105,25 +107,25 @@ const quickLinks = [
     to: "/token",
     icon: Coins,
     title: "CVG Token & Sale",
-    desc: "ពិនិត្យសមតុល្យ ទិញកាក់ CVG ជាមួយ ETH និង Mint សម្រាប់ Admin",
+    desc: "Check balances, buy CVG tokens with ETH, and mint tokens for Admin",
   },
   {
     to: "/swap",
     icon: ArrowLeftRight,
     title: "DEX Swap (AMM)",
-    desc: "ដោះដូរទ្វេទិស ETH ↔ CVG ជាមួយ Pool Reserves និង Slippage Protection",
+    desc: "Two-way ETH ↔ CVG swaps with pool reserves and slippage protection",
   },
   {
     to: "/oracle",
     icon: TrendingUp,
     title: "Oracle & Risk Engine",
-    desc: "មើលតម្លៃ Chainlink ETH/USD ផ្ទាល់ និងតេស្ត Circuit Breaker",
+    desc: "Live Chainlink ETH/USD oracle feeds and circuit breaker testing",
   },
   {
     to: "/treasury",
     icon: ShieldCheck,
     title: "Safe Multisig & Contracts",
-    desc: "ពិនិត្យ Safe 2-of-3 Owners, Threshold និងអាសយដ្ឋាន Contracts លើ Sepolia",
+    desc: "Inspect Safe 2-of-3 owners, threshold, and verified contracts on Sepolia",
   },
 ];
 </script>
@@ -131,8 +133,8 @@ const quickLinks = [
 <template>
   <div class="flex flex-col gap-5">
     <PageHeader
-      title="ទិដ្ឋភាពទូទៅ (Vault Overview)"
-      description="សង្ខេបទិន្នន័យបច្ចុប្បន្នលើ Ethereum Sepolia Testnet និងផ្លូវកាត់ទៅកាន់មុខងារនីមួយៗ"
+      title="Vault Overview"
+      description="Summary of live metrics on Ethereum Sepolia Testnet and quick access to modules"
       badge-text="Sepolia Testnet"
       action-label="Refresh"
       :action-icon="RefreshCw"
@@ -143,7 +145,7 @@ const quickLinks = [
     <!-- Top Summary Stats -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="gsap-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-2">
-        <span class="text-xs font-medium text-slate-500">សមតុល្យ ETH របស់អ្នក</span>
+        <span class="text-xs font-medium text-slate-500">Your ETH Balance</span>
         <WalletBalance
           v-if="isConnected"
           :balance="balance"
@@ -152,11 +154,11 @@ const quickLinks = [
           :decimals="4"
           size="md"
         />
-        <span v-else class="text-sm font-medium text-slate-400">មិនទាន់ភ្ជាប់ Wallet</span>
+        <span v-else class="text-sm font-medium text-slate-400">Wallet Not Connected</span>
       </div>
 
       <div class="gsap-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-2">
-        <span class="text-xs font-medium text-slate-500">សមតុល្យ CVG របស់អ្នក</span>
+        <span class="text-xs font-medium text-slate-500">Your CVG Balance</span>
         <WalletBalance
           v-if="isConnected"
           :balance="cvgBalanceNum"
@@ -192,11 +194,43 @@ const quickLinks = [
       </div>
     </div>
 
+    <!-- Connected Wallet Role & Permissions Card -->
+    <div
+      v-if="isConnected && account"
+      class="gsap-card bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+    >
+      <div class="flex items-start sm:items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shrink-0">
+          <ShieldCheck class="w-5 h-5" />
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-sm font-bold text-slate-900">Connected Wallet Role:</span>
+            <AppBadge :variant="primaryRole.badgeVariant" size="sm" dot>
+              {{ isCheckingRoles ? "Checking Role..." : primaryRole.name }}
+            </AppBadge>
+          </div>
+          <span class="text-xs text-slate-500">{{ primaryRole.description }}</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <span
+          v-for="perm in primaryRole.permissions"
+          :key="perm"
+          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700"
+        >
+          <CircleCheck class="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+          <span>{{ perm }}</span>
+        </span>
+      </div>
+    </div>
+
     <!-- Quick Navigation Modules -->
     <AppCard
       class="gsap-card"
-      title="មុខងារប្រព័ន្ធ (Workspace Modules)"
-      subtitle="ជ្រើសរើសទំព័រខាងក្រោមដើម្បីអនុវត្តការងារនីមួយៗដាច់ដោយឡែក"
+      title="Workspace Modules"
+      subtitle="Select a module below to interact with each protocol component"
     >
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         <RouterLink
@@ -224,11 +258,11 @@ const quickLinks = [
       <div class="flex items-center gap-3">
         <AppBadge variant="info" dot>Safe 2-of-3</AppBadge>
         <span class="text-xs sm:text-sm text-slate-700">
-          រាល់ចំណូលពីការលក់កាក់ CVG ត្រូវបានការពារដោយ Safe Multisig (2-of-3 Signatures) លើ Sepolia Testnet
+          All proceeds from CVG token sales are secured by a Safe Multisig (2-of-3 signatures) on Sepolia Testnet
         </span>
       </div>
       <RouterLink to="/treasury" class="no-underline">
-        <AppButton variant="outline" size="sm" :icon="ArrowRight">មើល Safe Treasury</AppButton>
+        <AppButton variant="outline" size="sm" :icon="ArrowRight">View Safe Treasury</AppButton>
       </RouterLink>
     </div>
   </div>

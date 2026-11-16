@@ -82,31 +82,31 @@ onMounted(() => {
 
     <!-- Live Price -->
     <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 flex flex-col gap-1">
-      <span class="text-xs font-medium text-slate-500">តម្លៃយោងបច្ចុប្បន្ន (Live Reference Price)</span>
+      <span class="text-xs font-medium text-slate-500">Live Reference Price</span>
       <div class="flex items-baseline gap-2 flex-wrap">
         <span class="text-2xl sm:text-3xl font-bold text-slate-900 font-mono">{{ formattedLivePrice }}</span>
         <span class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded">
           USD / ETH
         </span>
       </div>
-      <span class="text-xs text-slate-500 mt-1">ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ: {{ lastUpdated }}</span>
+      <span class="text-xs text-slate-500 mt-1">Last Updated: {{ lastUpdated }}</span>
     </div>
 
     <!-- 4-Point Security Checks -->
     <div class="border border-slate-200 rounded-lg p-3.5 flex flex-col gap-2">
-      <span class="text-xs font-semibold text-slate-700">ការពារដោយ 4-Point Security Checks:</span>
+      <span class="text-xs font-semibold text-slate-700">Protected by 4-Point Security Checks:</span>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-emerald-700 font-medium">
         <div class="inline-flex items-center gap-1.5">
           <Check class="w-3.5 h-3.5 shrink-0" />
-          <span>តម្លៃវិជ្ជមាន (&gt; 0)</span>
+          <span>Positive Price (&gt; 0)</span>
         </div>
         <div class="inline-flex items-center gap-1.5">
           <Check class="w-3.5 h-3.5 shrink-0" />
-          <span>ជុំបញ្ចប់សព្វគ្រប់ (updatedAt != 0)</span>
+          <span>Complete Round (updatedAt != 0)</span>
         </div>
         <div class="inline-flex items-center gap-1.5">
           <Check class="w-3.5 h-3.5 shrink-0" />
-          <span>មិនកកស្ទះ (&le; {{ maxStaleness }} នាទី)</span>
+          <span>Fresh Data (&le; {{ maxStaleness }} min)</span>
         </div>
         <div class="inline-flex items-center gap-1.5">
           <Check class="w-3.5 h-3.5 shrink-0" />

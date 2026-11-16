@@ -8,7 +8,7 @@ import RiskCheckerCard from "../components/RiskCheckerCard.vue";
   <div class="flex flex-col gap-5">
     <PageHeader
       title="Chainlink Oracle &amp; Price-Risk Engine"
-      description="តាមដានតម្លៃយោង ETH/USD ពី Chainlink និងសាកល្បង Circuit Breaker ពេលតម្លៃប្រែប្រួលខុសប្រក្រតី"
+      description="Track live Chainlink ETH/USD reference prices and simulate circuit breaker protections against abnormal deviations"
       badge-text="Chainlink Feed"
     />
 

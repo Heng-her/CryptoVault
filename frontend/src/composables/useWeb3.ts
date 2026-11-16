@@ -70,7 +70,7 @@ export function useWeb3() {
   const connectWallet = async () => {
     const ethereum = (window as any).ethereum;
     if (!ethereum) {
-      error.value = "សូមដំឡើង MetaMask ឬ Web3 Wallet ដើម្បីប្រើប្រាស់ App នេះ!";
+      error.value = "Please install MetaMask or a Web3 wallet to use this app!";
       return;
     }
 
@@ -96,7 +96,7 @@ export function useWeb3() {
         await updateBalance();
       }
     } catch (err: any) {
-      error.value = err.message || "ការភ្ជាប់ Wallet បានបរាជ័យ";
+      error.value = err.message || "Wallet connection failed";
     } finally {
       isConnecting.value = false;
     }

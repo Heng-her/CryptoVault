@@ -15,7 +15,7 @@ const handlePurchased = () => {
   <div class="flex flex-col gap-5">
     <PageHeader
       title="CVG Token &amp; Public Sale"
-      description="គ្រប់គ្រងសមតុល្យ CVG Governance Token, ទិញកាក់ជាមួយ ETH និង Mint សម្រាប់ Admin"
+      description="Manage CVG Governance Token balances, buy tokens with ETH, and admin minting"
       badge-text="ERC-20"
     />
 

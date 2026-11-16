@@ -8,7 +8,7 @@ const routes: RouteRecordRaw[] = [
     meta: {
       navId: "overview",
       title: "Overview",
-      description: "សង្ខេបព័ត៌មានទូទៅនៃកាបូប តម្លៃទីផ្សារ និងស្ថានភាពប្រព័ន្ធ CryptoVault",
+      description: "Overview of connected wallet, market prices, and CryptoVault system status",
       breadcrumb: ["CryptoVault", "Overview"],
     },
   },
@@ -19,7 +19,7 @@ const routes: RouteRecordRaw[] = [
     meta: {
       navId: "token",
       title: "CVG Token & Sale",
-      description: "ពិនិត្យសមតុល្យ ទិញកាក់ CVG ជាមួយ Sepolia ETH និង Mint សម្រាប់ Admin",
+      description: "Check balances, buy CVG tokens with Sepolia ETH, and mint tokens for Admin",
       breadcrumb: ["CryptoVault", "Token & Sale"],
     },
   },
@@ -30,7 +30,7 @@ const routes: RouteRecordRaw[] = [
     meta: {
       navId: "swap",
       title: "DEX Swap (AMM)",
-      description: "ដោះដូរទ្វេទិស ETH ↔ CVG តាមរូបមន្ត Constant Product (x · y = k)",
+      description: "Two-way ETH ↔ CVG swaps powered by Constant Product AMM (x · y = k)",
       breadcrumb: ["CryptoVault", "DEX Swap"],
     },
   },
@@ -41,7 +41,7 @@ const routes: RouteRecordRaw[] = [
     meta: {
       navId: "oracle",
       title: "Oracle & Risk Engine",
-      description: "តាមដានតម្លៃ Chainlink ETH/USD និងសាកល្បងប្រព័ន្ធ Circuit Breaker",
+      description: "Monitor live Chainlink ETH/USD feeds and test circuit breaker risk controls",
       breadcrumb: ["CryptoVault", "Oracle & Risk"],
     },
   },
@@ -52,7 +52,7 @@ const routes: RouteRecordRaw[] = [
     meta: {
       navId: "treasury",
       title: "Safe Multisig & Contracts",
-      description: "ព័ត៌មាន Safe 2-of-3 Treasury ផ្ទាល់ពី Sepolia និងបញ្ជី Smart Contracts",
+      description: "Inspect Safe 2-of-3 Treasury on Sepolia and verified smart contract addresses",
       breadcrumb: ["CryptoVault", "Safe & Contracts"],
     },
   },
