@@ -16,6 +16,9 @@ const balance = ref<string>("0");
 const isConnecting = ref(false);
 const error = ref<string | null>(null);
 let listenersRegistered = false;
+let autoConnectInitialized = false;
+
+const STORAGE_KEY = "cryptovault_wallet_connected";
 
 // Sepolia Public Client for Read Operations
 export const publicClient = createPublicClient({
@@ -93,6 +96,10 @@ export function useWeb3() {
           chainId.value = parseInt(updatedChainHex, 16);
         }
 
+        if (typeof window !== "undefined") {
+          localStorage.setItem(STORAGE_KEY, "true");
+        }
+
         await updateBalance();
       }
     } catch (err: any) {
@@ -106,7 +113,48 @@ export function useWeb3() {
     account.value = null;
     chainId.value = null;
     balance.value = "0";
+    if (typeof window !== "undefined") {
+      localStorage.removeItem(STORAGE_KEY);
+    }
   };
+
+  const checkConnection = async () => {
+    if (typeof window === "undefined") return;
+    const ethereum = (window as any).ethereum;
+    if (!ethereum) return;
+
+    const wasConnected = localStorage.getItem(STORAGE_KEY) === "true";
+    if (!wasConnected) return;
+
+    try {
+      isConnecting.value = true;
+      // eth_accounts returns authorized accounts silently without showing a prompt
+      const accounts = await ethereum.request({ method: "eth_accounts" });
+      if (accounts && accounts.length > 0) {
+        account.value = accounts[0] as `0x${string}`;
+        const currentChainHex = await ethereum.request({ method: "eth_chainId" });
+        chainId.value = parseInt(currentChainHex, 16);
+        await updateBalance();
+      } else {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    } catch (err) {
+      console.warn("Silent wallet reconnect failed:", err);
+    } finally {
+      isConnecting.value = false;
+    }
+  };
+
+  // Auto-connect once on module load / refresh
+  if (!autoConnectInitialized && typeof window !== "undefined") {
+    autoConnectInitialized = true;
+    if ((window as any).ethereum) {
+      checkConnection();
+    } else {
+      window.addEventListener("ethereum#initialized", checkConnection, { once: true });
+      setTimeout(checkConnection, 500);
+    }
+  }
 
   // Setup Event Listeners once at module/singleton level
   if (!listenersRegistered && typeof window !== "undefined" && (window as any).ethereum) {
@@ -117,6 +165,7 @@ export function useWeb3() {
         disconnectWallet();
       } else {
         account.value = accounts[0] as `0x${string}`;
+        localStorage.setItem(STORAGE_KEY, "true");
         updateBalance();
       }
     });
@@ -149,6 +198,7 @@ export function useWeb3() {
     disconnectWallet,
     switchNetwork,
     updateBalance,
+    checkConnection,
     getWalletClient,
   };
 }

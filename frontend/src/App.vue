@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, onMounted } from "vue";
 import { RouterView, useRoute } from "vue-router";
 import DashboardLayout from "./layouts/DashboardLayout.vue";
 import { useWeb3 } from "./composables/useWeb3";
@@ -17,7 +17,12 @@ const {
   connectWallet,
   disconnectWallet,
   switchNetwork,
+  checkConnection,
 } = useWeb3();
+
+onMounted(() => {
+  checkConnection();
+});
 
 const pageTitle = computed(() => String(route.meta.title || "Overview"));
 const breadcrumb = computed<string[]>(() => {
